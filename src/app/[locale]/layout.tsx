@@ -6,6 +6,8 @@ import { getContent } from "@/content";
 import { isLocale, locales } from "@/i18n/routing";
 import "../globals.css";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
