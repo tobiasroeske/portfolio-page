@@ -33,12 +33,4 @@ Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das S
 
 ## CI und Branch Protection
 
-Der Workflow `.github/workflows/ci.yml` (Job `ci`) führt lint → format:check → typecheck → test → build → e2e aus. `main` wird geschützt (Einstellung auf GitHub, nicht im Code): nur per PR, Status-Check `ci` Pflicht, keine Pflicht-Reviews, kein Force-Push, keine Löschung.
-
-Einmalig von einem Repo-Admin zu setzen (Settings → Branches oder per CLI), sobald der Workflow einmal gelaufen ist:
-
-```bash
-gh api -X PUT repos/tobiasroeske/portfolio-page/branches/main/protection --input - <<'JSON'
-{"required_status_checks":{"strict":false,"contexts":["ci"]},"enforce_admins":false,"required_pull_request_reviews":{"required_approving_review_count":0},"restrictions":null,"allow_force_pushes":false,"allow_deletions":false}
-JSON
-```
+Der Workflow `.github/workflows/ci.yml` (Job `ci`) führt lint → format:check → typecheck → test → build → e2e aus. `main` ist geschützt (Einstellung auf GitHub): nur per PR, Status-Check `ci` Pflicht, keine Pflicht-Reviews, kein Force-Push, keine Löschung.
