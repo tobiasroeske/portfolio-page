@@ -28,6 +28,14 @@ Eine Technologie oder Methode aus dem Tech-Stack (z. B. React, Playwright, SCORM
 **Ausbildung** (`education`)
 Abschlüsse und Weiterbildungen (Studium, Developer Akademie, Kurse, Workshops). Getrennt vom Werdegang; ohne Noten.
 
+## Seite
+
+**Launcher**
+Die Struktur der Seite: eine Liste aller Inhalte (Über mich, Stationen, Projekte, Skills, Kontakt) neben einem Detailbereich, der den markierten Eintrag zeigt. Der Launcher ist zugleich die Navigation; es gibt keine Scrollseite mit Hero. Jeder Eintrag hat eine eigene Adresse. Auf dem Handy wechselt man zwischen Liste und Detail.
+
+**Command Palette**
+Das Suchfeld des Launchers samt Aktionen (Sprache, Theme, E-Mail kopieren, CV, externe Links). Ergänzt die Navigation, ersetzt sie nicht: Kein Inhalt ist nur über die Palette erreichbar.
+
 ## Sprache
 
 **Locale** (`locale`)
