@@ -1,0 +1,32 @@
+# Portfolio – Domain Glossary
+
+Begriffe, wie sie in Gesprächen, Inhalten und Code verwendet werden. Code-Bezeichner stehen in Klammern.
+
+## Inhalt
+
+**Station** (`Station`)
+Ein Eintrag im Werdegang: eine Rolle bei einer Organisation über einen Zeitraum, z. B. „Professional Software Developer – easylearn Schweiz AG, 04/2026 – heute“. Eine Beförderung erzeugt eine neue Station, keine Änderung der alten.
+
+**Werdegang** (`timeline`)
+Die chronologische Liste aller Stationen. Schwerpunkt liegt auf der Entwicklerzeit; Unternehmertum (Surfcamp) erscheint als eigene Station, frühere Berufe und Schulbildung nicht.
+
+**Projekt** (`Project`)
+Etwas, das Tobias gebaut hat und auf der Seite gezeigt wird. Jedes Projekt erscheint als **Projektkarte**; ausgewählte Projekte haben zusätzlich eine **Case Study**.
+
+**Case Study**
+Die Detailseite eines Projekts: Problem → Architektur → Entscheidungen → Ergebnis. Kurz und auf einen Blick erfassbar, kein langer Artikel.
+
+**Arbeitsprobe**
+Ein Projekt, das bei einem Arbeitgeber entstanden ist (z. B. das Theming-Feature bei easylearn). Wird nur beschrieben – kein Code, keine Screenshots, keine internen Details.
+
+**Skill** (`Skill`)
+Eine Technologie oder Methode aus dem Tech-Stack (z. B. React, Playwright, SCORM), gruppiert nach **Skill-Kategorie** (Frontend, Testing, Backend & Infra, …).
+
+## Sprache
+
+**Locale** (`locale`)
+`de` (Standard) oder `en`. Jeder sichtbare Text existiert in beiden Locales; die Locale steht im URL-Pfad.
+
+## Bewusst nicht auf der Seite
+
+Adresse, Telefonnummer, Geburtsdatum, Referenzpersonen, Zeugnisse, Noten.
