@@ -1,0 +1,36 @@
+# Portfolio
+
+Persönliches Portfolio von Tobias Roeske. Next.js 16 (App Router, statisch gerendert), TypeScript strict, Tailwind v4, next-intl (`/de` Standard, `/en`). Begriffe: siehe [CONTEXT.md](CONTEXT.md).
+
+## Setup
+
+Voraussetzung: Node laut `.nvmrc` und pnpm (Version über `packageManager` gepinnt, z. B. via `corepack enable`).
+
+```bash
+pnpm install
+pnpm exec playwright install chromium   # einmalig, für e2e
+pnpm dev                                # http://localhost:3000 → leitet auf /de
+```
+
+## Scripts
+
+| Script           | Zweck                                             |
+| ---------------- | ------------------------------------------------- |
+| `pnpm dev`       | Dev-Server                                        |
+| `pnpm build`     | Statischer Production-Build                       |
+| `pnpm start`     | Build ausliefern                                  |
+| `pnpm lint`      | ESLint                                            |
+| `pnpm format`    | Prettier schreiben (`format:check` prüft nur)     |
+| `pnpm typecheck` | `tsc --noEmit`                                    |
+| `pnpm test`      | Vitest (inkl. Content-Vollständigkeit de/en)      |
+| `pnpm e2e`       | Playwright inkl. axe-Check (braucht `pnpm build`) |
+
+Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husky + commitlint); lint-staged formatiert beim Commit.
+
+## Inhalte pflegen
+
+Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`. Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`), das gegen das Schema validiert. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
+
+## CI und Branch Protection
+
+Der Workflow `.github/workflows/ci.yml` (Job `ci`) führt lint → format:check → typecheck → test → build → e2e aus. `main` ist geschützt: nur per PR, Status-Check `ci` Pflicht, keine Pflicht-Reviews, kein Force-Push, keine Löschung.
