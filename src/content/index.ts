@@ -3,9 +3,13 @@ import { de } from "./de";
 import { en } from "./en";
 import { contentSchema, type Content } from "./schema";
 
-const byLocale: Record<Locale, unknown> = { de, en };
+// Validated once at module load; Record<Locale, …> forces an entry per locale.
+const contentByLocale: Record<Locale, Content> = {
+  de: contentSchema.parse(de),
+  en: contentSchema.parse(en),
+};
 
-/** Content-Schnittstelle: validated content for one locale. */
+/** Content interface: validated content for one locale. */
 export function getContent(locale: Locale): Content {
-  return contentSchema.parse(byLocale[locale]);
+  return contentByLocale[locale];
 }
