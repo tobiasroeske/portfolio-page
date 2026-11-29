@@ -1,5 +1,7 @@
 import type { Entry } from "@/content/entries";
 
+import Image from "next/image";
+
 export function EntryView({
   entry,
   allContentLabel,
@@ -15,6 +17,16 @@ export function EntryView({
       >
         ☰ {allContentLabel}
       </a>
+      {entry.photo && (
+        <Image
+          src={entry.photo.src}
+          alt={entry.photo.alt}
+          width={96}
+          height={96}
+          priority
+          className="mb-4 size-24 rounded-full object-cover"
+        />
+      )}
       <p className="text-accent mb-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase">
         {entry.eyebrow}
       </p>
@@ -44,6 +56,24 @@ export function EntryView({
               className="border-line bg-bg text-mute rounded-md border px-2 py-0.5"
             >
               {t}
+            </li>
+          ))}
+        </ul>
+      )}
+      {entry.links.length > 0 && (
+        <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+          {entry.links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                download={l.download || undefined}
+                {...(l.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="border-line bg-bg hover:border-accent rounded-md border px-2.5 py-1"
+              >
+                {l.label}
+              </a>
             </li>
           ))}
         </ul>

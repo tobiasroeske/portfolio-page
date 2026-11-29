@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/routing";
 import { getContent } from "./index";
 import { contentSchema } from "./schema";
+import { cvHref } from "./cv";
 import { entryHref, findEntry, getEntries, groupEntries } from "./entries";
 
 describe("getEntries", () => {
@@ -85,5 +86,41 @@ describe("contentSchema slugs", () => {
       .filter((e) => e.group === "timeline")
       .map((e) => e.hint);
     expect(hints).toEqual(["2026", "2025", "2025", "2024", "2019"]);
+  });
+});
+
+describe("About, Education and Contact", () => {
+  it("shows the role, interests and photo on About", () => {
+    for (const locale of locales) {
+      const about = findEntry(locale, "about")!;
+      expect(about.eyebrow).toBe("Fullstack Developer");
+      expect(about.paragraphs[0]).toBe(getContent(locale).about.interests);
+      expect(about.photo?.alt).toBeTruthy();
+    }
+  });
+
+  it("lists Education in the start group with every item", () => {
+    for (const locale of locales) {
+      const edu = findEntry(locale, "education")!;
+      expect(edu.group).toBe("start");
+      expect(edu.facts).toHaveLength(getContent(locale).education.items.length);
+    }
+  });
+
+  it("links the CV of the current locale, mail, LinkedIn and GitHub from Contact", () => {
+    for (const locale of locales) {
+      const hrefs = findEntry(locale, "contact")!.links.map((l) => l.href);
+      expect(hrefs).toContain(cvHref(locale));
+      expect(hrefs.some((h) => h.startsWith("mailto:"))).toBe(true);
+      expect(hrefs.some((h) => h.includes("linkedin.com"))).toBe(true);
+      expect(hrefs.some((h) => h.includes("github.com"))).toBe(true);
+    }
+    expect(cvHref("de")).not.toBe(cvHref("en"));
+  });
+
+  it("leaves out private data", () => {
+    const text =
+      JSON.stringify(getContent("de")) + JSON.stringify(getContent("en"));
+    expect(text).not.toMatch(/Telefon|phone|Geburts|birth|Note\b|grade|GPA/i);
   });
 });

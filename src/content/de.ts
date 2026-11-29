@@ -2,7 +2,7 @@ import type { Content } from "./schema";
 
 export const de: Content = {
   name: "Tobias Roeske",
-  role: "Softwareentwickler",
+  role: "Fullstack Developer",
   location: "Luzern",
   availability: "Offen für neue Aufgaben",
   meta: {
@@ -29,7 +29,10 @@ export const de: Content = {
   },
   about: {
     title: "Über mich",
-    subtitle: "Frontend mit Systemdenken.",
+    subtitle:
+      "Fullstack Developer mit Unternehmer-Hintergrund: erst ein Surfcamp aufgebaut, jetzt Software, die im Betrieb besteht.",
+    interests: "Surfen · Reisen · Technik",
+    photoAlt: "Porträt von Tobias Roeske",
     body: [
       "Ich verantworte bei easylearn eine produktionskritische SCORM/CMI5-App für über 150 Unternehmenskunden, von der Architektur bis zum Deployment. Ich denke in Systemgrenzen, Contracts und Testbarkeit, nicht nur in Komponenten.",
     ],
@@ -38,6 +41,28 @@ export const de: Content = {
       { label: "Qualität", value: "Playwright-E2E von 0 aufgebaut" },
       { label: "Barrierefrei", value: "WCAG-Linting und Reviews" },
       { label: "Fullstack", value: "Supabase, PostgreSQL, Payload CMS" },
+    ],
+  },
+  education: {
+    title: "Ausbildung",
+    subtitle: "Studium und Weiterbildungen",
+    items: [
+      {
+        period: "seit 2023",
+        title: "B.Sc. Wirtschaftsinformatik (Abschluss erwartet 2027)",
+        org: "IU Internationale Hochschule",
+      },
+      {
+        period: "2024",
+        title: "Fullstack-Weiterbildung",
+        org: "Developer Akademie",
+      },
+      {
+        period: "2024",
+        title: "TypeScript-Vertiefung",
+        org: "Total TypeScript",
+      },
+      { period: "2025", title: "GenAI-Workshop", org: "Workshop" },
     ],
   },
   timeline: [
@@ -159,5 +184,9 @@ export const de: Content = {
     title: "Kontakt aufnehmen",
     subtitle: "Luzern, Schweiz",
     email: "roeske.tobias@gmail.com",
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske" },
+      { label: "GitHub", href: "https://github.com/tobiasroeske" },
+    ],
   },
 };

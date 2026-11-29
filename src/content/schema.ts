@@ -22,7 +22,7 @@ const project = z.object({
   tags: texts,
 });
 
-const reservedSlugs = ["about", "skills", "contact", "legal"];
+const reservedSlugs = ["about", "education", "skills", "contact", "legal"];
 
 export const contentSchema = z
   .object({
@@ -52,8 +52,15 @@ export const contentSchema = z
     about: z.object({
       title: text,
       subtitle: text,
+      interests: text,
+      photoAlt: text,
       body: texts,
       facts: z.array(z.object({ label: text, value: text })),
+    }),
+    education: z.object({
+      title: text,
+      subtitle: text,
+      items: z.array(z.object({ period: text, title: text, org: text })),
     }),
     timeline: z.array(station),
     projects: z.array(project),
@@ -62,7 +69,12 @@ export const contentSchema = z
       subtitle: text,
       categories: z.array(z.object({ name: text, items: texts })),
     }),
-    contact: z.object({ title: text, subtitle: text, email: text }),
+    contact: z.object({
+      title: text,
+      subtitle: text,
+      email: text,
+      links: z.array(z.object({ label: text, href: z.url() })),
+    }),
   })
   .superRefine((c, ctx) => {
     const seen = new Set(reservedSlugs);

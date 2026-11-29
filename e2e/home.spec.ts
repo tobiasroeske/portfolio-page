@@ -82,6 +82,7 @@ test("entry change by keyboard", async ({ page }) => {
   await page.goto("/de");
   await nav(page).locator('a[aria-current="page"]').focus();
   await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/de\/professional-developer$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -180,3 +181,33 @@ test.describe("mobile list", () => {
     );
   });
 });
+
+for (const locale of locales) {
+  test(`/${locale} About shows role, photo and education, contact links the locale CV`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+    await expect(
+      page.getByRole("main").getByText("Fullstack Developer", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByRole("main").getByRole("img")).toBeVisible();
+
+    await nav(page)
+      .getByRole("link", { name: /Ausbildung|Education/ })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/education$`));
+    await expect(page.getByRole("main")).toContainText("IU");
+    await expect(page.getByRole("main")).toContainText("Total TypeScript");
+
+    await nav(page)
+      .getByRole("link", { name: /Kontakt aufnehmen|Get in touch/ })
+      .click();
+    const main = page.getByRole("main");
+    await expect(main.getByRole("link", { name: "LinkedIn" })).toBeVisible();
+    await expect(main.getByRole("link", { name: "GitHub" })).toBeVisible();
+    await expect(main.getByRole("link", { name: /CV/ })).toHaveAttribute(
+      "href",
+      `/cv/tobias-roeske-cv-${locale}.pdf`,
+    );
+  });
+}

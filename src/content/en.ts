@@ -2,7 +2,7 @@ import type { Content } from "./schema";
 
 export const en: Content = {
   name: "Tobias Roeske",
-  role: "Software developer",
+  role: "Fullstack Developer",
   location: "Lucerne",
   availability: "Open to new opportunities",
   meta: {
@@ -29,7 +29,10 @@ export const en: Content = {
   },
   about: {
     title: "About me",
-    subtitle: "Frontend with systems thinking.",
+    subtitle:
+      "Fullstack developer with an entrepreneur background: first built a surf camp, now software that holds up in production.",
+    interests: "Surfing · Travel · Technology",
+    photoAlt: "Portrait of Tobias Roeske",
     body: [
       "At easylearn I am responsible for a production-critical SCORM/CMI5 app used by over 150 business customers, from architecture to deployment. I think in system boundaries, contracts and testability, not just components.",
     ],
@@ -38,6 +41,28 @@ export const en: Content = {
       { label: "Quality", value: "Built Playwright E2E from scratch" },
       { label: "Accessibility", value: "WCAG linting and reviews" },
       { label: "Fullstack", value: "Supabase, PostgreSQL, Payload CMS" },
+    ],
+  },
+  education: {
+    title: "Education",
+    subtitle: "Degree and further training",
+    items: [
+      {
+        period: "since 2023",
+        title: "B.Sc. Business Informatics (expected 2027)",
+        org: "IU International University",
+      },
+      {
+        period: "2024",
+        title: "Fullstack training",
+        org: "Developer Akademie",
+      },
+      {
+        period: "2024",
+        title: "TypeScript deep dive",
+        org: "Total TypeScript",
+      },
+      { period: "2025", title: "GenAI workshop", org: "Workshop" },
     ],
   },
   timeline: [
@@ -159,5 +184,9 @@ export const en: Content = {
     title: "Get in touch",
     subtitle: "Lucerne, Switzerland",
     email: "roeske.tobias@gmail.com",
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske" },
+      { label: "GitHub", href: "https://github.com/tobiasroeske" },
+    ],
   },
 };

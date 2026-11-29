@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import { cvHref } from "./cv";
 import { getContent } from "./index";
 
 export const groupIds = [
@@ -23,6 +24,8 @@ export type Entry = {
   bullets: string[];
   tags: string[];
   facts: { label: string; value: string }[];
+  links: { label: string; href: string; download?: boolean }[];
+  photo?: { src: string; alt: string };
 };
 
 const ROOT_SLUG = "about";
@@ -33,6 +36,7 @@ const base = {
   bullets: [],
   tags: [],
   facts: [],
+  links: [],
 } satisfies Partial<Entry>;
 
 /** Derives every launcher entry from the content, in display order. */
@@ -45,11 +49,25 @@ export function getEntries(locale: Locale): Entry[] {
       slug: ROOT_SLUG,
       group: "start",
       label: c.about.title,
-      eyebrow: c.about.title,
+      eyebrow: c.role,
       title: c.about.title,
       subtitle: c.about.subtitle,
-      paragraphs: c.about.body,
+      paragraphs: [c.about.interests, ...c.about.body],
       facts: c.about.facts,
+      photo: { src: "/images/profil.webp", alt: c.about.photoAlt },
+    },
+    {
+      ...base,
+      slug: "education",
+      group: "start",
+      label: c.education.title,
+      eyebrow: g.start,
+      title: c.education.title,
+      subtitle: c.education.subtitle,
+      facts: c.education.items.map((i) => ({
+        label: i.period,
+        value: `${i.title}, ${i.org}`,
+      })),
     },
     ...c.timeline.map((s): Entry => ({
       ...base,
@@ -96,6 +114,11 @@ export function getEntries(locale: Locale): Entry[] {
       title: c.contact.title,
       subtitle: c.contact.subtitle,
       paragraphs: [c.contact.email],
+      links: [
+        { label: c.ui.cv, href: cvHref(locale), download: true },
+        { label: "E-Mail", href: `mailto:${c.contact.email}` },
+        ...c.contact.links,
+      ],
     },
   ];
 }
