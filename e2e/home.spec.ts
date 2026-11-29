@@ -180,3 +180,57 @@ test.describe("mobile list", () => {
     );
   });
 });
+
+const stations = {
+  de: [
+    [
+      "professional-developer",
+      "Professional Software Developer",
+      "04/2026 – heute",
+    ],
+    ["junior-developer", "Junior Frontend Developer", "07/2025 – 03/2026"],
+    [
+      "frontend-internship",
+      "Frontend Developer (Praktikum)",
+      "01/2025 – 06/2025",
+    ],
+    ["joypix", "Frontend Developer", "09/2024 – 03/2025"],
+    ["layback-surfcamp", "Gründer & Geschäftsführer", "01/2019 – 04/2024"],
+  ],
+  en: [
+    [
+      "professional-developer",
+      "Professional Software Developer",
+      "04/2026 – present",
+    ],
+    ["junior-developer", "Junior Frontend Developer", "07/2025 – 03/2026"],
+    [
+      "frontend-internship",
+      "Frontend Developer (Internship)",
+      "01/2025 – 06/2025",
+    ],
+    ["joypix", "Frontend Developer", "09/2024 – 03/2025"],
+    ["layback-surfcamp", "Founder & Managing Director", "01/2019 – 04/2024"],
+  ],
+} as const;
+
+for (const locale of locales) {
+  test(`/${locale} shows every station in the list and at its own address`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+    const links = nav(page).locator('a[href^="/' + locale + '/"]');
+    for (const [slug, role] of stations[locale]) {
+      await expect(
+        nav(page).locator(`a[href="/${locale}/${slug}"]`),
+      ).toContainText(role);
+    }
+    expect(await links.count()).toBeGreaterThanOrEqual(5);
+    for (const [slug, role, period] of stations[locale]) {
+      await page.goto(`/${locale}/${slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(role);
+      await expect(page.locator("article")).toContainText(period);
+      await expect(page.locator("article li").first()).toBeVisible();
+    }
+  });
+}
