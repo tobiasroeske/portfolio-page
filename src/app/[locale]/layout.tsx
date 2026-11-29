@@ -7,6 +7,7 @@ import { LocaleSwitch } from "@/components/LocaleSwitch";
 import { ThemeToggle, buttonClass } from "@/components/ThemeToggle";
 import { themeScript } from "@/components/theme-script";
 import { getContent } from "@/content";
+import { cvHref } from "@/content/cv";
 import { entryHref, groupEntries } from "@/content/entries";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { locales } from "@/i18n/routing";
@@ -76,7 +77,7 @@ export default async function LocaleLayout({
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href={`/cv-${locale}.pdf`} download className={buttonClass}>
+              <a href={cvHref(locale)} download className={buttonClass}>
                 {ui.cv}
               </a>
               <Link href={`/${locale}/contact`} className={buttonClass}>
