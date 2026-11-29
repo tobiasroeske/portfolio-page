@@ -26,10 +26,10 @@ In Umami muss die Domain der Website (`portfolio-page-umber-six.vercel.app`) ein
 
 ## 3. Foto
 
-Datei in guter Auflösung (mind. ca. 1200 px Kantenlänge, JPG/PNG/WebP) ablegen unter:
+Datei in guter Auflösung (mind. ca. 1200 px Kantenlänge, WebP bevorzugt) ablegen unter:
 
 ```
-public/images/profil.jpg
+public/images/profil.webp
 ```
 
 Das Layout skaliert das Bild; das Original darf also gross sein.

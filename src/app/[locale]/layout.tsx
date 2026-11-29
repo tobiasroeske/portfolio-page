@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { EntryList } from "@/components/EntryList";
+import { LauncherShell } from "@/components/LauncherShell";
+import { LocaleSwitch } from "@/components/LocaleSwitch";
+import { ThemeToggle, buttonClass } from "@/components/ThemeToggle";
+import { themeScript } from "@/components/theme-script";
 import { getContent } from "@/content";
+import { cvHref } from "@/content/cv";
+import { entryHref, groupEntries } from "@/content/entries";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { locales } from "@/i18n/routing";
 import "../globals.css";
 
 export const dynamicParams = false;
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -22,10 +37,92 @@ export default async function LocaleLayout({
   params,
 }: LayoutProps<"/[locale]">) {
   const locale = await resolveLocale(params);
+  const content = getContent(locale);
+  const { ui } = content;
+  const groups = groupEntries(locale).map((g) => ({
+    ...g,
+    entries: g.entries.map((e) => ({
+      slug: e.slug,
+      href: entryHref(locale, e),
+      label: e.label,
+      hint: e.hint,
+    })),
+  }));
 
   return (
-    <html lang={locale}>
-      <body className="bg-white text-neutral-900">{children}</body>
+    <html
+      lang={locale}
+      className={`${inter.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="m-0">
+        <div className="mx-auto flex min-h-dvh max-w-[1180px] flex-col px-4 py-3 md:h-dvh">
+          <header className="flex flex-wrap items-center justify-between gap-3 pb-3">
+            <div className="flex flex-wrap items-baseline gap-x-2.5">
+              <p className="text-[1.05rem] font-semibold tracking-[-0.02em]">
+                {content.name}
+              </p>
+              <p className="text-mute text-[13px]">
+                {content.role} · {content.location}
+              </p>
+              <p className="text-mute text-[13px]">
+                <span
+                  aria-hidden="true"
+                  className="bg-ok mr-1.5 inline-block size-[7px] rounded-full"
+                />
+                {content.availability}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a href={cvHref(locale)} download className={buttonClass}>
+                {ui.cv}
+              </a>
+              <Link href={`/${locale}/contact`} className={buttonClass}>
+                {ui.contact}
+              </Link>
+              <ThemeToggle label={ui.theme} />
+              <LocaleSwitch locale={locale} />
+            </div>
+          </header>
+          <LauncherShell
+            nav={
+              <nav
+                id="inhalte"
+                aria-label={ui.navLabel}
+                className="border-line hidden min-h-0 flex-col group-data-[list=true]:flex md:flex md:border-r"
+              >
+                <EntryList groups={groups} />
+                <ul
+                  aria-label={ui.legalNav}
+                  className="border-line text-mute flex gap-4 border-t px-3.5 py-2 font-mono text-[11px]"
+                >
+                  <li>
+                    <Link
+                      href={`/${locale}/legal/imprint`}
+                      className="hover:text-fg"
+                    >
+                      {ui.imprint}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={`/${locale}/legal/privacy`}
+                      className="hover:text-fg"
+                    >
+                      {ui.privacy}
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+            }
+          >
+            {children}
+          </LauncherShell>
+        </div>
+      </body>
     </html>
   );
 }
