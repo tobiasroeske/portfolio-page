@@ -1,13 +1,8 @@
-import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
 import { getContent } from "@/content";
-import { isLocale } from "@/i18n/routing";
+import { resolveLocale } from "@/i18n/resolve-locale";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  setRequestLocale(locale);
-  const content = getContent(locale);
+  const content = getContent(await resolveLocale(params));
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-24">

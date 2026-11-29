@@ -11,6 +11,12 @@ function leafPaths(value: unknown, prefix = ""): string[] {
   return [prefix];
 }
 
+function getAtPath(value: unknown, path: string): unknown {
+  return path
+    .split(".")
+    .reduce<unknown>((o, k) => (o as Record<string, unknown>)[k], value);
+}
+
 describe("getContent", () => {
   it("shows the name in every locale", () => {
     for (const locale of locales) {
@@ -24,12 +30,7 @@ describe("getContent", () => {
     expect(leafPaths(en).sort()).toEqual(leafPaths(de).sort());
     for (const content of [de, en]) {
       for (const path of leafPaths(content)) {
-        const text = path
-          .split(".")
-          .reduce<unknown>(
-            (o, k) => (o as Record<string, unknown>)[k],
-            content,
-          );
+        const text = getAtPath(content, path);
         expect(typeof text === "string" && text.trim().length > 0).toBe(true);
       }
     }
