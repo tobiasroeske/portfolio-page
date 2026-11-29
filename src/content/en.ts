@@ -43,6 +43,7 @@ export const en: Content = {
   timeline: [
     {
       slug: "professional-developer",
+      start: "2026-04",
       role: "Professional Software Developer",
       org: "easylearn Schweiz AG, Hünenberg",
       period: "04/2026 – today",
@@ -55,6 +56,7 @@ export const en: Content = {
     },
     {
       slug: "junior-developer",
+      start: "2025-07",
       role: "Junior Frontend Developer",
       org: "easylearn Schweiz AG, Hünenberg",
       period: "07/2025 – 03/2026",
@@ -65,6 +67,7 @@ export const en: Content = {
     },
     {
       slug: "frontend-internship",
+      start: "2025-01",
       role: "Frontend Developer (Internship)",
       org: "easylearn Schweiz AG, Hünenberg",
       period: "01/2025 – 06/2025",
@@ -75,6 +78,7 @@ export const en: Content = {
     },
     {
       slug: "joypix",
+      start: "2024-09",
       role: "Frontend Developer",
       org: "Joypix Inc., Remote (USA)",
       period: "09/2024 – 03/2025",
@@ -85,6 +89,7 @@ export const en: Content = {
     },
     {
       slug: "layback-surfcamp",
+      start: "2019-01",
       role: "Founder & Managing Director",
       org: "Layback Surfcamp S.L., Galicia",
       period: "01/2019 – 04/2024",

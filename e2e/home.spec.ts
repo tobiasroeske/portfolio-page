@@ -161,3 +161,22 @@ test("detail fades in over about 150 ms and respects reduced motion", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect((await anim()).name).toBe("none");
 });
+
+test.describe("mobile list", () => {
+  test.use({ viewport: { width: 390, height: 800 } });
+
+  test("stays open on language switch and closes when picking the current entry", async ({
+    page,
+  }) => {
+    await page.goto("/de#inhalte");
+    await expect(nav(page)).toBeVisible();
+    await page.getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/en#inhalte$/);
+    await expect(nav(page)).toBeVisible();
+    await nav(page).getByRole("link", { name: "About me" }).click();
+    await expect(nav(page)).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "About me",
+    );
+  });
+});

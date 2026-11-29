@@ -56,7 +56,7 @@ export function getEntries(locale: Locale): Entry[] {
       slug: s.slug,
       group: "timeline",
       label: s.role,
-      hint: s.period.slice(3, 7), // start year of "MM/YYYY – …"
+      hint: s.start.slice(0, 4),
       eyebrow: `${g.timeline} · ${s.period}`,
       title: s.role,
       subtitle: s.org,

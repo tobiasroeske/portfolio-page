@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { resolveLocale } from "@/i18n/resolve-locale";
@@ -9,6 +10,16 @@ const pages = ["imprint", "privacy"] as const;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => pages.map((page) => ({ locale, page })));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/legal/[page]">): Promise<Metadata> {
+  const locale = await resolveLocale(params);
+  const { page } = await params;
+  const { ui, name } = getContent(locale);
+  const title = page === "imprint" ? ui.imprint : ui.privacy;
+  return { title: `${title} – ${name}`, robots: { index: false } };
 }
 
 /** Placeholder until the legal texts (Impressum, Datenschutz) are written. */

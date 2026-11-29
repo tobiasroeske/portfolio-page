@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/routing";
 import { getContent } from "./index";
+import { contentSchema } from "./schema";
 import { entryHref, findEntry, getEntries, groupEntries } from "./entries";
 
 describe("getEntries", () => {
@@ -64,5 +65,25 @@ describe("findEntry", () => {
   it("finds by slug and returns undefined for unknown slugs", () => {
     expect(findEntry("de", "about")?.group).toBe("start");
     expect(findEntry("de", "nope")).toBeUndefined();
+  });
+});
+
+describe("contentSchema slugs", () => {
+  it("rejects reserved and duplicate slugs", () => {
+    const base = structuredClone(getContent("de"));
+    const clash = structuredClone(base);
+    clash.projects[0]!.slug = "contact";
+    expect(contentSchema.safeParse(clash).success).toBe(false);
+    const dup = structuredClone(base);
+    dup.projects[0]!.slug = dup.timeline[0]!.slug;
+    expect(contentSchema.safeParse(dup).success).toBe(false);
+    expect(contentSchema.safeParse(base).success).toBe(true);
+  });
+
+  it("derives the list hint from the structured start date", () => {
+    const hints = getEntries("de")
+      .filter((e) => e.group === "timeline")
+      .map((e) => e.hint);
+    expect(hints).toEqual(["2026", "2025", "2025", "2024", "2019"]);
   });
 });
