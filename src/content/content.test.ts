@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getContent } from "./index";
+import { getContent, getStationPeriod } from "./index";
+import { contentSchema } from "./schema";
 import { locales } from "@/i18n/routing";
 
 function leafPaths(value: unknown, prefix = ""): string[] {
@@ -33,6 +34,39 @@ describe("getContent", () => {
         const text = getAtPath(content, path);
         expect(typeof text === "string" && text.trim().length > 0).toBe(true);
       }
+    }
+  });
+});
+
+describe("timeline", () => {
+  it("is sorted newest first in every locale", () => {
+    for (const locale of locales) {
+      const starts = getContent(locale).timeline.map((s) => s.start);
+      expect(starts).toEqual([...starts].sort().reverse());
+    }
+  });
+
+  it("renders an open end as 'heute' / 'present' and closed ends as dates", () => {
+    const [current, previous] = getContent("de").timeline;
+    expect(getStationPeriod("de", current!)).toBe("04/2026 – heute");
+    expect(getStationPeriod("en", getContent("en").timeline[0]!)).toBe(
+      "04/2026 – present",
+    );
+    expect(getStationPeriod("de", previous!)).toBe("07/2025 – 03/2026");
+  });
+
+  it("has exactly one ongoing station, the newest", () => {
+    const ongoing = getContent("de").timeline.filter(
+      (s) => s.end === "present",
+    );
+    expect(ongoing.map((s) => s.slug)).toEqual(["professional-developer"]);
+  });
+
+  it("rejects stations with fewer than 2 or more than 4 bullets", () => {
+    for (const bullets of [["a"], ["a", "b", "c", "d", "e"]]) {
+      const c = structuredClone(getContent("de"));
+      c.timeline[0]!.bullets = bullets;
+      expect(contentSchema.safeParse(c).success).toBe(false);
     }
   });
 });
