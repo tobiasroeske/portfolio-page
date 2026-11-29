@@ -38,6 +38,10 @@ export function LauncherShell({
   return (
     <div
       data-list={listOpen}
+      onClickCapture={(e) => {
+        // Picking the already-open entry changes no path, so close explicitly.
+        if ((e.target as Element).closest("#inhalte a")) setListOpen(false);
+      }}
       className="group border-line bg-panel grid min-h-0 flex-1 overflow-hidden rounded-xl border shadow-[0_24px_60px_-24px_rgb(0_0_0/0.5)] md:grid-cols-[minmax(260px,340px)_minmax(0,1fr)]"
     >
       {nav}
