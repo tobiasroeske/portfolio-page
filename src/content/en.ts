@@ -18,6 +18,7 @@ export const en: Content = {
     legalNav: "Legal",
     imprint: "Imprint",
     privacy: "Privacy",
+    links: { live: "View live", github: "GitHub" },
     legalPending: "This text is coming soon.",
     groups: {
       start: "Start",
@@ -109,6 +110,8 @@ export const en: Content = {
         "Bookings, payments and content in one system that I needed myself as a business owner.",
       ],
       tags: ["Next.js", "Payload CMS", "Supabase", "Docker", "Stripe"],
+      links: [{ kind: "live", url: "https://laybackresurf.com" }],
+      workSample: false,
     },
     {
       slug: "ai-translator",
@@ -119,6 +122,13 @@ export const en: Content = {
         "Paste a business text, the source language is detected and the translation streams in live. With AI labelling under the AI Act and a liability notice.",
       ],
       tags: ["Next.js", "TypeScript", "Vercel AI SDK", "Supabase", "Mistral"],
+      links: [
+        {
+          kind: "github",
+          url: "https://github.com/tobiasroeske/ai-translator-kmu",
+        },
+      ],
+      workSample: false,
     },
     {
       slug: "theming-feature",
@@ -129,6 +139,18 @@ export const en: Content = {
         "Implemented independently from requirements through architecture to rollout, secured by a CI/CD pipeline. No code and no screenshots here, description only.",
       ],
       tags: ["React", "TypeScript", "CI/CD"],
+      links: [],
+      workSample: true,
+    },
+    {
+      slug: "llm-booking",
+      title: "LLM booking system",
+      subtitle: "Bookings by conversation instead of forms",
+      status: "in progress",
+      body: ["A booking system with LLM integration. Work in progress."],
+      tags: ["TypeScript", "LLM"],
+      links: [],
+      workSample: false,
     },
     {
       slug: "monitoring-dashboard",
@@ -137,6 +159,8 @@ export const en: Content = {
       status: "university",
       body: ["Simulated sensor data flows into the dashboard in real time."],
       tags: ["Python", "Kafka", "InfluxDB", "Grafana"],
+      links: [],
+      workSample: false,
     },
   ],
   skills: {

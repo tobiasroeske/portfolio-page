@@ -23,6 +23,7 @@ export type Entry = {
   bullets: string[];
   tags: string[];
   facts: { label: string; value: string }[];
+  links: { label: string; href: string }[];
 };
 
 const ROOT_SLUG = "about";
@@ -33,6 +34,7 @@ const base = {
   bullets: [],
   tags: [],
   facts: [],
+  links: [],
 } satisfies Partial<Entry>;
 
 /** Derives every launcher entry from the content, in display order. */
@@ -73,6 +75,7 @@ export function getEntries(locale: Locale): Entry[] {
       subtitle: p.subtitle,
       paragraphs: p.body,
       tags: p.tags,
+      links: p.links.map((l) => ({ label: c.ui.links[l.kind], href: l.url })),
     })),
     {
       ...base,

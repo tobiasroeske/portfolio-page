@@ -8,7 +8,8 @@ function leafPaths(value: unknown, prefix = ""): string[] {
       leafPaths(child, prefix ? `${prefix}.${key}` : key),
     );
   }
-  return [prefix];
+  // Flags such as workSample are structure, not text.
+  return typeof value === "boolean" ? [] : [prefix];
 }
 
 function getAtPath(value: unknown, path: string): unknown {

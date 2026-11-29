@@ -48,6 +48,22 @@ export function EntryView({
           ))}
         </ul>
       )}
+      {entry.links.length > 0 && (
+        <ul className="mb-4 flex flex-wrap gap-2.5 text-sm">
+          {entry.links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-line bg-panel hover:border-accent inline-block rounded-md border px-2.5 py-1"
+              >
+                {l.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {entry.facts.length > 0 && (
         <dl className="mt-5 grid gap-2.5">
           {entry.facts.map((f) => (

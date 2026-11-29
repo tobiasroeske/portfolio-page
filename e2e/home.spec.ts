@@ -52,6 +52,8 @@ for (const locale of locales) {
         `/${locale}`,
         `/${locale}/professional-developer`,
         `/${locale}/surfcamp-booking`,
+        `/${locale}/ai-translator`,
+        `/${locale}/llm-booking`,
         `/${locale}/skills`,
       ]) {
         await page.goto(path);
@@ -179,4 +181,32 @@ test.describe("mobile list", () => {
       "About me",
     );
   });
+});
+
+test("all projects are in the list and have a card; external links are safe", async ({
+  page,
+}) => {
+  await page.goto("/de");
+  const projects = [
+    ["surfcamp-booking", "Surfcamp-Buchungssystem"],
+    ["ai-translator", "AI Translator KMU"],
+    ["theming-feature", "Theming-Feature"],
+    ["llm-booking", "LLM-Buchungssystem"],
+    ["monitoring-dashboard", "Monitoring Dashboard"],
+  ] as const;
+  for (const [slug, title] of projects) {
+    await expect(nav(page).locator(`a[href="/de/${slug}"]`)).toBeVisible();
+    await page.goto(`/de/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    for (const link of await page.locator("article a[href^=http]").all()) {
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+  }
+  await page.goto("/de/surfcamp-booking");
+  await expect(
+    page.getByRole("link", { name: /Live ansehen/ }),
+  ).toHaveAttribute("href", "https://laybackresurf.com");
+  await page.goto("/de/theming-feature");
+  await expect(page.locator("article a[href^=http]")).toHaveCount(0);
 });
