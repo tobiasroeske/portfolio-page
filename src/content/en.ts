@@ -158,6 +158,6 @@ export const en: Content = {
   contact: {
     title: "Get in touch",
     subtitle: "Lucerne, Switzerland",
-    email: "info@tobias-roeske.ch",
+    email: "roeske.tobias@gmail.com",
   },
 };
