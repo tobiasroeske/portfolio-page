@@ -23,7 +23,10 @@ Ein Projekt, das bei einem Arbeitgeber entstanden ist (z. B. das Theming-Feature
 Ein Link auf die Seite, der pro Bewerbung eine Kennung der Firma trägt (z. B. `?via=apptiva`), damit Analytics zeigen, ob die Firma die Seite geöffnet hat. Ändert nichts am Inhalt – keine personalisierte Begrüssung.
 
 **Skill** (`Skill`)
-Eine Technologie oder Methode aus dem Tech-Stack (z. B. React, Playwright, SCORM), gruppiert nach **Skill-Kategorie** (Frontend, Testing, Backend & Infra, …).
+Eine Technologie oder Methode aus dem Tech-Stack (z. B. React, Playwright, SCORM), gruppiert nach **Skill-Kategorie** (Frontend, Testing, Backend & Infra, …). Ein Skill ist mit den Stationen und Projekten verknüpft, in denen er eingesetzt wurde – keine Selbsteinschätzung in Prozent oder Sternen.
+
+**Ausbildung** (`education`)
+Abschlüsse und Weiterbildungen (Studium, Developer Akademie, Kurse, Workshops). Getrennt vom Werdegang; ohne Noten.
 
 ## Sprache
 
