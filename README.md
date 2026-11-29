@@ -31,6 +31,10 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husk
 
 Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`. Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`), das gegen das Schema validiert. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
 
+## Handgriffe
+
+Manuelle Schritte (Vercel, Umami, Foto, CV-PDFs): [docs/handgriffe.md](docs/handgriffe.md).
+
 ## CI und Branch Protection
 
 Der Workflow `.github/workflows/ci.yml` (Job `ci`) führt lint → format:check → typecheck → test → build → e2e aus. `main` ist geschützt (Einstellung auf GitHub): nur per PR, Status-Check `ci` Pflicht, keine Pflicht-Reviews, kein Force-Push, keine Löschung.
