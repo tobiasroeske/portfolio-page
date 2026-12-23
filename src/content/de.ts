@@ -19,6 +19,7 @@ export const de: Content = {
     imprint: "Impressum",
     privacy: "Datenschutz",
     present: "heute",
+    links: { live: "Live ansehen", github: "GitHub" },
     legalPending: "Dieser Text folgt.",
     groups: {
       start: "Start",
@@ -140,6 +141,8 @@ export const de: Content = {
         "Buchungen, Zahlungen und Inhalte in einem System, das ich als Unternehmer selbst brauchte.",
       ],
       tags: ["Next.js", "Payload CMS", "Supabase", "Docker", "Stripe"],
+      links: [{ kind: "live", url: "https://laybackresurf.com" }],
+      workSample: false,
     },
     {
       slug: "ai-translator",
@@ -150,6 +153,13 @@ export const de: Content = {
         "Geschäftstexte einfügen, die Quellsprache wird erkannt und die Übersetzung läuft live ein. Mit KI-Kennzeichnung nach AI Act und Haftungshinweis.",
       ],
       tags: ["Next.js", "TypeScript", "Vercel AI SDK", "Supabase", "Mistral"],
+      links: [
+        {
+          kind: "github",
+          url: "https://github.com/tobiasroeske/ai-translator-kmu",
+        },
+      ],
+      workSample: false,
     },
     {
       slug: "theming-feature",
@@ -160,6 +170,18 @@ export const de: Content = {
         "Von den Anforderungen über die Architektur bis zum Rollout eigenständig umgesetzt, abgesichert durch eine CI/CD-Pipeline. Hier gibt es keinen Code und keine Screenshots, nur die Beschreibung.",
       ],
       tags: ["React", "TypeScript", "CI/CD"],
+      links: [],
+      workSample: true,
+    },
+    {
+      slug: "llm-booking",
+      title: "LLM-Buchungssystem",
+      subtitle: "Buchungen im Gespräch statt im Formular",
+      status: "in Arbeit",
+      body: ["Ein Buchungssystem mit LLM-Anbindung. Noch in Arbeit."],
+      tags: ["TypeScript", "LLM"],
+      links: [],
+      workSample: false,
     },
     {
       slug: "monitoring-dashboard",
@@ -168,6 +190,13 @@ export const de: Content = {
       status: "Uni",
       body: ["Simulierte Sensordaten fliessen in Echtzeit ins Dashboard."],
       tags: ["Python", "Kafka", "InfluxDB", "Grafana"],
+      links: [
+        {
+          kind: "github",
+          url: "https://github.com/tobiasroeske/rotorwind-prototype",
+        },
+      ],
+      workSample: false,
     },
   ],
   skills: {

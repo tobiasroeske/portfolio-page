@@ -14,6 +14,11 @@ const station = z.object({
   bullets: z.array(text).min(2).max(4),
 });
 
+const link = z.object({
+  kind: z.enum(["live", "github"]),
+  url: z.url({ protocol: /^https$/ }),
+});
+
 const project = z.object({
   slug,
   title: text,
@@ -21,6 +26,8 @@ const project = z.object({
   status: text,
   body: texts,
   tags: texts,
+  links: z.array(link),
+  workSample: z.boolean(),
 });
 
 const reservedSlugs = ["about", "education", "skills", "contact", "legal"];
@@ -43,6 +50,7 @@ export const contentSchema = z
       privacy: text,
       present: text,
       legalPending: text,
+      links: z.object({ live: text, github: text }),
       groups: z.object({
         start: text,
         timeline: text,
@@ -79,6 +87,15 @@ export const contentSchema = z
     }),
   })
   .superRefine((c, ctx) => {
+    c.projects.forEach((p, i) => {
+      if (p.workSample && p.links.length > 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["projects", i, "links"],
+          message: "A work sample must not link to code or a live site",
+        });
+      }
+    });
     const seen = new Set(reservedSlugs);
     for (const [key, items] of [
       ["timeline", c.timeline],
@@ -97,6 +114,6 @@ export const contentSchema = z
     }
   });
 
-export type Content = z.infer<typeof contentSchema>;
+export type Content = z.output<typeof contentSchema>;
 export type Station = z.infer<typeof station>;
-export type Project = z.infer<typeof project>;
+export type Project = z.output<typeof project>;

@@ -91,6 +91,7 @@ export function getEntries(locale: Locale): Entry[] {
       subtitle: p.subtitle,
       paragraphs: p.body,
       tags: p.tags,
+      links: p.links.map((l) => ({ label: c.ui.links[l.kind], href: l.url })),
     })),
     {
       ...base,
