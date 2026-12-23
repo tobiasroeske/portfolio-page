@@ -31,6 +31,8 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husk
 
 Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`. Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`), das gegen das Schema validiert. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
 
+Skills stehen mit `id` und Name in `skills.categories`. Stationen und Projekte referenzieren sie über `skills: ["react", …]`; die Gegenrichtung (Skill → Stationen/Projekte) leitet `src/content/skills.ts` ab. Technologien, die nur auf der Projektkarte stehen sollen, kommen in `otherTech`.
+
 ## Handgriffe
 
 Manuelle Schritte (Vercel, Umami, Foto, CV-PDFs): [docs/handgriffe.md](docs/handgriffe.md).

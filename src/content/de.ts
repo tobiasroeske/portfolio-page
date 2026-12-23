@@ -85,6 +85,19 @@ export const de: Content = {
         "Kurseditor-Features von der Anforderung bis zum Deployment",
         "WCAG-Linting-Regeln eingeführt, Standard in Code Reviews",
       ],
+      skills: [
+        "typescript",
+        "react",
+        "zustand",
+        "playwright",
+        "ci-cd",
+        "scorm",
+        "cmi5",
+        "lms-architecture",
+        "git",
+        "gitlab",
+        "wcag",
+      ],
     },
     {
       slug: "junior-developer",
@@ -96,6 +109,16 @@ export const de: Content = {
       bullets: [
         "Eigenständige Feature-Entwicklung in React und Next.js",
         "Legacy-Refactoring und Einführung von Tests",
+      ],
+      skills: [
+        "typescript",
+        "react",
+        "nextjs",
+        "zustand",
+        "vitest",
+        "scorm",
+        "git",
+        "gitlab",
       ],
     },
     {
@@ -109,6 +132,7 @@ export const de: Content = {
         "Feature-Entwicklung in React und Next.js",
         "Lernkritische Bereiche barrierefrei umgesetzt",
       ],
+      skills: ["typescript", "react", "nextjs", "git", "gitlab", "wcag"],
     },
     {
       slug: "joypix",
@@ -121,6 +145,7 @@ export const de: Content = {
         "Gaming-Social-Media-Plattform mit Next.js und Tailwind CSS",
         "Code Reviews, Testing und Code-Konventionen eingeführt",
       ],
+      skills: ["react", "nextjs", "tailwind", "nodejs", "git"],
     },
     {
       slug: "layback-surfcamp",
@@ -133,6 +158,14 @@ export const de: Content = {
         "Aufbau und Führung von null: 4 Mitarbeitende, bis zu 200 Buchungswochen pro Jahr",
         "Eigenes Buchungssystem entwickelt, live im Einsatz",
       ],
+      skills: [
+        "react",
+        "nextjs",
+        "payload",
+        "postgresql",
+        "supabase",
+        "docker",
+      ],
     },
   ],
   projects: [
@@ -144,7 +177,15 @@ export const de: Content = {
       body: [
         "Buchungen, Zahlungen und Inhalte in einem System, das ich als Unternehmer selbst brauchte.",
       ],
-      tags: ["Next.js", "Payload CMS", "Supabase", "Docker", "Stripe"],
+      skills: [
+        "react",
+        "nextjs",
+        "payload",
+        "postgresql",
+        "supabase",
+        "docker",
+      ],
+      otherTech: ["Stripe"],
       links: [{ kind: "live", url: "https://laybackresurf.com" }],
       workSample: false,
     },
@@ -156,7 +197,8 @@ export const de: Content = {
       body: [
         "Geschäftstexte einfügen, die Quellsprache wird erkannt und die Übersetzung läuft live ein. Mit KI-Kennzeichnung nach AI Act und Haftungshinweis.",
       ],
-      tags: ["Next.js", "TypeScript", "Vercel AI SDK", "Supabase", "Mistral"],
+      skills: ["react", "nextjs", "typescript", "supabase"],
+      otherTech: ["Vercel AI SDK", "Mistral"],
       links: [
         {
           kind: "github",
@@ -173,7 +215,8 @@ export const de: Content = {
       body: [
         "Von den Anforderungen über die Architektur bis zum Rollout eigenständig umgesetzt, abgesichert durch eine CI/CD-Pipeline. Hier gibt es keinen Code und keine Screenshots, nur die Beschreibung.",
       ],
-      tags: ["React", "TypeScript", "CI/CD"],
+      skills: ["react", "typescript", "ci-cd", "scorm"],
+      otherTech: [],
       links: [],
       workSample: true,
     },
@@ -185,7 +228,8 @@ export const de: Content = {
       body: [
         "Beantwortet Anfragen einer Surfschule und plant Surfkurse mit Hilfe eines LLM. In aktiver Entwicklung.",
       ],
-      tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "LLM"],
+      skills: ["react", "typescript", "postgresql"],
+      otherTech: ["FastAPI", "LLM"],
       links: [],
       workSample: false,
     },
@@ -195,7 +239,8 @@ export const de: Content = {
       subtitle: "Echtzeit-Monitoring einer simulierten Industrieturbine",
       status: "Uni",
       body: ["Simulierte Sensordaten fliessen in Echtzeit ins Dashboard."],
-      tags: ["Python", "Kafka", "InfluxDB", "Grafana"],
+      skills: ["docker"],
+      otherTech: ["Python", "Kafka", "InfluxDB", "Grafana"],
       links: [
         {
           kind: "github",
@@ -208,17 +253,53 @@ export const de: Content = {
   skills: {
     title: "Tech-Stack",
     subtitle: "Nach Kategorie",
+    hint: "Wähle einen Skill, um die Stationen und Projekte zu sehen, in denen ich ihn eingesetzt habe.",
+    usedIn: "eingesetzt in",
     categories: [
       {
         name: "Frontend",
-        items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Zustand"],
+        items: [
+          { id: "typescript", name: "TypeScript" },
+          { id: "react", name: "React" },
+          { id: "nextjs", name: "Next.js" },
+          { id: "tailwind", name: "Tailwind CSS" },
+          { id: "zustand", name: "Zustand" },
+        ],
       },
-      { name: "Testing", items: ["Playwright", "Vitest"] },
+      {
+        name: "Testing",
+        items: [
+          { id: "playwright", name: "Playwright" },
+          { id: "vitest", name: "Vitest" },
+        ],
+      },
       {
         name: "Backend & Infra",
-        items: ["Node.js", "PostgreSQL", "Supabase", "Docker", "CI/CD"],
+        items: [
+          { id: "nodejs", name: "Node.js" },
+          { id: "postgresql", name: "PostgreSQL" },
+          { id: "supabase", name: "Supabase" },
+          { id: "payload", name: "Payload CMS" },
+          { id: "docker", name: "Docker" },
+          { id: "ci-cd", name: "CI/CD" },
+        ],
       },
-      { name: "eLearning", items: ["SCORM 1.2", "CMI5", "LMS-Architektur"] },
+      {
+        name: "eLearning",
+        items: [
+          { id: "scorm", name: "SCORM 1.2" },
+          { id: "cmi5", name: "CMI5" },
+          { id: "lms-architecture", name: "LMS-Architektur" },
+        ],
+      },
+      {
+        name: "Tools",
+        items: [
+          { id: "git", name: "Git" },
+          { id: "gitlab", name: "GitLab" },
+          { id: "wcag", name: "WCAG" },
+        ],
+      },
     ],
   },
   contact: {

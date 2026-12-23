@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { EntryList } from "@/components/EntryList";
 import { LauncherShell } from "@/components/LauncherShell";
+import { SkillSelectionProvider } from "@/components/SkillSelection";
 import { LocaleSwitch } from "@/components/LocaleSwitch";
 import { ThemeToggle, buttonClass } from "@/components/ThemeToggle";
 import { themeScript } from "@/components/theme-script";
@@ -87,40 +88,42 @@ export default async function LocaleLayout({
               <LocaleSwitch locale={locale} />
             </div>
           </header>
-          <LauncherShell
-            nav={
-              <nav
-                id="inhalte"
-                aria-label={ui.navLabel}
-                className="border-line hidden min-h-0 flex-col group-data-[list=true]:flex md:flex md:border-r"
-              >
-                <EntryList groups={groups} />
-                <ul
-                  aria-label={ui.legalNav}
-                  className="border-line text-mute flex gap-4 border-t px-3.5 py-2 font-mono text-[11px]"
+          <SkillSelectionProvider>
+            <LauncherShell
+              nav={
+                <nav
+                  id="inhalte"
+                  aria-label={ui.navLabel}
+                  className="border-line hidden min-h-0 flex-col group-data-[list=true]:flex md:flex md:border-r"
                 >
-                  <li>
-                    <Link
-                      href={`/${locale}/legal/imprint`}
-                      className="hover:text-fg"
-                    >
-                      {ui.imprint}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href={`/${locale}/legal/privacy`}
-                      className="hover:text-fg"
-                    >
-                      {ui.privacy}
-                    </Link>
-                  </li>
-                </ul>
-              </nav>
-            }
-          >
-            {children}
-          </LauncherShell>
+                  <EntryList groups={groups} />
+                  <ul
+                    aria-label={ui.legalNav}
+                    className="border-line text-mute flex gap-4 border-t px-3.5 py-2 font-mono text-[11px]"
+                  >
+                    <li>
+                      <Link
+                        href={`/${locale}/legal/imprint`}
+                        className="hover:text-fg"
+                      >
+                        {ui.imprint}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href={`/${locale}/legal/privacy`}
+                        className="hover:text-fg"
+                      >
+                        {ui.privacy}
+                      </Link>
+                    </li>
+                  </ul>
+                </nav>
+              }
+            >
+              {children}
+            </LauncherShell>
+          </SkillSelectionProvider>
         </div>
       </body>
     </html>
