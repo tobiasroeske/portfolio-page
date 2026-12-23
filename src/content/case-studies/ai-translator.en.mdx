@@ -1,0 +1,31 @@
+## Problem
+
+Small and medium-sized companies regularly write texts in several languages. For a university project on generative AI in business I built a translator that is cheap to run and clearly labels AI texts.
+
+## My role
+
+Solo project: from the prioritised list of requirements through the architecture to the finished application.
+
+## Stack
+
+<Stack />
+
+## Decisions
+
+### Replaceable language model
+
+Development uses a local model without API costs, production uses Mistral with data residency in the EU. Switching is a setting, not a rebuild.
+
+### Detect the language first
+
+A short, separate call checks only the beginning of the text. An unsupported language is caught before the translation starts.
+
+### The app adds the label, not the model
+
+The application knows for certain that a text comes from an AI. The notice therefore never depends on what the model answers.
+
+## Outcome
+
+Translations stream in live, single paragraphs can be translated again with a comment, and the history is protected per user. The demo starts locally with one command.
+
+<Links />

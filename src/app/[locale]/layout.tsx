@@ -47,6 +47,7 @@ export default async function LocaleLayout({
       href: entryHref(locale, e),
       label: e.label,
       hint: e.hint,
+      caseStudyHref: e.caseStudyHref,
     })),
   }));
 

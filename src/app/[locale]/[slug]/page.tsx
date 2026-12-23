@@ -37,7 +37,7 @@ export default async function EntryPage({
   if (!entry || slug === "about") notFound();
   const { ui, skills } = getContent(locale);
   return (
-    <EntryView entry={entry} allContentLabel={ui.allContent}>
+    <EntryView entry={entry} ui={ui}>
       {entry.group === "skills" && (
         <SkillExplorer
           categories={getSkillCategories(locale)}

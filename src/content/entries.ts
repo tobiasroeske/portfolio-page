@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import { hasCaseStudy } from "./case-study-slugs";
 import { cvHref } from "./cv";
 import { getContent, getStationPeriod } from "./index";
 
@@ -26,6 +27,8 @@ export type Entry = {
   facts: { label: string; value: string }[];
   links: { label: string; href: string; download?: boolean }[];
   photo?: { src: string; alt: string };
+  /** Address of the case study, for projects that have one. */
+  caseStudyHref?: string;
 };
 
 const ROOT_SLUG = "about";
@@ -95,6 +98,9 @@ export function getEntries(locale: Locale): Entry[] {
       paragraphs: p.body,
       tags: [...p.skills.map((id) => skillNames.get(id)!), ...p.otherTech],
       links: p.links.map((l) => ({ label: c.ui.links[l.kind], href: l.url })),
+      caseStudyHref: hasCaseStudy(p.slug)
+        ? `${entryHref(locale, p)}/case-study`
+        : undefined,
     })),
     {
       ...base,

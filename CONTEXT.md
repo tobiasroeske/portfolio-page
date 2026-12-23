@@ -14,7 +14,7 @@ Die chronologische Liste aller Stationen. Schwerpunkt liegt auf der Entwicklerze
 Etwas, das Tobias gebaut hat und auf der Seite gezeigt wird. Jedes Projekt erscheint als **Projektkarte**; ausgewählte Projekte haben zusätzlich eine **Case Study**.
 
 **Case Study**
-Die Detailseite eines Projekts: Problem → Architektur → Entscheidungen → Ergebnis. Kurz und auf einen Blick erfassbar, kein langer Artikel.
+Die Detailseite eines Projekts: Problem · Meine Rolle · Stack · Entscheidungen (2–3) · Ergebnis. Kurz und auf einen Blick erfassbar, kein langer Artikel.
 
 **Arbeitsprobe**
 Ein Projekt, das bei einem Arbeitgeber entstanden ist (z. B. das Theming-Feature bei easylearn). Wird nur beschrieben – kein Code, keine Screenshots, keine Produktgeheimnisse oder internen Details. Kann trotzdem eine Case Study haben.

@@ -1,0 +1,31 @@
+## Problem
+
+Kleine und mittlere Unternehmen schreiben regelmässig Texte in mehreren Sprachen. Für ein Uni-Projekt über generative KI im Unternehmen habe ich einen Übersetzer gebaut, der günstig läuft und KI-Texte klar kennzeichnet.
+
+## Meine Rolle
+
+Einzelprojekt: von der priorisierten Anforderungsliste über die Architektur bis zur fertigen Anwendung.
+
+## Stack
+
+<Stack />
+
+## Entscheidungen
+
+### Austauschbares Sprachmodell
+
+In der Entwicklung läuft ein lokales Modell ohne API-Kosten, in Produktion Mistral mit Datenhaltung in der EU. Der Wechsel ist eine Einstellung, kein Umbau.
+
+### Sprache zuerst erkennen
+
+Ein kurzer, separater Aufruf prüft nur den Anfang des Textes. Eine nicht unterstützte Sprache fällt so auf, bevor die Übersetzung startet.
+
+### Die App kennzeichnet, nicht das Modell
+
+Dass ein Text von einer KI stammt, weiss die Anwendung sicher. Der Hinweis hängt deshalb nie von der Antwort des Modells ab.
+
+## Ergebnis
+
+Übersetzungen laufen live ein, einzelne Absätze lassen sich mit einem Kommentar neu übersetzen, und der Verlauf ist pro Person geschützt. Die Demo startet lokal mit einem Befehl.
+
+<Links />
