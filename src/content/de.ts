@@ -33,7 +33,7 @@ export const de: Content = {
     title: "Über mich",
     subtitle:
       "Fullstack Developer mit Unternehmer-Hintergrund: erst ein Surfcamp aufgebaut, jetzt Software, die im Betrieb besteht.",
-    interests: "Surfen · Reisen · Technik",
+    interests: "Ausdauersport · Surfen & Reisen · Musik",
     photoAlt: "Porträt von Tobias Roeske",
     body: [
       "Ich verantworte bei easylearn eine produktionskritische SCORM/CMI5-App für über 150 Unternehmenskunden, von der Architektur bis zum Deployment. Ich denke in Systemgrenzen, Contracts und Testbarkeit, nicht nur in Komponenten.",
@@ -56,15 +56,19 @@ export const de: Content = {
       },
       {
         period: "2024",
-        title: "Fullstack-Weiterbildung",
+        title: "Zertifizierter Front-End Developer",
         org: "Developer Akademie",
       },
       {
-        period: "2024",
+        period: "2025/26",
         title: "TypeScript-Vertiefung",
         org: "Total TypeScript",
       },
-      { period: "2025", title: "GenAI-Workshop", org: "Workshop" },
+      {
+        period: "2025",
+        title: "GenAI-Workshop zu Multi-Agent-Architekturen",
+        org: "easylearn, Leitung HSLU",
+      },
     ],
   },
   timeline: [
@@ -178,8 +182,10 @@ export const de: Content = {
       title: "LLM-Buchungssystem",
       subtitle: "Buchungen im Gespräch statt im Formular",
       status: "in Arbeit",
-      body: ["Ein Buchungssystem mit LLM-Anbindung. Noch in Arbeit."],
-      tags: ["TypeScript", "LLM"],
+      body: [
+        "Beantwortet Anfragen einer Surfschule und plant Surfkurse mit Hilfe eines LLM. In aktiver Entwicklung.",
+      ],
+      tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "LLM"],
       links: [],
       workSample: false,
     },
