@@ -29,9 +29,11 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husk
 
 ## Inhalte pflegen
 
-Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`. Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`), das gegen das Schema validiert. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
+Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`; Case Studies als MDX (siehe unten). Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`) und `getCaseStudy(locale, slug)` (`src/content/case-studies.ts`), die beide validieren. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
 
 Skills stehen mit `id` und Name in `skills.categories`. Stationen und Projekte referenzieren sie über `skills: ["react", …]`; die Gegenrichtung (Skill → Stationen/Projekte) leitet `src/content/skills.ts` ab. Technologien, die nur auf der Projektkarte stehen sollen, kommen in `otherTech`.
+
+**Case Studies** liegen als MDX pro Locale in `src/content/case-studies/<slug>.<locale>.mdx`; welche Projekte eine haben, steht in `src/content/case-study-slugs.ts`. Pflichtblöcke (als `##`, Reihenfolge fest, Titel wie in `ui.caseStudy.blocks`): Problem, Meine Rolle, Stack, Entscheidungen (2–3 Stück als `###`), Ergebnis. `<Stack />` und `<Links />` zeigen Stack und Links der Projektkarte. Fehlt ein Block, brechen Test und Build ab; bei einer Arbeitsprobe auch dann, wenn Code, Bilder oder Links vorkommen.
 
 ## Handgriffe
 

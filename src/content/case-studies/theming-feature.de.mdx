@@ -1,0 +1,29 @@
+## Problem
+
+Das Design von Kursen sollte sich im LMS konfigurieren lassen, statt fest in der App zu stehen.
+
+## Meine Rolle
+
+Ich habe das Feature bei easylearn eigenständig geplant und umgesetzt, von den Anforderungen über die Architektur bis zum Rollout.
+
+## Stack
+
+<Stack />
+
+## Entscheidungen
+
+### Das Theme reist mit dem Kurs
+
+Das im LMS gewählte Theme steckt im SCORM-Paket des Kurses. Die App liest es dort aus.
+
+### Anwendung zur Laufzeit
+
+Die App wendet das Theme zur Laufzeit an. Das Design ist damit nicht fest in die App eingebaut.
+
+### Tests als Bedingung
+
+Automatisierte Tests laufen in der CI/CD-Pipeline. Änderungen ohne ausreichende Testabdeckung werden nicht übernommen.
+
+## Ergebnis
+
+Das Feature ist ausgerollt, Kursdesigns sind im LMS konfigurierbar. Als Arbeitsprobe steht hier nur die Beschreibung, ohne Code und Screenshots.

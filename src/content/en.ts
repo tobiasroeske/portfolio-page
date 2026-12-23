@@ -20,6 +20,18 @@ export const en: Content = {
     privacy: "Privacy",
     present: "present",
     links: { live: "View live", github: "GitHub" },
+    caseStudy: {
+      label: "Case study",
+      open: "Read case study",
+      back: "To the project card",
+      blocks: {
+        problem: "Problem",
+        role: "My role",
+        stack: "Stack",
+        decisions: "Decisions",
+        outcome: "Outcome",
+      },
+    },
     legalPending: "This text is coming soon.",
     groups: {
       start: "Start",

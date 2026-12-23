@@ -6,10 +6,5 @@ import { resolveLocale } from "@/i18n/resolve-locale";
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
   const entry = findEntry(locale, "about")!;
-  return (
-    <EntryView
-      entry={entry}
-      allContentLabel={getContent(locale).ui.allContent}
-    />
-  );
+  return <EntryView entry={entry} ui={getContent(locale).ui} />;
 }

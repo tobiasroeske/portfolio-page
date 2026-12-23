@@ -1,41 +1,41 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Entry } from "@/content/entries";
+import type { Content } from "@/content/schema";
+import { EntryHeader } from "./EntryHeader";
+import { LinkList, linkClass } from "./LinkList";
+import { TagList } from "./TagList";
 
 export function EntryView({
   entry,
-  allContentLabel,
+  ui,
   children,
 }: {
   entry: Entry;
-  allContentLabel: string;
+  ui: Content["ui"];
   children?: ReactNode;
 }) {
   return (
     <article className="view max-w-[64ch]">
-      <a
-        href="#inhalte"
-        className="border-line bg-panel hover:border-accent mb-4 inline-block rounded-md border px-2.5 py-1 text-[13px] md:hidden"
+      <EntryHeader
+        allContentLabel={ui.allContent}
+        eyebrow={entry.eyebrow}
+        title={entry.title}
+        subtitle={entry.subtitle}
+        transitionName={entry.caseStudyHref}
       >
-        ☰ {allContentLabel}
-      </a>
-      {entry.photo && (
-        <Image
-          src={entry.photo.src}
-          alt={entry.photo.alt}
-          width={96}
-          height={96}
-          priority
-          className="mb-4 size-24 rounded-full object-cover"
-        />
-      )}
-      <p className="text-accent mb-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase">
-        {entry.eyebrow}
-      </p>
-      <h1 className="mb-2 text-[clamp(1.7rem,3.4vw,2.4rem)] leading-[1.1] font-bold tracking-[-0.035em] text-balance">
-        {entry.title}
-      </h1>
-      <p className="text-mute mb-5">{entry.subtitle}</p>
+        {entry.photo && (
+          <Image
+            src={entry.photo.src}
+            alt={entry.photo.alt}
+            width={96}
+            height={96}
+            priority
+            className="mb-4 size-24 rounded-full object-cover"
+          />
+        )}
+      </EntryHeader>
       {entry.paragraphs.map((p) => (
         <p key={p} className="mb-3.5">
           {p}
@@ -50,38 +50,17 @@ export function EntryView({
           ))}
         </ul>
       )}
-      {entry.tags.length > 0 && (
-        <ul className="mb-4 flex flex-wrap gap-1.5 font-mono text-xs">
-          {entry.tags.map((t) => (
-            <li
-              key={t}
-              className="border-line bg-bg text-mute rounded-md border px-2 py-0.5"
-            >
-              {t}
+      {entry.tags.length > 0 && <TagList tags={entry.tags} />}
+      {(entry.links.length > 0 || entry.caseStudyHref) && (
+        <LinkList links={entry.links}>
+          {entry.caseStudyHref && (
+            <li>
+              <Link href={entry.caseStudyHref} className={linkClass}>
+                {ui.caseStudy.open} <span aria-hidden="true">→</span>
+              </Link>
             </li>
-          ))}
-        </ul>
-      )}
-      {entry.links.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-2 text-sm">
-          {entry.links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                download={l.download || undefined}
-                {...(l.href.startsWith("http")
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className="border-line bg-bg hover:border-accent inline-block rounded-md border px-2.5 py-1"
-              >
-                {l.label}
-                {l.href.startsWith("http") && (
-                  <span aria-hidden="true"> ↗</span>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
+          )}
+        </LinkList>
       )}
       {entry.facts.length > 0 && (
         <dl className="mt-5 grid gap-2.5">

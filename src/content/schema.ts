@@ -36,6 +36,16 @@ const project = z.object({
   workSample: z.boolean(),
 });
 
+/** Required blocks of a case study, in display order. */
+export const blockIds = [
+  "problem",
+  "role",
+  "stack",
+  "decisions",
+  "outcome",
+] as const;
+export type BlockId = (typeof blockIds)[number];
+
 const reservedSlugs = ["about", "education", "skills", "contact", "legal"];
 
 export const contentSchema = z
@@ -57,6 +67,19 @@ export const contentSchema = z
       present: text,
       legalPending: text,
       links: z.object({ live: text, github: text }),
+      caseStudy: z.object({
+        label: text,
+        open: text,
+        back: text,
+        /** Block headings; the MDX texts must use exactly these. */
+        blocks: z.object({
+          problem: text,
+          role: text,
+          stack: text,
+          decisions: text,
+          outcome: text,
+        } satisfies Record<BlockId, typeof text>),
+      }),
       groups: z.object({
         start: text,
         timeline: text,
