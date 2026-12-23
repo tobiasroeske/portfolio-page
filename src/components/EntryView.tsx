@@ -1,13 +1,15 @@
-import type { Entry } from "@/content/entries";
-
 import Image from "next/image";
+import type { ReactNode } from "react";
+import type { Entry } from "@/content/entries";
 
 export function EntryView({
   entry,
   allContentLabel,
+  children,
 }: {
   entry: Entry;
   allContentLabel: string;
+  children?: ReactNode;
 }) {
   return (
     <article className="view max-w-[64ch]">
@@ -93,6 +95,7 @@ export function EntryView({
           ))}
         </dl>
       )}
+      {children}
     </article>
   );
 }

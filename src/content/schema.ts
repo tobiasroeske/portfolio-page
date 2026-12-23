@@ -4,6 +4,9 @@ const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const texts = z.array(text);
 
+/** Ids of skills from `skills.categories`; existence is checked below. */
+const skillRefs = z.array(slug);
+
 const station = z.object({
   slug,
   start: z.string().regex(/^\d{4}-\d{2}$/),
@@ -12,6 +15,7 @@ const station = z.object({
   end: z.union([z.literal("present"), z.string().regex(/^\d{4}-\d{2}$/)]),
   location: text,
   bullets: z.array(text).min(2).max(4),
+  skills: skillRefs,
 });
 
 const link = z.object({
@@ -25,7 +29,9 @@ const project = z.object({
   subtitle: text,
   status: text,
   body: texts,
-  tags: texts,
+  skills: skillRefs,
+  /** Technologies shown on the card that are not part of the tech stack. */
+  otherTech: texts,
   links: z.array(link),
   workSample: z.boolean(),
 });
@@ -77,7 +83,14 @@ export const contentSchema = z
     skills: z.object({
       title: text,
       subtitle: text,
-      categories: z.array(z.object({ name: text, items: texts })),
+      hint: text,
+      usedIn: text,
+      categories: z.array(
+        z.object({
+          name: text,
+          items: z.array(z.object({ id: slug, name: text })),
+        }),
+      ),
     }),
     contact: z.object({
       title: text,
@@ -96,6 +109,19 @@ export const contentSchema = z
         });
       }
     });
+    const skillIds = new Set<string>();
+    c.skills.categories.forEach((category, i) => {
+      category.items.forEach((skill, j) => {
+        if (skillIds.has(skill.id)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["skills", "categories", i, "items", j, "id"],
+            message: `Skill id "${skill.id}" is already used`,
+          });
+        }
+        skillIds.add(skill.id);
+      });
+    });
     const seen = new Set(reservedSlugs);
     for (const [key, items] of [
       ["timeline", c.timeline],
@@ -110,6 +136,15 @@ export const contentSchema = z
           });
         }
         seen.add(item.slug);
+        item.skills.forEach((id, j) => {
+          if (!skillIds.has(id)) {
+            ctx.addIssue({
+              code: "custom",
+              path: [key, i, "skills", j],
+              message: `Unknown skill "${id}"`,
+            });
+          }
+        });
       });
     }
   });

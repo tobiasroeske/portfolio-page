@@ -43,6 +43,9 @@ const base = {
 export function getEntries(locale: Locale): Entry[] {
   const c = getContent(locale);
   const g = c.ui.groups;
+  const skillNames = new Map(
+    c.skills.categories.flatMap((k) => k.items.map((s) => [s.id, s.name])),
+  );
   return [
     {
       ...base,
@@ -90,7 +93,7 @@ export function getEntries(locale: Locale): Entry[] {
       title: p.title,
       subtitle: p.subtitle,
       paragraphs: p.body,
-      tags: p.tags,
+      tags: [...p.skills.map((id) => skillNames.get(id)!), ...p.otherTech],
       links: p.links.map((l) => ({ label: c.ui.links[l.kind], href: l.url })),
     })),
     {
@@ -101,10 +104,6 @@ export function getEntries(locale: Locale): Entry[] {
       eyebrow: g.skills,
       title: c.skills.title,
       subtitle: c.skills.subtitle,
-      facts: c.skills.categories.map((k) => ({
-        label: k.name,
-        value: k.items.join(", "),
-      })),
     },
     {
       ...base,

@@ -295,3 +295,75 @@ test("all projects are in the list and have a card; external links are safe", as
   await page.goto("/de/theming-feature");
   await expect(page.locator("article a[href^=http]")).toHaveCount(0);
 });
+
+test.describe("skills", () => {
+  const highlighted = (page: Page) =>
+    nav(page)
+      .locator("a[data-highlighted]")
+      .evaluateAll((links) => links.map((l) => l.getAttribute("href")));
+
+  test("click highlights the matching stations and projects", async ({
+    page,
+  }) => {
+    await page.goto("/de/skills");
+    const main = page.getByRole("main");
+    const status = main.getByRole("status");
+    await expect(status).toContainText("Wähle einen Skill");
+    expect(await highlighted(page)).toEqual([]);
+
+    const playwright = main.getByRole("button", { name: "Playwright" });
+    await playwright.click();
+    await expect(playwright).toHaveAttribute("aria-pressed", "true");
+    await expect(status).toContainText("Playwright eingesetzt in");
+    await expect(status.getByRole("link")).toHaveText([
+      /Professional Software Developer/,
+    ]);
+    expect(await highlighted(page)).toEqual(["/de/professional-developer"]);
+
+    await main.getByRole("button", { name: "Supabase" }).click();
+    await expect(playwright).toHaveAttribute("aria-pressed", "false");
+    await expect(status.getByRole("link")).toHaveCount(3);
+    expect(await highlighted(page)).toEqual([
+      "/de/layback-surfcamp",
+      "/de/surfcamp-booking",
+      "/de/ai-translator",
+    ]);
+
+    await status.getByRole("link", { name: /Surfcamp-Buchung/ }).click();
+    await expect(page).toHaveURL(/\/de\/surfcamp-booking$/);
+    await expect(nav(page).locator("a[data-highlighted]")).toHaveCount(0);
+  });
+
+  test("keyboard selects and clears a skill", async ({ page }) => {
+    await page.goto("/en/skills");
+    const button = page.getByRole("button", { name: "Playwright" });
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("status")).toContainText("Playwright used in");
+    await page.keyboard.press("Space");
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+    await expect(nav(page).locator("a[data-highlighted]")).toHaveCount(0);
+  });
+
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`selection is accessible and static with reduced motion (${colorScheme})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto("/de/skills");
+      await page.getByRole("button", { name: "React" }).click();
+      const link = nav(page).locator("a[data-highlighted]").first();
+      await expect(link).toBeVisible();
+      for (const el of [link, page.getByRole("button", { name: "React" })]) {
+        await expect(el).toHaveCSS("transition-duration", "0s");
+      }
+      await expect(page.getByRole("status").locator(".view")).toHaveCSS(
+        "animation-name",
+        "none",
+      );
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+});
