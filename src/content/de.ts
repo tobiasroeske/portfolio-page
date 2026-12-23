@@ -185,7 +185,7 @@ export const de: Content = {
     subtitle: "Luzern, Schweiz",
     email: "roeske.tobias@gmail.com",
     links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske/" },
       { label: "GitHub", href: "https://github.com/tobiasroeske" },
     ],
   },
