@@ -2,7 +2,7 @@ import type { Content } from "./schema";
 
 export const en: Content = {
   name: "Tobias Roeske",
-  role: "Software developer",
+  role: "Fullstack Developer",
   location: "Lucerne",
   availability: "Open to new opportunities",
   meta: {
@@ -18,6 +18,7 @@ export const en: Content = {
     legalNav: "Legal",
     imprint: "Imprint",
     privacy: "Privacy",
+    present: "present",
     links: { live: "View live", github: "GitHub" },
     legalPending: "This text is coming soon.",
     groups: {
@@ -30,7 +31,10 @@ export const en: Content = {
   },
   about: {
     title: "About me",
-    subtitle: "Frontend with systems thinking.",
+    subtitle:
+      "Fullstack developer with an entrepreneur background: first built a surf camp, now software that holds up in production.",
+    interests: "Surfing · Travel · Technology",
+    photoAlt: "Portrait of Tobias Roeske",
     body: [
       "At easylearn I am responsible for a production-critical SCORM/CMI5 app used by over 150 business customers, from architecture to deployment. I think in system boundaries, contracts and testability, not just components.",
     ],
@@ -41,13 +45,36 @@ export const en: Content = {
       { label: "Fullstack", value: "Supabase, PostgreSQL, Payload CMS" },
     ],
   },
+  education: {
+    title: "Education",
+    subtitle: "Degree and further training",
+    items: [
+      {
+        period: "since 2023",
+        title: "B.Sc. Business Informatics (expected 2027)",
+        org: "IU International University",
+      },
+      {
+        period: "2024",
+        title: "Fullstack training",
+        org: "Developer Akademie",
+      },
+      {
+        period: "2024",
+        title: "TypeScript deep dive",
+        org: "Total TypeScript",
+      },
+      { period: "2025", title: "GenAI workshop", org: "Workshop" },
+    ],
+  },
   timeline: [
     {
       slug: "professional-developer",
       start: "2026-04",
       role: "Professional Software Developer",
-      org: "easylearn Schweiz AG, Hünenberg",
-      period: "04/2026 – today",
+      org: "easylearn Schweiz AG",
+      location: "Hünenberg",
+      end: "present",
       bullets: [
         "Architecture of the SCORM/CMI5 player app together with the backend team",
         "Built E2E tests with Playwright from scratch",
@@ -59,8 +86,9 @@ export const en: Content = {
       slug: "junior-developer",
       start: "2025-07",
       role: "Junior Frontend Developer",
-      org: "easylearn Schweiz AG, Hünenberg",
-      period: "07/2025 – 03/2026",
+      org: "easylearn Schweiz AG",
+      location: "Hünenberg",
+      end: "2026-03",
       bullets: [
         "Independent feature development in React and Next.js",
         "Legacy refactoring and introduction of tests",
@@ -70,8 +98,9 @@ export const en: Content = {
       slug: "frontend-internship",
       start: "2025-01",
       role: "Frontend Developer (Internship)",
-      org: "easylearn Schweiz AG, Hünenberg",
-      period: "01/2025 – 06/2025",
+      org: "easylearn Schweiz AG",
+      location: "Hünenberg",
+      end: "2025-06",
       bullets: [
         "Feature development in React and Next.js",
         "Made learning-critical areas accessible",
@@ -81,8 +110,9 @@ export const en: Content = {
       slug: "joypix",
       start: "2024-09",
       role: "Frontend Developer",
-      org: "Joypix Inc., Remote (USA)",
-      period: "09/2024 – 03/2025",
+      org: "Joypix Inc.",
+      location: "Remote (USA)",
+      end: "2025-03",
       bullets: [
         "Gaming social media platform with Next.js and Tailwind CSS",
         "Introduced code reviews, testing and code conventions",
@@ -92,8 +122,9 @@ export const en: Content = {
       slug: "layback-surfcamp",
       start: "2019-01",
       role: "Founder & Managing Director",
-      org: "Layback Surfcamp S.L., Galicia",
-      period: "01/2019 – 04/2024",
+      org: "Layback Surfcamp S.L.",
+      location: "Galicia",
+      end: "2024-04",
       bullets: [
         "Built and ran from zero: 4 employees, up to 200 booking weeks per year",
         "Developed my own booking system, live in production",
@@ -188,5 +219,9 @@ export const en: Content = {
     title: "Get in touch",
     subtitle: "Lucerne, Switzerland",
     email: "roeske.tobias@gmail.com",
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske/" },
+      { label: "GitHub", href: "https://github.com/tobiasroeske" },
+    ],
   },
 };

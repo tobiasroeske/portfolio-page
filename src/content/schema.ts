@@ -9,8 +9,9 @@ const station = z.object({
   start: z.string().regex(/^\d{4}-\d{2}$/),
   role: text,
   org: text,
-  period: text,
-  bullets: texts,
+  end: z.union([z.literal("present"), z.string().regex(/^\d{4}-\d{2}$/)]),
+  location: text,
+  bullets: z.array(text).min(2).max(4),
 });
 
 const link = z.object({
@@ -29,7 +30,7 @@ const project = z.object({
   workSample: z.boolean(),
 });
 
-const reservedSlugs = ["about", "skills", "contact", "legal"];
+const reservedSlugs = ["about", "education", "skills", "contact", "legal"];
 
 export const contentSchema = z
   .object({
@@ -47,6 +48,7 @@ export const contentSchema = z
       legalNav: text,
       imprint: text,
       privacy: text,
+      present: text,
       legalPending: text,
       links: z.object({ live: text, github: text }),
       groups: z.object({
@@ -60,8 +62,15 @@ export const contentSchema = z
     about: z.object({
       title: text,
       subtitle: text,
+      interests: text,
+      photoAlt: text,
       body: texts,
       facts: z.array(z.object({ label: text, value: text })),
+    }),
+    education: z.object({
+      title: text,
+      subtitle: text,
+      items: z.array(z.object({ period: text, title: text, org: text })),
     }),
     timeline: z.array(station),
     projects: z.array(project),
@@ -70,7 +79,12 @@ export const contentSchema = z
       subtitle: text,
       categories: z.array(z.object({ name: text, items: texts })),
     }),
-    contact: z.object({ title: text, subtitle: text, email: text }),
+    contact: z.object({
+      title: text,
+      subtitle: text,
+      email: text,
+      links: z.array(z.object({ label: text, href: z.url() })),
+    }),
   })
   .superRefine((c, ctx) => {
     c.projects.forEach((p, i) => {

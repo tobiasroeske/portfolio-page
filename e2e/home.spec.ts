@@ -84,6 +84,7 @@ test("entry change by keyboard", async ({ page }) => {
   await page.goto("/de");
   await nav(page).locator('a[aria-current="page"]').focus();
   await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/de\/professional-developer$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -182,6 +183,90 @@ test.describe("mobile list", () => {
     );
   });
 });
+
+for (const locale of locales) {
+  test(`/${locale} About shows role, photo and education, contact links the locale CV`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+    await expect(
+      page.getByRole("main").getByText("Fullstack Developer", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByRole("main").getByRole("img")).toBeVisible();
+
+    await nav(page)
+      .getByRole("link", { name: /Ausbildung|Education/ })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/education$`));
+    await expect(page.getByRole("main")).toContainText("IU");
+    await expect(page.getByRole("main")).toContainText("Total TypeScript");
+
+    await nav(page)
+      .getByRole("link", { name: /Kontakt aufnehmen|Get in touch/ })
+      .click();
+    const main = page.getByRole("main");
+    await expect(main.getByRole("link", { name: "LinkedIn" })).toBeVisible();
+    await expect(main.getByRole("link", { name: "GitHub" })).toBeVisible();
+    await expect(main.getByRole("link", { name: /CV/ })).toHaveAttribute(
+      "href",
+      `/cv/tobias-roeske-cv-${locale}.pdf`,
+    );
+  });
+}
+
+const stations = {
+  de: [
+    [
+      "professional-developer",
+      "Professional Software Developer",
+      "04/2026 – heute",
+    ],
+    ["junior-developer", "Junior Frontend Developer", "07/2025 – 03/2026"],
+    [
+      "frontend-internship",
+      "Frontend Developer (Praktikum)",
+      "01/2025 – 06/2025",
+    ],
+    ["joypix", "Frontend Developer", "09/2024 – 03/2025"],
+    ["layback-surfcamp", "Gründer & Geschäftsführer", "01/2019 – 04/2024"],
+  ],
+  en: [
+    [
+      "professional-developer",
+      "Professional Software Developer",
+      "04/2026 – present",
+    ],
+    ["junior-developer", "Junior Frontend Developer", "07/2025 – 03/2026"],
+    [
+      "frontend-internship",
+      "Frontend Developer (Internship)",
+      "01/2025 – 06/2025",
+    ],
+    ["joypix", "Frontend Developer", "09/2024 – 03/2025"],
+    ["layback-surfcamp", "Founder & Managing Director", "01/2019 – 04/2024"],
+  ],
+} as const;
+
+for (const locale of locales) {
+  test(`/${locale} shows every station in the list and at its own address`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+    const links = nav(page).locator('a[href^="/' + locale + '/"]');
+    for (const [slug, role] of stations[locale]) {
+      await expect(
+        nav(page).locator(`a[href="/${locale}/${slug}"]`),
+      ).toContainText(role);
+    }
+    expect(await links.count()).toBeGreaterThanOrEqual(5);
+    for (const [slug, role, period] of stations[locale]) {
+      await page.goto(`/${locale}/${slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(role);
+      await expect(page.locator("article")).toContainText(period);
+      await expect(page.locator("article li").first()).toBeVisible();
+    }
+  });
+}
 
 test("all projects are in the list and have a card; external links are safe", async ({
   page,
