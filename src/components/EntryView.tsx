@@ -70,9 +70,12 @@ export function EntryView({
                 {...(l.href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="border-line bg-bg hover:border-accent rounded-md border px-2.5 py-1"
+                className="border-line bg-bg hover:border-accent inline-block rounded-md border px-2.5 py-1"
               >
                 {l.label}
+                {l.href.startsWith("http") && (
+                  <span aria-hidden="true"> ↗</span>
+                )}
               </a>
             </li>
           ))}
