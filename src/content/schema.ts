@@ -9,8 +9,9 @@ const station = z.object({
   start: z.string().regex(/^\d{4}-\d{2}$/),
   role: text,
   org: text,
-  period: text,
-  bullets: texts,
+  end: z.union([z.literal("present"), z.string().regex(/^\d{4}-\d{2}$/)]),
+  location: text,
+  bullets: z.array(text).min(2).max(4),
 });
 
 const project = z.object({
@@ -40,6 +41,7 @@ export const contentSchema = z
       legalNav: text,
       imprint: text,
       privacy: text,
+      present: text,
       legalPending: text,
       groups: z.object({
         start: text,

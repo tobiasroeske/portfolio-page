@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import { cvHref } from "./cv";
-import { getContent } from "./index";
+import { getContent, getStationPeriod } from "./index";
 
 export const groupIds = [
   "start",
@@ -75,9 +75,9 @@ export function getEntries(locale: Locale): Entry[] {
       group: "timeline",
       label: s.role,
       hint: s.start.slice(0, 4),
-      eyebrow: `${g.timeline} · ${s.period}`,
+      eyebrow: `${g.timeline} · ${getStationPeriod(locale, s)}`,
       title: s.role,
-      subtitle: s.org,
+      subtitle: `${s.org} · ${s.location}`,
       bullets: s.bullets,
     })),
     ...c.projects.map((p): Entry => ({
