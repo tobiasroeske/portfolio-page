@@ -62,6 +62,40 @@ describe("groupEntries", () => {
   });
 });
 
+describe("project entries", () => {
+  const projects = (l: (typeof locales)[number]) =>
+    getEntries(l).filter((e) => e.group === "projects");
+
+  it("lists all five projects with a short status hint", () => {
+    expect(projects("de").map((e) => [e.slug, e.hint])).toEqual([
+      ["surfcamp-booking", "live"],
+      ["ai-translator", "Uni"],
+      ["theming-feature", "Arbeitsprobe"],
+      ["llm-booking", "in Arbeit"],
+      ["monitoring-dashboard", "Uni"],
+    ]);
+  });
+
+  it("exposes only https links, and none on the work sample", () => {
+    for (const locale of locales) {
+      for (const e of projects(locale)) {
+        for (const l of e.links) expect(l.href).toMatch(/^https:\/\//);
+      }
+      expect(findEntry(locale, "theming-feature")?.links).toEqual([]);
+    }
+    expect(findEntry("de", "surfcamp-booking")?.links).toEqual([
+      { label: "Live ansehen", href: "https://laybackresurf.com" },
+    ]);
+  });
+
+  it("rejects a work sample that links to code", () => {
+    const bad = structuredClone(getContent("de"));
+    const sample = bad.projects.find((p) => p.workSample)!;
+    sample.links = [{ kind: "github", url: "https://github.com/x/y" }];
+    expect(contentSchema.safeParse(bad).success).toBe(false);
+  });
+});
+
 describe("findEntry", () => {
   it("finds by slug and returns undefined for unknown slugs", () => {
     expect(findEntry("de", "about")?.group).toBe("start");
@@ -122,39 +156,5 @@ describe("About, Education and Contact", () => {
     const text =
       JSON.stringify(getContent("de")) + JSON.stringify(getContent("en"));
     expect(text).not.toMatch(/Telefon|phone|Geburts|birth|Note\b|grade|GPA/i);
-  });
-});
-
-describe("project entries", () => {
-  const projects = (l: (typeof locales)[number]) =>
-    getEntries(l).filter((e) => e.group === "projects");
-
-  it("lists all five projects with a short status hint", () => {
-    expect(projects("de").map((e) => [e.slug, e.hint])).toEqual([
-      ["surfcamp-booking", "live"],
-      ["ai-translator", "Uni"],
-      ["theming-feature", "Arbeitsprobe"],
-      ["llm-booking", "in Arbeit"],
-      ["monitoring-dashboard", "Uni"],
-    ]);
-  });
-
-  it("exposes only https links, and none on the work sample", () => {
-    for (const locale of locales) {
-      for (const e of projects(locale)) {
-        for (const l of e.links) expect(l.href).toMatch(/^https:\/\//);
-      }
-      expect(findEntry(locale, "theming-feature")?.links).toEqual([]);
-    }
-    expect(findEntry("de", "surfcamp-booking")?.links).toEqual([
-      { label: "Live ansehen", href: "https://laybackresurf.com" },
-    ]);
-  });
-
-  it("rejects a work sample that links to code", () => {
-    const bad = structuredClone(getContent("de"));
-    const sample = bad.projects.find((p) => p.workSample)!;
-    sample.links = [{ kind: "github", url: "https://github.com/x/y" }];
-    expect(contentSchema.safeParse(bad).success).toBe(false);
   });
 });
