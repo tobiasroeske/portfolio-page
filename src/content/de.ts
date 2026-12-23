@@ -159,7 +159,12 @@ export const de: Content = {
       status: "Uni",
       body: ["Simulierte Sensordaten fliessen in Echtzeit ins Dashboard."],
       tags: ["Python", "Kafka", "InfluxDB", "Grafana"],
-      links: [],
+      links: [
+        {
+          kind: "github",
+          url: "https://github.com/tobiasroeske/rotorwind-prototype",
+        },
+      ],
       workSample: false,
     },
   ],
