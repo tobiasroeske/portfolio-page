@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { SEARCH_ID } from "./EntryList";
+import { SEARCH_ID, restoreFocus } from "./EntryList";
 
 /**
  * Below md the launcher shows either the detail or the list fullscreen. The
@@ -37,6 +37,8 @@ export function LauncherShell({
       window.removeEventListener("popstate", sync);
     };
   }, []);
+
+  useEffect(restoreFocus, [listOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

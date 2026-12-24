@@ -101,6 +101,23 @@ test("switches the theme", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
+test("the chosen theme survives a language switch", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/de");
+  await openPalette(page);
+  await nav(page).getByRole("button", { name: "Theme wechseln" }).click();
+  await nav(page).getByRole("link", { name: "Auf Englisch" }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  // Also when the choice was stored by an earlier visit.
+  await page.reload();
+  await openPalette(page);
+  await nav(page).getByRole("link", { name: "Switch to German" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
 test("copies the email address and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/de");
@@ -204,5 +221,42 @@ test.describe("mobile", () => {
     await expect(search(page)).toHaveValue("joypix");
     await page.goBack();
     await expect(nav(page)).toBeHidden();
+  });
+
+  test("opening an entry by arrow keys moves the focus to the detail", async ({
+    page,
+  }) => {
+    await page.goto("/de");
+    await openPalette(page);
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/de\/education$/);
+    await expect(nav(page)).toBeHidden();
+    await expect(page.getByRole("main")).toBeFocused();
+  });
+
+  test("the language switch keeps list and focus", async ({ page }) => {
+    await page.goto("/de");
+    await openPalette(page);
+    await page.keyboard.type("sprache");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/en#inhalte$/);
+    await expect(
+      nav(page).getByRole("link", { name: "Switch to German" }),
+    ).toBeFocused();
+  });
+
+  test("browser back from an entry returns to the open list", async ({
+    page,
+  }) => {
+    await page.goto("/de");
+    await page.getByRole("link", { name: /Alle Inhalte/ }).tap();
+    await nav(page).getByRole("link", { name: "Ausbildung" }).tap();
+    await expect(page).toHaveURL(/\/de\/education$/);
+    await expect(nav(page)).toBeHidden();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/de#inhalte$/);
+    await expect(nav(page)).toBeVisible();
   });
 });

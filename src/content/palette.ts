@@ -81,12 +81,17 @@ function getActions(locale: Locale): PaletteItem[] {
       kind: "theme",
     },
     {
-      ...action("copy-email", palette.copyEmail, "", contact.email),
+      ...action(
+        "copy-email",
+        palette.copyEmail,
+        "",
+        `${contact.email} ${palette.emailKeywords}`,
+      ),
       kind: "copy",
       text: contact.email,
     },
     {
-      ...action("cv", palette.downloadCv, "PDF", palette.cvKeywords),
+      ...action("cv", palette.downloadCv, palette.cvFormat, palette.cvKeywords),
       kind: "download",
       href: cvHref(locale),
     },

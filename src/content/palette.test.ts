@@ -99,7 +99,8 @@ describe("filterPalette", () => {
     expect(ids("language", "en")).toEqual(["action-locale"]);
     for (const locale of locales) {
       expect(ids("dark", locale)).toContain("action-theme");
-      expect(ids("mail", locale)).toContain("action-copy-email");
+      for (const word of ["mail", "email", "e-mail"])
+        expect(ids(word, locale)).toContain("action-copy-email");
       expect(ids("download", locale)).toContain("action-cv");
     }
   });
