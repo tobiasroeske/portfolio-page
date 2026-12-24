@@ -30,9 +30,11 @@ export const de: Content = {
       copied: "kopiert",
       copyFailed: "nicht möglich",
       downloadCv: "CV herunterladen",
+      cvFormat: "PDF",
       newTab: "neuer Tab",
       localeKeywords: "Sprache language English",
       themeKeywords: "dunkel hell dark light mode",
+      emailKeywords: "email e-mail",
       cvKeywords: "Lebenslauf download",
     },
     caseStudy: {

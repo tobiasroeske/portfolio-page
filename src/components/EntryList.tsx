@@ -17,15 +17,23 @@ import {
   type PaletteItem,
 } from "@/content/palette-filter";
 import type { Locale } from "@/i18n/routing";
-import { useLocaleSwitch } from "./LocaleSwitch";
+import { opensElsewhere, useLocaleSwitch } from "./LocaleSwitch";
 import { useSkillSelection } from "./SkillSelection";
 import { toggleTheme } from "./ThemeToggle";
 
 /** The shell focuses the search by this id when ⌘K / Ctrl+K is pressed. */
 export const SEARCH_ID = "palette-search";
 
-/** Switching the locale mounts a new list; it takes the focus over from the old one. */
-let focusOnMount: string | null = null;
+/** Switching the locale mounts a new list, which takes the focus over from the old one. */
+let pendingFocus: string | null = null;
+
+/** Called by the shell, which knows when the list is visible; hidden rows cannot take focus. */
+export function restoreFocus() {
+  const target = pendingFocus && document.getElementById(pendingFocus);
+  if (!target || !target.checkVisibility()) return;
+  target.focus();
+  pendingFocus = null;
+}
 
 const noSubscription = () => () => {};
 
@@ -51,12 +59,6 @@ export function EntryList({
     () => (/Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘K" : "Ctrl K"),
     () => "Ctrl K",
   );
-
-  useEffect(() => {
-    if (!focusOnMount) return;
-    document.getElementById(focusOnMount)?.focus();
-    focusOnMount = null;
-  }, []);
 
   useEffect(() => {
     if (!copyResult) return;
@@ -86,7 +88,8 @@ export function EntryList({
       rows()[0]?.focus();
     } else if (e.key === "Enter" && topHit) {
       e.preventDefault();
-      rows()[0]?.click();
+      // Holding the key down must not run an action again and again.
+      if (!e.repeat) rows()[0]?.click();
     } else if (e.key === "Escape") {
       e.preventDefault();
       clear();
@@ -111,14 +114,18 @@ export function EntryList({
     }
   }
 
-  /** Opening a search result ends the search and moves on to the detail. */
+  /**
+   * Opening a search result ends the search and moves on to the detail. Without
+   * a search the focus stays in the list, unless the list closes (mobile).
+   */
   function onOpen(e: MouseEvent) {
-    if (!searching || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (opensElsewhere(e)) return;
     setQuery("");
     // On mobile the detail is hidden until the list has closed.
-    requestAnimationFrame(() =>
-      document.querySelector("main")?.focus({ preventScroll: true }),
-    );
+    requestAnimationFrame(() => {
+      if (searching || !inputRef.current?.checkVisibility())
+        document.querySelector("main")?.focus({ preventScroll: true });
+    });
   }
 
   async function copy(text: string) {
@@ -174,8 +181,7 @@ export function EntryList({
             data-action
             {...localeSwitch}
             onClick={(e) => {
-              if (!e.metaKey && !e.ctrlKey && !e.shiftKey)
-                focusOnMount = item.id;
+              if (!opensElsewhere(e)) pendingFocus = item.id;
               localeSwitch.onClick(e);
             }}
             className={rowClass}

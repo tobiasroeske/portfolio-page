@@ -77,10 +77,12 @@ export const contentSchema = z
         copied: text,
         copyFailed: text,
         downloadCv: text,
+        cvFormat: text,
         newTab: text,
         /** Extra search words that are not displayed. */
         localeKeywords: text,
         themeKeywords: text,
+        emailKeywords: text,
         cvKeywords: text,
       }),
       caseStudy: z.object({
