@@ -63,7 +63,11 @@ export const contentSchema = z
     meta: z.object({
       title: text,
       description: text,
-      descriptions: z.object({ education: text, skills: text, contact: text }),
+      entryDescriptions: z.object({
+        education: text,
+        skills: text,
+        contact: text,
+      }),
     }),
     ui: z.object({
       navLabel: text,

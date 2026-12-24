@@ -43,6 +43,17 @@ describe("getPages", () => {
   });
 });
 
+describe("case study pages", () => {
+  it("are described by the problem they solve", () => {
+    const page = getPages("en").find(
+      (p) => p.path === "/ai-translator/case-study",
+    )!;
+    expect(page.description).toMatch(
+      /^Small and medium-sized companies regularly write texts/,
+    );
+  });
+});
+
 describe("getPageMetadata", () => {
   it("links itself, every locale and the default locale", () => {
     expect(getPageMetadata("en", "/ai-translator/case-study")).toMatchObject({
