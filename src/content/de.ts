@@ -197,7 +197,7 @@ export const de: Content = {
         "supabase",
         "docker",
       ],
-      otherTech: ["Stripe"],
+      otherTech: ["PayPal"],
       links: [{ kind: "live", url: "https://laybackresurf.com" }],
       workSample: false,
     },
