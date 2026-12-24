@@ -168,7 +168,7 @@ export const de: Content = {
       end: "2024-04",
       bullets: [
         "Aufbau und Führung von null: 4 Mitarbeitende, bis zu 200 Buchungswochen pro Jahr",
-        "Eigenes Buchungssystem entwickelt, live im Einsatz",
+        "Eigenes Buchungssystem für die Online-Surfschule entwickelt, live im Einsatz",
       ],
       skills: [
         "react",
@@ -183,8 +183,8 @@ export const de: Content = {
   projects: [
     {
       slug: "surfcamp-booking",
-      title: "Surfcamp-Buchungssystem",
-      subtitle: "Für das eigene Surfcamp gebaut, live im Einsatz",
+      title: "Buchungssystem Online-Surfschule",
+      subtitle: "Für die eigene Online-Surfschule gebaut, live im Einsatz",
       status: "live",
       body: [
         "Buchungen, Zahlungen und Inhalte in einem System, das ich als Unternehmer selbst brauchte.",
