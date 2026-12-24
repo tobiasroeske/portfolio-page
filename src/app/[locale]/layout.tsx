@@ -9,7 +9,7 @@ import { ThemeToggle, buttonClass } from "@/components/ThemeToggle";
 import { themeScript } from "@/components/theme-script";
 import { getContent } from "@/content";
 import { cvHref } from "@/content/cv";
-import { entryHref, groupEntries } from "@/content/entries";
+import { getPalette } from "@/content/palette";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { locales } from "@/i18n/routing";
 import "../globals.css";
@@ -40,16 +40,6 @@ export default async function LocaleLayout({
   const locale = await resolveLocale(params);
   const content = getContent(locale);
   const { ui } = content;
-  const groups = groupEntries(locale).map((g) => ({
-    ...g,
-    entries: g.entries.map((e) => ({
-      slug: e.slug,
-      href: entryHref(locale, e),
-      label: e.label,
-      hint: e.hint,
-      caseStudyHref: e.caseStudyHref,
-    })),
-  }));
 
   return (
     <html
@@ -97,7 +87,11 @@ export default async function LocaleLayout({
                   aria-label={ui.navLabel}
                   className="border-line hidden min-h-0 flex-col group-data-[list=true]:flex md:flex md:border-r"
                 >
-                  <EntryList groups={groups} />
+                  <EntryList
+                    groups={getPalette(locale)}
+                    locale={locale}
+                    labels={ui.palette}
+                  />
                   <ul
                     aria-label={ui.legalNav}
                     className="border-line text-mute flex gap-4 border-t px-3.5 py-2 font-mono text-[11px]"

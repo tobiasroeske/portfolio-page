@@ -33,6 +33,8 @@ Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das S
 
 Skills stehen mit `id` und Name in `skills.categories`. Stationen und Projekte referenzieren sie über `skills: ["react", …]`; die Gegenrichtung (Skill → Stationen/Projekte) leitet `src/content/skills.ts` ab. Technologien, die nur auf der Projektkarte stehen sollen, kommen in `otherTech`.
 
+Die **Command Palette** (Suchfeld und Aktionen in der Launcher-Liste) leitet `src/content/palette.ts` aus denselben Inhalten ab: Neue Stationen, Projekte und Case Studies sind automatisch auffindbar. Beschriftungen und zusätzliche Suchwörter stehen in `ui.palette`.
+
 **Case Studies** liegen als MDX pro Locale in `src/content/case-studies/<slug>.<locale>.mdx`; welche Projekte eine haben, steht in `src/content/case-study-slugs.ts`. Pflichtblöcke (als `##`, Reihenfolge fest, Titel wie in `ui.caseStudy.blocks`): Problem, Meine Rolle, Stack, Entscheidungen (2–3 Stück als `###`), Ergebnis. `<Stack />` und `<Links />` zeigen Stack und Links der Projektkarte. Fehlt ein Block, brechen Test und Build ab; bei einer Arbeitsprobe auch dann, wenn Code, Bilder oder Links vorkommen.
 
 ## Handgriffe

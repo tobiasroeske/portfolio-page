@@ -28,7 +28,7 @@ for (const locale of locales) {
       "href",
       `/${locale}`,
     );
-    await expect(nav(page).getByRole("heading", { level: 2 })).toHaveCount(5);
+    await expect(nav(page).getByRole("heading", { level: 2 })).toHaveCount(6);
     const header = page.locator("header");
     await expect(header.getByRole("link", { name: /CV/ })).toBeVisible();
     await expect(
@@ -113,7 +113,10 @@ test("theme follows the system, toggles and persists without flash", async ({
   const bg = () =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(await bg()).toBe("rgb(250, 250, 251)");
-  await page.getByRole("button", { name: "Theme wechseln" }).click();
+  await page
+    .locator("header")
+    .getByRole("button", { name: "Theme wechseln" })
+    .click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   expect(await bg()).toBe("rgb(11, 12, 15)");
   await page.reload();
@@ -340,7 +343,9 @@ test.describe("skills", () => {
     await button.focus();
     await page.keyboard.press("Enter");
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("status")).toContainText("Playwright used in");
+    await expect(page.getByRole("main").getByRole("status")).toContainText(
+      "Playwright used in",
+    );
     await page.keyboard.press("Space");
     await expect(button).toHaveAttribute("aria-pressed", "false");
     await expect(nav(page).locator("a[data-highlighted]")).toHaveCount(0);
@@ -358,10 +363,9 @@ test.describe("skills", () => {
       for (const el of [link, page.getByRole("button", { name: "React" })]) {
         await expect(el).toHaveCSS("transition-duration", "0s");
       }
-      await expect(page.getByRole("status").locator(".view")).toHaveCSS(
-        "animation-name",
-        "none",
-      );
+      await expect(
+        page.getByRole("main").getByRole("status").locator(".view"),
+      ).toHaveCSS("animation-name", "none");
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
     });
