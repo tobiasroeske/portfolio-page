@@ -6,8 +6,17 @@ export const de: Content = {
   location: "Luzern",
   availability: "Offen für neue Aufgaben",
   meta: {
-    title: "Tobias Roeske – Portfolio",
-    description: "Portfolio von Tobias Roeske, Softwareentwickler.",
+    title: "Tobias Roeske – Fullstack Developer in Luzern",
+    description:
+      "Portfolio von Tobias Roeske, Fullstack Developer in Luzern: Werdegang, Projekte mit Case Studies und Tech-Stack rund um React, Next.js und TypeScript.",
+    descriptions: {
+      education:
+        "Studium der Wirtschaftsinformatik und Weiterbildungen von Tobias Roeske in Frontend, TypeScript und GenAI.",
+      skills:
+        "Der Tech-Stack von Tobias Roeske, von React und TypeScript bis SCORM, mit den Stationen und Projekten, in denen er eingesetzt wurde.",
+      contact:
+        "Kontakt zu Tobias Roeske, Fullstack Developer in Luzern: E-Mail, LinkedIn, GitHub und CV als PDF.",
+    },
   },
   ui: {
     navLabel: "Inhalte",

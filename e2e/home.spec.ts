@@ -153,7 +153,7 @@ test.describe("mobile", () => {
   });
 });
 
-test("detail fades in over about 150 ms and respects reduced motion", async ({
+test("detail fades in over about 150 ms on entry change only and respects reduced motion", async ({
   page,
 }) => {
   await page.goto("/de");
@@ -163,6 +163,10 @@ test("detail fades in over about 150 ms and respects reduced motion", async ({
       const s = getComputedStyle(el);
       return { name: s.animationName, duration: s.animationDuration };
     });
+  // The first load shows the content at once.
+  expect((await anim()).name).toBe("none");
+  await nav(page).getByRole("link", { name: "Tech-Stack" }).click();
+  await expect(page).toHaveURL(/\/de\/skills$/);
   expect(await anim()).toEqual({ name: "view-in", duration: "0.15s" });
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect((await anim()).name).toBe("none");

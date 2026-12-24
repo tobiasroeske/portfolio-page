@@ -21,9 +21,11 @@ export function LauncherShell({
   const pathname = usePathname();
   const [listOpen, setListOpen] = useState(false);
   const [seenPath, setSeenPath] = useState(pathname);
+  const [navigated, setNavigated] = useState(false);
 
   if (seenPath !== pathname) {
     setSeenPath(pathname);
+    setNavigated(true);
     setListOpen(false);
   }
 
@@ -61,6 +63,7 @@ export function LauncherShell({
   return (
     <div
       data-list={listOpen}
+      data-navigated={navigated}
       onClickCapture={(e) => {
         // Picking the already-open entry changes no path, so close explicitly.
         // Actions such as the CV download leave the list open.

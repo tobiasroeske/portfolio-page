@@ -7,6 +7,7 @@ import { findEntry, getEntries } from "@/content/entries";
 import { getSkillCategories } from "@/content/skills";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { locales } from "@/i18n/routing";
+import { getPageMetadata } from "@/seo/pages";
 
 export const dynamicParams = false;
 
@@ -23,9 +24,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/[slug]">): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const { slug } = await params;
-  const entry = findEntry(locale, slug);
-  if (!entry) return {};
-  return { title: `${entry.title} – ${getContent(locale).name}` };
+  return getPageMetadata(locale, `/${slug}`);
 }
 
 export default async function EntryPage({

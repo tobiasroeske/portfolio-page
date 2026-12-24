@@ -14,16 +14,17 @@ pnpm dev                                # http://localhost:3000 → leitet auf /
 
 ## Scripts
 
-| Script           | Zweck                                             |
-| ---------------- | ------------------------------------------------- |
-| `pnpm dev`       | Dev-Server                                        |
-| `pnpm build`     | Statischer Production-Build                       |
-| `pnpm start`     | Build ausliefern                                  |
-| `pnpm lint`      | ESLint                                            |
-| `pnpm format`    | Prettier schreiben (`format:check` prüft nur)     |
-| `pnpm typecheck` | `tsc --noEmit`                                    |
-| `pnpm test`      | Vitest (inkl. Content-Vollständigkeit de/en)      |
-| `pnpm e2e`       | Playwright inkl. axe-Check (braucht `pnpm build`) |
+| Script            | Zweck                                               |
+| ----------------- | --------------------------------------------------- |
+| `pnpm dev`        | Dev-Server                                          |
+| `pnpm build`      | Statischer Production-Build                         |
+| `pnpm start`      | Build ausliefern                                    |
+| `pnpm lint`       | ESLint                                              |
+| `pnpm format`     | Prettier schreiben (`format:check` prüft nur)       |
+| `pnpm typecheck`  | `tsc --noEmit`                                      |
+| `pnpm test`       | Vitest (inkl. Content-Vollständigkeit de/en)        |
+| `pnpm e2e`        | Playwright inkl. axe-Check (braucht `pnpm build`)   |
+| `pnpm lighthouse` | Lighthouse-Budget (braucht `pnpm build` und Chrome) |
 
 Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husky + commitlint); lint-staged formatiert beim Commit.
 
@@ -69,10 +70,18 @@ export NEXT_PUBLIC_UMAMI_WEBSITE_ID=test
 pnpm build && pnpm e2e analytics
 ```
 
+## SEO und Lighthouse-Budget
+
+`src/seo/pages.ts` kennt jede Seite mit Title und Description; daraus entstehen Metadaten, `hreflang`-Alternates und Sitemap. Neue Stationen, Projekte und Case Studies sind automatisch dabei. Die Texte für Startseite, Ausbildung, Skills und Kontakt stehen in `meta` (`de.ts` und `en.ts`), die übrigen leiten sich aus dem Inhalt ab. Impressum und Datenschutz sind `noindex` und fehlen in der Sitemap.
+
+Das Vorschaubild pro Locale (`/de/og.png`, `/en/og.png`) entsteht beim Build in `src/app/[locale]/og.png/route.tsx`. Die Domain kommt von Vercel (`VERCEL_PROJECT_PRODUCTION_URL`); eine eigene Domain wird mit dem nächsten Deployment übernommen.
+
+Das Budget steht in `lighthouserc.json`: Performance, Accessibility, Best Practices und SEO je mindestens 95, gemessen als Median aus drei Läufen auf vier Seiten (Mobile-Profil). Liegt eine Seite darunter, schlägt die CI fehl. Die Berichte landen lokal in `.lighthouseci/`.
+
 ## Handgriffe
 
 Manuelle Schritte (Vercel, Umami, Foto, CV-PDFs): [docs/handgriffe.md](docs/handgriffe.md).
 
 ## CI und Branch Protection
 
-Der Workflow `.github/workflows/ci.yml` (Job `ci`) führt lint → format:check → typecheck → test → build → e2e aus. `main` ist geschützt (Einstellung auf GitHub): nur per PR, Status-Check `ci` Pflicht, keine Pflicht-Reviews, kein Force-Push, keine Löschung.
+Der Workflow `.github/workflows/ci.yml` (Job `ci`) führt lint → format:check → typecheck → test → build → e2e → lighthouse aus. `main` ist geschützt (Einstellung auf GitHub): nur per PR, Status-Check `ci` Pflicht, keine Pflicht-Reviews, kein Force-Push, keine Löschung.

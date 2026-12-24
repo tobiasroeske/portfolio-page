@@ -5,16 +5,17 @@ import { LinkList } from "@/components/LinkList";
 import { getContent } from "@/content";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { locales } from "@/i18n/routing";
+import { getPageMetadata, legalPages } from "@/seo/pages";
 
 export const dynamicParams = false;
 
-const pages = ["imprint", "privacy"] as const;
-
-const isPage = (value: string): value is (typeof pages)[number] =>
-  (pages as readonly string[]).includes(value);
+const isPage = (value: string): value is (typeof legalPages)[number] =>
+  (legalPages as readonly string[]).includes(value);
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => pages.map((page) => ({ locale, page })));
+  return locales.flatMap((locale) =>
+    legalPages.map((page) => ({ locale, page })),
+  );
 }
 
 export async function generateMetadata({
@@ -22,9 +23,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/legal/[page]">): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const { page } = await params;
-  const { ui, name } = getContent(locale);
-  if (!isPage(page)) return {};
-  return { title: `${ui[page]} – ${name}`, robots: { index: false } };
+  return getPageMetadata(locale, `/legal/${page}`);
 }
 
 export default async function LegalPage({
