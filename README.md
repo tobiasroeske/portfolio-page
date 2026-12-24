@@ -55,9 +55,9 @@ Umami (ohne Cookies) läuft nur, wenn beim Build `NEXT_PUBLIC_UMAMI_WEBSITE_ID` 
 
 | Event              | Wann                                                          | Daten    |
 | ------------------ | ------------------------------------------------------------- | -------- |
-| `application-link` | Seite über einen Bewerbungslink geöffnet                      | `via`    |
+| `application-link` | Seite über einen Bewerbungslink geöffnet, einmal pro Laden    | `via`    |
 | `cv-download`      | CV heruntergeladen (Kopfleiste, Liste oder Kontakt)           | `file`   |
-| `case-study-open`  | Case Study geöffnet                                           | `slug`   |
+| `case-study-open`  | Case Study geöffnet, je Case Study einmal pro Laden           | `slug`   |
 | `palette-use`      | Suchtreffer geöffnet oder Aktion ausgeführt, ohne Suchbegriff | `target` |
 
 Kommt ein Event oder ein Dienst dazu, muss die Datenschutzerklärung (`legal.privacy` in `de.ts` und `en.ts`) angepasst werden.

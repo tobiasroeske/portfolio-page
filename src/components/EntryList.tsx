@@ -141,7 +141,7 @@ export function EntryList({
   }
 
   /** The list is also the plain navigation: only results and actions are palette use. */
-  function trackUse(item: PaletteItem) {
+  function trackPaletteUse(item: PaletteItem) {
     if (searching || item.kind !== "entry")
       track("palette-use", { target: item.id });
   }
@@ -283,7 +283,7 @@ export function EntryList({
             </h2>
             <ul>
               {group.items.map((item) => (
-                <li key={item.id} onClick={() => trackUse(item)}>
+                <li key={item.id} onClick={() => trackPaletteUse(item)}>
                   {row(item)}
                 </li>
               ))}

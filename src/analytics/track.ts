@@ -30,8 +30,21 @@ export const track: SendEvent = (name, data) => {
   else waiting.push(() => window.umami?.track(name, data));
 };
 
+const sentOnce = new Set<string>();
+
+/**
+ * Like `track`, but only the first time per page load: switching the locale
+ * mounts everything anew, and going back does so again.
+ */
+export const trackOnce: SendEvent = (name, data) => {
+  const key = JSON.stringify([name, data]);
+  if (sentOnce.has(key)) return;
+  sentOnce.add(key);
+  track(name, data);
+};
+
 /** Sends the waiting events; called once the Umami script has loaded. */
-export function flush() {
+export function sendWaiting() {
   const events = waiting;
   waiting = [];
   events.forEach((send) => send());

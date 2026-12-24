@@ -383,7 +383,7 @@ export const de: Content = {
           title: "Statistik mit Umami",
           body: [
             "Um zu sehen, ob und wie die Website genutzt wird, verwende ich Umami Cloud, einen Dienst von Umami Software, Inc. (USA). Umami setzt keine Cookies. Erfasst werden aufgerufene Seiten, die verweisende Seite, Browser, Betriebssystem, Gerätetyp, Bildschirmgrösse, Sprache und der ungefähre Standort.",
-            "Zusätzlich zähle ich drei Aktionen: das Herunterladen des CV, das Öffnen einer Case Study und die Nutzung der Suche mit ihren Aktionen. Eingegebene Suchbegriffe werden nicht übertragen.",
+            "Zusätzlich zähle ich einzelne Aktionen: das Herunterladen des CV, das Öffnen einer Case Study und die Nutzung der Suche mit ihren Aktionen. Eingegebene Suchbegriffe werden nicht übertragen.",
             "Die IP-Adresse wird beim Aufruf an Umami übermittelt, um den ungefähren Standort und eine pseudonyme Besuchskennung abzuleiten. In der Statistik erscheint sie nicht. Die Daten können in den USA verarbeitet werden.",
           ],
         },
