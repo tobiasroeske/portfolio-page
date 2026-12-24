@@ -49,7 +49,6 @@ export const de: Content = {
         outcome: "Ergebnis",
       },
     },
-    legalPending: "Dieser Text folgt.",
     groups: {
       start: "Start",
       timeline: "Werdegang",
@@ -339,5 +338,81 @@ export const de: Content = {
       { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske/" },
       { label: "GitHub", href: "https://github.com/tobiasroeske" },
     ],
+  },
+  legal: {
+    imprint: {
+      intro: "Angaben zur Verantwortung für diese Website.",
+      sections: [
+        {
+          title: "Verantwortlich",
+          body: ["Tobias Roeske, Luzern, Schweiz"],
+        },
+        {
+          title: "Inhalte und Links",
+          body: [
+            "Die Inhalte sind sorgfältig erstellt; eine Gewähr für Richtigkeit, Vollständigkeit und Aktualität übernehme ich nicht. Für die Inhalte verlinkter Websites sind deren Betreiber verantwortlich.",
+          ],
+        },
+        {
+          title: "Urheberrecht",
+          body: [
+            "Texte, Bilder und Gestaltung dieser Website gehören, soweit nicht anders angegeben, mir. Eine Weiterverwendung braucht meine Zustimmung.",
+          ],
+        },
+        {
+          title: "Kontakt",
+          body: ["Am schnellsten per E-Mail:"],
+        },
+      ],
+    },
+    privacy: {
+      intro:
+        "Diese Website setzt keine Cookies und kein Werbe-Tracking ein. Hier steht, welche Daten trotzdem anfallen. Stand: Dezember 2026.",
+      sections: [
+        {
+          title: "Verantwortlich",
+          body: ["Tobias Roeske, Luzern, Schweiz"],
+        },
+        {
+          title: "Hosting",
+          body: [
+            "Die Website liegt bei Vercel Inc. (USA). Beim Aufruf verarbeitet Vercel technisch nötige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Adresse und Browser, um die Seite auszuliefern und vor Angriffen zu schützen. Die Daten können dabei in den USA verarbeitet werden.",
+          ],
+        },
+        {
+          title: "Statistik mit Umami",
+          body: [
+            "Um zu sehen, ob und wie die Website genutzt wird, verwende ich Umami Cloud, einen Dienst von Umami Software, Inc. (USA). Umami setzt keine Cookies. Erfasst werden aufgerufene Seiten, die verweisende Seite, Browser, Betriebssystem, Gerätetyp, Bildschirmgrösse, Sprache und der ungefähre Standort.",
+            "Zusätzlich zähle ich drei Aktionen: das Herunterladen des CV, das Öffnen einer Case Study und die Nutzung der Suche mit ihren Aktionen. Eingegebene Suchbegriffe werden nicht übertragen.",
+            "Die IP-Adresse wird beim Aufruf an Umami übermittelt, um den ungefähren Standort und eine pseudonyme Besuchskennung abzuleiten. In der Statistik erscheint sie nicht. Die Daten können in den USA verarbeitet werden.",
+          ],
+        },
+        {
+          title: "Bewerbungslinks",
+          body: [
+            "Links, die ich mit einer Bewerbung verschicke, können eine Kennung der Firma enthalten, zum Beispiel ?via=firma. Umami erfasst diese Kennung zusammen mit dem Besuch. So sehe ich, ob die Website über den Link geöffnet wurde. Am Inhalt ändert die Kennung nichts, und die Website funktioniert auch ohne sie.",
+          ],
+        },
+        {
+          title: "Speicher im Browser",
+          body: [
+            "Wer das Farbschema umschaltet, speichert diese Wahl im lokalen Speicher des eigenen Browsers. Sie wird nicht übertragen und lässt sich in den Browsereinstellungen löschen.",
+          ],
+        },
+        {
+          title: "Kontakt per E-Mail",
+          body: [
+            "Wer mir schreibt, übermittelt mir Adresse und Inhalt der Nachricht. Ich verwende sie nur, um zu antworten. Mein Postfach liegt bei Google (Gmail).",
+          ],
+        },
+        {
+          title: "Rechte",
+          body: [
+            "Es besteht im Rahmen des anwendbaren Datenschutzrechts ein Recht auf Auskunft, Berichtigung, Löschung und Widerspruch. Beschwerden nimmt in der Schweiz der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB) entgegen, in der EU die örtliche Aufsichtsbehörde.",
+            "Für Fragen und Anliegen genügt eine E-Mail:",
+          ],
+        },
+      ],
+    },
   },
 };

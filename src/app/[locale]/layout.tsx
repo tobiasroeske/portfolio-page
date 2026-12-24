@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { EntryList } from "@/components/EntryList";
 import { LauncherShell } from "@/components/LauncherShell";
 import { SkillSelectionProvider } from "@/components/SkillSelection";
@@ -120,6 +121,7 @@ export default async function LocaleLayout({
             </LauncherShell>
           </SkillSelectionProvider>
         </div>
+        <Analytics />
       </body>
     </html>
   );

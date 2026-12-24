@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
+import { track } from "@/analytics/track";
 import type { Content } from "@/content/schema";
 import {
   filterPalette,
@@ -137,6 +138,12 @@ export function EntryList({
     } catch {
       setCopyResult(labels.copyFailed);
     }
+  }
+
+  /** The list is also the plain navigation: only results and actions are palette use. */
+  function trackUse(item: PaletteItem) {
+    if (searching || item.kind !== "entry")
+      track("palette-use", { target: item.id });
   }
 
   function row(item: PaletteItem) {
@@ -276,7 +283,9 @@ export function EntryList({
             </h2>
             <ul>
               {group.items.map((item) => (
-                <li key={item.id}>{row(item)}</li>
+                <li key={item.id} onClick={() => trackUse(item)}>
+                  {row(item)}
+                </li>
               ))}
             </ul>
           </li>

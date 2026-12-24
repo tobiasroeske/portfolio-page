@@ -37,6 +37,38 @@ Die **Command Palette** (Suchfeld und Aktionen in der Launcher-Liste) leitet `sr
 
 **Case Studies** liegen als MDX pro Locale in `src/content/case-studies/<slug>.<locale>.mdx`; welche Projekte eine haben, steht in `src/content/case-study-slugs.ts`. Pflichtblöcke (als `##`, Reihenfolge fest, Titel wie in `ui.caseStudy.blocks`): Problem, Meine Rolle, Stack, Entscheidungen (2–3 Stück als `###`), Ergebnis. `<Stack />` und `<Links />` zeigen Stack und Links der Projektkarte. Fehlt ein Block, brechen Test und Build ab; bei einer Arbeitsprobe auch dann, wenn Code, Bilder oder Links vorkommen.
 
+## Bewerbungslinks und Analytics
+
+Ein **Bewerbungslink** zeigt in der Statistik, ob eine Firma die Seite geöffnet hat. Dafür an eine beliebige Adresse der Seite `?via=<firma>` hängen:
+
+```
+https://portfolio-page-umber-six.vercel.app/de?via=apptiva
+https://portfolio-page-umber-six.vercel.app/en/ai-translator/case-study?via=apptiva
+```
+
+- Kennung: kurz, klein geschrieben, ohne Leerzeichen und Umlaute (`muster-ag`). Pro Firma eine eigene, keine Namen von Personen: Die Kennung ist für alle sichtbar, die den Link sehen.
+- Ein `#…` gehört ans Ende, nach `?via=…`.
+- Der Inhalt bleibt gleich, es gibt keine personalisierte Begrüssung.
+- Auswertung in Umami unter _Events_: Event `application-link`, Eigenschaft `via`. Der eigene Testaufruf zählt mit.
+
+Umami (ohne Cookies) läuft nur, wenn beim Build `NEXT_PUBLIC_UMAMI_WEBSITE_ID` gesetzt ist, also nur in Production, nicht lokal und nicht in der CI. Neben Seitenaufrufen gibt es diese Events (`src/analytics/track.ts`):
+
+| Event              | Wann                                                          | Daten    |
+| ------------------ | ------------------------------------------------------------- | -------- |
+| `application-link` | Seite über einen Bewerbungslink geöffnet                      | `via`    |
+| `cv-download`      | CV heruntergeladen (Kopfleiste, Liste oder Kontakt)           | `file`   |
+| `case-study-open`  | Case Study geöffnet                                           | `slug`   |
+| `palette-use`      | Suchtreffer geöffnet oder Aktion ausgeführt, ohne Suchbegriff | `target` |
+
+Kommt ein Event oder ein Dienst dazu, muss die Datenschutzerklärung (`legal.privacy` in `de.ts` und `en.ts`) angepasst werden.
+
+Die e2e-Tests der Events brauchen einen Build mit einer beliebigen ID (Umami wird dabei ersetzt, es geht nichts hinaus) und werden sonst übersprungen:
+
+```bash
+export NEXT_PUBLIC_UMAMI_WEBSITE_ID=test
+pnpm build && pnpm e2e analytics
+```
+
 ## Handgriffe
 
 Manuelle Schritte (Vercel, Umami, Foto, CV-PDFs): [docs/handgriffe.md](docs/handgriffe.md).

@@ -46,6 +46,11 @@ export const blockIds = [
 ] as const;
 export type BlockId = (typeof blockIds)[number];
 
+const legalPage = z.object({
+  intro: text,
+  sections: z.array(z.object({ title: text, body: texts.min(1) })).min(1),
+});
+
 const reservedSlugs = ["about", "education", "skills", "contact", "legal"];
 
 export const contentSchema = z
@@ -65,7 +70,6 @@ export const contentSchema = z
       imprint: text,
       privacy: text,
       present: text,
-      legalPending: text,
       links: z.object({ live: text, github: text }),
       palette: z.object({
         search: text,
@@ -139,6 +143,7 @@ export const contentSchema = z
       email: text,
       links: z.array(z.object({ label: text, href: z.url() })),
     }),
+    legal: z.object({ imprint: legalPage, privacy: legalPage }),
   })
   .superRefine((c, ctx) => {
     c.projects.forEach((p, i) => {

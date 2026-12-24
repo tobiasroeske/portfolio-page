@@ -21,7 +21,7 @@ Die Website ist angelegt. Jetzt die **Website-ID** in Vercel hinterlegen:
    - Environments: **Production** (Preview/Development leer lassen, damit Tests und PR-Vorschauen die Statistik nicht verfälschen)
 3. Einmal **Redeploy** auslösen (Env-Variablen wirken nur auf neue Deployments).
 
-Das Einbinden des Tracking-Scripts (mit `?via=`-Bewerbungslinks) macht Ticket #11 – dafür ist nur diese Variable nötig.
+Mehr braucht es nicht: Das Tracking-Script (Umami Cloud) ist eingebunden und wird mit dieser Variable aktiv. Bewerbungslinks und Events: siehe [README](../README.md#bewerbungslinks-und-analytics).
 In Umami muss die Domain der Website (`portfolio-page-umber-six.vercel.app`) eingetragen sein; später zusätzlich die eigene Domain.
 
 ## 3. Foto
