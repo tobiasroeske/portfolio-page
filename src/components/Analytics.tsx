@@ -2,13 +2,19 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { flush, readVia, track, websiteId } from "@/analytics/track";
+import {
+  readVia,
+  sendWaiting,
+  track,
+  trackOnce,
+  websiteId,
+} from "@/analytics/track";
 
 /** Cookieless Umami tracking; renders nothing unless a website id is set. */
 export function Analytics() {
   useEffect(() => {
     const via = readVia(location.search);
-    if (via) track("application-link", { via });
+    if (via) trackOnce("application-link", { via });
 
     // One listener for every CV link: header, launcher list and contact page.
     const onClick = (e: MouseEvent) => {
@@ -27,7 +33,7 @@ export function Analytics() {
       data-website-id={websiteId}
       // #inhalte only opens the list on mobile, it is not another page.
       data-exclude-hash="true"
-      onLoad={flush}
+      onLoad={sendWaiting}
     />
   );
 }

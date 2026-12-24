@@ -30,12 +30,12 @@ describe("track", () => {
   });
 
   it("keeps events until the script has loaded and sends them once", async () => {
-    const { track, flush } = await load("some-id");
+    const { track, sendWaiting } = await load("some-id");
     track("application-link", { via: "apptiva" });
     track("cv-download", { file: "/cv/a.pdf" });
     const sent = startUmami();
-    flush();
-    flush();
+    sendWaiting();
+    sendWaiting();
     expect(sent.mock.calls).toEqual([
       ["application-link", { via: "apptiva" }],
       ["cv-download", { file: "/cv/a.pdf" }],
@@ -43,11 +43,24 @@ describe("track", () => {
   });
 
   it("does nothing without a website id", async () => {
-    const { track, flush } = await load("");
+    const { track, sendWaiting } = await load("");
     const sent = startUmami();
     track("palette-use", { target: "about" });
-    flush();
+    sendWaiting();
     expect(sent).not.toHaveBeenCalled();
+  });
+});
+
+describe("trackOnce", () => {
+  it("sends the same event only once, others still go out", async () => {
+    const { trackOnce } = await load("some-id");
+    const sent = startUmami();
+    for (const slug of ["a", "a", "b", "a"])
+      trackOnce("case-study-open", { slug });
+    expect(sent.mock.calls).toEqual([
+      ["case-study-open", { slug: "a" }],
+      ["case-study-open", { slug: "b" }],
+    ]);
   });
 });
 

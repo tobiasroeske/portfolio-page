@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { track } from "@/analytics/track";
+import { trackOnce } from "@/analytics/track";
 
-/** Counts the case study as opened, whichever link or address led to it. */
+/** Counts the case study as opened (once per page load), whichever link or address led to it. */
 export function TrackCaseStudy({ slug }: { slug: string }) {
-  useEffect(() => track("case-study-open", { slug }), [slug]);
+  useEffect(() => trackOnce("case-study-open", { slug }), [slug]);
   return null;
 }

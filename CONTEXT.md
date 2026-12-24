@@ -19,7 +19,7 @@ Die Detailseite eines Projekts: Problem · Meine Rolle · Stack · Entscheidunge
 **Arbeitsprobe**
 Ein Projekt, das bei einem Arbeitgeber entstanden ist (z. B. das Theming-Feature bei easylearn). Wird nur beschrieben – kein Code, keine Screenshots, keine Produktgeheimnisse oder internen Details. Kann trotzdem eine Case Study haben.
 
-**Bewerbungslink**
+**Bewerbungslink** (`application-link`)
 Ein Link auf die Seite, der pro Bewerbung eine Kennung der Firma trägt (z. B. `?via=apptiva`), damit Analytics zeigen, ob die Firma die Seite geöffnet hat. Ändert nichts am Inhalt – keine personalisierte Begrüssung.
 
 **Skill** (`Skill`)

@@ -10,6 +10,9 @@ export const dynamicParams = false;
 
 const pages = ["imprint", "privacy"] as const;
 
+const isPage = (value: string): value is (typeof pages)[number] =>
+  (pages as readonly string[]).includes(value);
+
 export function generateStaticParams() {
   return locales.flatMap((locale) => pages.map((page) => ({ locale, page })));
 }
@@ -20,7 +23,7 @@ export async function generateMetadata({
   const locale = await resolveLocale(params);
   const { page } = await params;
   const { ui, name } = getContent(locale);
-  if (page !== "imprint" && page !== "privacy") return {};
+  if (!isPage(page)) return {};
   return { title: `${ui[page]} – ${name}`, robots: { index: false } };
 }
 
@@ -29,7 +32,7 @@ export default async function LegalPage({
 }: PageProps<"/[locale]/legal/[page]">) {
   const locale = await resolveLocale(params);
   const { page } = await params;
-  if (page !== "imprint" && page !== "privacy") notFound();
+  if (!isPage(page)) notFound();
   const { ui, legal, contact } = getContent(locale);
   const { intro, sections } = legal[page];
   return (

@@ -66,14 +66,18 @@ test.describe("events", () => {
         ["case-study-open", { slug: "ai-translator" }],
         ["application-link", { via: "test" }],
       ]);
-    // Moving on, even to the other language, is not another application link.
-    await page.getByRole("link", { name: "Zur Projektkarte" }).click();
+    // Neither the other language nor going back counts again.
+    const html = page.locator("html");
     await page.getByRole("link", { name: "English" }).click();
-    await expect(page).toHaveURL(/\/en\/ai-translator$/);
-    await page.getByRole("link", { name: "Read case study" }).click();
+    await expect(html).toHaveAttribute("lang", "en");
+    await page.goBack();
+    await expect(html).toHaveAttribute("lang", "de");
+    // Another case study does.
+    await nav(page).locator("a[href='/de/surfcamp-booking']").click();
+    await page.getByRole("link", { name: "Case Study lesen" }).click();
     await expect
       .poll(async () => (await sent(page))?.slice(2))
-      .toEqual([["case-study-open", { slug: "ai-translator" }]]);
+      .toEqual([["case-study-open", { slug: "surfcamp-booking" }]]);
   });
 
   test("CV download from header and contact page", async ({ page }) => {
