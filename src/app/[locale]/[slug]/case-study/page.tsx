@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/CaseStudyView";
+import { TrackCaseStudy } from "@/components/TrackCaseStudy";
 import { getContent } from "@/content";
 import { getCaseStudy } from "@/content/case-studies";
 import { caseStudySlugs } from "@/content/case-study-slugs";
@@ -39,11 +40,14 @@ export default async function CaseStudyPage({
   const study = getCaseStudy(locale, slug);
   if (!entry || !study) notFound();
   return (
-    <CaseStudyView
-      entry={entry}
-      cardHref={entryHref(locale, entry)}
-      study={study}
-      ui={getContent(locale).ui}
-    />
+    <>
+      <TrackCaseStudy slug={slug} />
+      <CaseStudyView
+        entry={entry}
+        cardHref={entryHref(locale, entry)}
+        study={study}
+        ui={getContent(locale).ui}
+      />
+    </>
   );
 }

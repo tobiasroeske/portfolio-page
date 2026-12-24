@@ -49,7 +49,6 @@ export const en: Content = {
         outcome: "Outcome",
       },
     },
-    legalPending: "This text is coming soon.",
     groups: {
       start: "Start",
       timeline: "Career",
@@ -339,5 +338,81 @@ export const en: Content = {
       { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske/" },
       { label: "GitHub", href: "https://github.com/tobiasroeske" },
     ],
+  },
+  legal: {
+    imprint: {
+      intro: "Who is responsible for this website.",
+      sections: [
+        {
+          title: "Responsible",
+          body: ["Tobias Roeske, Lucerne, Switzerland"],
+        },
+        {
+          title: "Content and links",
+          body: [
+            "The content has been prepared with care, but I cannot guarantee that it is correct, complete and up to date. The operators of linked websites are responsible for their content.",
+          ],
+        },
+        {
+          title: "Copyright",
+          body: [
+            "Unless stated otherwise, the texts, images and design of this website are mine. Please ask before reusing them.",
+          ],
+        },
+        {
+          title: "Contact",
+          body: ["The quickest way is by email:"],
+        },
+      ],
+    },
+    privacy: {
+      intro:
+        "This website uses no cookies and no advertising trackers. This page explains which data is processed nonetheless. Last updated: December 2026.",
+      sections: [
+        {
+          title: "Responsible",
+          body: ["Tobias Roeske, Lucerne, Switzerland"],
+        },
+        {
+          title: "Hosting",
+          body: [
+            "The website is hosted by Vercel Inc. (USA). When you open it, Vercel processes technically necessary data such as IP address, time, requested address and browser in order to deliver the page and protect it from attacks. This data may be processed in the USA.",
+          ],
+        },
+        {
+          title: "Statistics with Umami",
+          body: [
+            "To see whether and how the website is used, I use Umami Cloud, a service of Umami Software, Inc. (USA). Umami sets no cookies. It records pages visited, the referring page, browser, operating system, device type, screen size, language and approximate location.",
+            "I also count three actions: downloading the CV, opening a case study and using the search with its actions. Search terms you type are not transmitted.",
+            "Your IP address is transmitted to Umami when you open the page, to derive the approximate location and a pseudonymous visit identifier. It does not appear in the statistics. The data may be processed in the USA.",
+          ],
+        },
+        {
+          title: "Application links",
+          body: [
+            "Links I send with a job application may contain an identifier of the company, for example ?via=company. Umami records this identifier together with the visit. This tells me whether the website was opened through the link. The identifier does not change the content, and the website works without it.",
+          ],
+        },
+        {
+          title: "Browser storage",
+          body: [
+            "If you switch the colour theme, your choice is saved in the local storage of your own browser. It is not transmitted and can be deleted in the browser settings.",
+          ],
+        },
+        {
+          title: "Contact by email",
+          body: [
+            "If you write to me, I receive your address and the content of your message. I use them only to reply. My mailbox is hosted by Google (Gmail).",
+          ],
+        },
+        {
+          title: "Your rights",
+          body: [
+            "Under the applicable data protection law you have the right to access, rectification, erasure and objection. Complaints can be sent to the Federal Data Protection and Information Commissioner (FDPIC) in Switzerland, or to your local supervisory authority in the EU.",
+            "For questions and requests, an email is enough:",
+          ],
+        },
+      ],
+    },
   },
 };
