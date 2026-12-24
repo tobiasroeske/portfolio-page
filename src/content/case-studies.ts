@@ -10,6 +10,8 @@ import { getContent } from "./index";
 import { blockIds } from "./schema";
 
 export type CaseStudy = {
+  /** First paragraph of the problem block as plain text, for the page description. */
+  summary: string;
   /** Block titles as found in the text, in display order. */
   blocks: string[];
   /** Titles of the decisions, in display order. */
@@ -90,7 +92,11 @@ function readBlocks(root: Root, locale: Locale) {
   if (decisions.some((d) => d.children.length === 0)) {
     throw new Error("Every decision needs a text");
   }
-  return { blocks: titles, decisions: decisions.map((d) => d.title) };
+  return {
+    summary: plainText(sections[blockIds.indexOf("problem")]!.children[0]!),
+    blocks: titles,
+    decisions: decisions.map((d) => d.title),
+  };
 }
 
 /** Compiles one MDX text and throws if a required block is missing. */
@@ -98,7 +104,11 @@ export function parseCaseStudy(
   source: string,
   { locale, workSample }: Options,
 ): CaseStudy {
-  let found: Omit<CaseStudy, "Body"> = { blocks: [], decisions: [] };
+  let found: Omit<CaseStudy, "Body"> = {
+    summary: "",
+    blocks: [],
+    decisions: [],
+  };
   const validate = () => (root: Root) => {
     if (workSample) assertWorkSample(root);
     found = readBlocks(root, locale);

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { getContent } from "@/content";
+import { getCaseStudy } from "@/content/case-studies";
 import { caseStudySlugs } from "@/content/case-study-slugs";
-import { findEntry, getEntries, type Entry } from "@/content/entries";
+import {
+  entryPath,
+  findEntry,
+  getEntries,
+  type Entry,
+} from "@/content/entries";
 import type { Content } from "@/content/schema";
 import { defaultLocale, locales, type Locale } from "@/i18n/routing";
 
@@ -31,7 +37,7 @@ function entryDescription({ meta }: Content, entry: Entry): string {
     case "education":
     case "skills":
     case "contact":
-      return meta.descriptions[entry.slug];
+      return meta.entryDescriptions[entry.slug];
     default:
       return toSentences([
         entry.subtitle,
@@ -47,21 +53,20 @@ export function getPages(locale: Locale): Page[] {
   const { ui, meta, name, legal } = content;
   return [
     ...getEntries(locale).map((entry): Page => {
-      const isHome = entry.slug === "about";
+      const path = entryPath(entry);
       return {
-        path: isHome ? "" : `/${entry.slug}`,
-        title: isHome ? meta.title : `${entry.title} – ${name}`,
+        path,
+        title: path === "" ? meta.title : `${entry.title} – ${name}`,
         description: entryDescription(content, entry),
         indexed: true,
       };
     }),
     ...caseStudySlugs.map((slug): Page => {
       const entry = findEntry(locale, slug)!;
-      const blocks = Object.values(ui.caseStudy.blocks).join(", ");
       return {
         path: `/${slug}/case-study`,
         title: `${entry.title} (${ui.caseStudy.label}) – ${name}`,
-        description: toSentences([entry.subtitle, blocks]),
+        description: getCaseStudy(locale, slug)!.summary,
         indexed: true,
       };
     }),

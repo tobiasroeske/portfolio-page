@@ -9,11 +9,11 @@ export const en: Content = {
     title: "Tobias Roeske – Fullstack Developer in Lucerne",
     description:
       "Portfolio of Tobias Roeske, fullstack developer in Lucerne, Switzerland: career, projects with case studies and a tech stack around React, Next.js and TypeScript.",
-    descriptions: {
+    entryDescriptions: {
       education:
-        "Tobias Roeske's degree in business informatics and further training in frontend, TypeScript and GenAI.",
+        "Tobias Roeske's studies in business informatics and further training in frontend, TypeScript and GenAI.",
       skills:
-        "The tech stack of Tobias Roeske, from React and TypeScript to SCORM, with the jobs and projects it was used in.",
+        "The tech stack of Tobias Roeske, from React and TypeScript to SCORM, with the stations and projects it was used in.",
       contact:
         "Contact Tobias Roeske, fullstack developer in Lucerne, Switzerland: email, LinkedIn, GitHub and CV as PDF.",
     },

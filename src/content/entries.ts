@@ -133,9 +133,13 @@ export function findEntry(locale: Locale, slug: string): Entry | undefined {
   return getEntries(locale).find((e) => e.slug === slug);
 }
 
-/** About is the root entry and lives at `/<locale>`; all others at `/<locale>/<slug>`. */
+/** Address without the locale: About is the root entry (""), all others `/<slug>`. */
+export function entryPath(entry: Pick<Entry, "slug">): string {
+  return entry.slug === ROOT_SLUG ? "" : `/${entry.slug}`;
+}
+
 export function entryHref(locale: Locale, entry: Pick<Entry, "slug">): string {
-  return entry.slug === ROOT_SLUG ? `/${locale}` : `/${locale}/${entry.slug}`;
+  return `/${locale}${entryPath(entry)}`;
 }
 
 export function groupEntries(locale: Locale) {
