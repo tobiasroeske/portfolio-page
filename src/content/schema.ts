@@ -67,6 +67,22 @@ export const contentSchema = z
       present: text,
       legalPending: text,
       links: z.object({ live: text, github: text }),
+      palette: z.object({
+        search: text,
+        results: text,
+        noResults: text,
+        actions: text,
+        switchLocale: text,
+        copyEmail: text,
+        copied: text,
+        copyFailed: text,
+        downloadCv: text,
+        newTab: text,
+        /** Extra search words that are not displayed. */
+        localeKeywords: text,
+        themeKeywords: text,
+        cvKeywords: text,
+      }),
       caseStudy: z.object({
         label: text,
         open: text,
