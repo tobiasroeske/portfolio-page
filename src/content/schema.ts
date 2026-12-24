@@ -59,7 +59,12 @@ export const contentSchema = z
     role: text,
     location: text,
     availability: text,
-    meta: z.object({ title: text, description: text }),
+    /** Texts for search engines and link previews; other pages derive theirs. */
+    meta: z.object({
+      title: text,
+      description: text,
+      descriptions: z.object({ education: text, skills: text, contact: text }),
+    }),
     ui: z.object({
       navLabel: text,
       allContent: text,

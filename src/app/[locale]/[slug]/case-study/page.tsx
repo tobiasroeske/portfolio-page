@@ -8,6 +8,7 @@ import { caseStudySlugs } from "@/content/case-study-slugs";
 import { entryHref, findEntry } from "@/content/entries";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { locales } from "@/i18n/routing";
+import { getPageMetadata } from "@/seo/pages";
 
 export const dynamicParams = false;
 
@@ -22,13 +23,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/[slug]/case-study">): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const { slug } = await params;
-  const entry = findEntry(locale, slug);
-  if (!entry) return {};
-  const { ui, name } = getContent(locale);
-  return {
-    title: `${entry.title} (${ui.caseStudy.label}) – ${name}`,
-    description: entry.subtitle,
-  };
+  return getPageMetadata(locale, `/${slug}/case-study`);
 }
 
 export default async function CaseStudyPage({

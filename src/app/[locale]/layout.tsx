@@ -13,6 +13,7 @@ import { cvHref } from "@/content/cv";
 import { getPalette } from "@/content/palette";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { locales } from "@/i18n/routing";
+import { siteUrl } from "@/seo/site";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -31,7 +32,12 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { meta } = getContent(await resolveLocale(params));
-  return { title: meta.title, description: meta.description };
+  // Fallback for the 404 page; every page brings its own metadata.
+  return {
+    metadataBase: new URL(siteUrl),
+    title: meta.title,
+    description: meta.description,
+  };
 }
 
 export default async function LocaleLayout({
