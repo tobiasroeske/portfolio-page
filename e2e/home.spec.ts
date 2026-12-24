@@ -273,7 +273,7 @@ test("all projects are in the list and have a card; external links are safe", as
 }) => {
   await page.goto("/de");
   const projects = [
-    ["surfcamp-booking", "Surfcamp-Buchungssystem"],
+    ["surfcamp-booking", "Buchungssystem Online-Surfschule"],
     ["ai-translator", "AI Translator KMU"],
     ["theming-feature", "Theming-Feature"],
     ["llm-booking", "LLM-Buchungssystem"],
@@ -329,7 +329,7 @@ test.describe("skills", () => {
       "/de/ai-translator",
     ]);
 
-    await status.getByRole("link", { name: /Surfcamp-Buchung/ }).click();
+    await status.getByRole("link", { name: /Buchungssystem Online/ }).click();
     await expect(page).toHaveURL(/\/de\/surfcamp-booking$/);
     await expect(nav(page).locator("a[data-highlighted]")).toHaveCount(0);
   });

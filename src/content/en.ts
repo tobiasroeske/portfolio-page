@@ -168,7 +168,7 @@ export const en: Content = {
       end: "2024-04",
       bullets: [
         "Built and ran from zero: 4 employees, up to 200 booking weeks per year",
-        "Developed my own booking system, live in production",
+        "Developed my own booking system for the online surf school, live in production",
       ],
       skills: [
         "react",
@@ -183,8 +183,8 @@ export const en: Content = {
   projects: [
     {
       slug: "surfcamp-booking",
-      title: "Surfcamp booking system",
-      subtitle: "Built for my own surf camp, live in production",
+      title: "Online surf school booking system",
+      subtitle: "Built for my own online surf school, live in production",
       status: "live",
       body: [
         "Bookings, payments and content in one system that I needed myself as a business owner.",

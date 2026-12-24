@@ -80,7 +80,7 @@ describe("getSkillCategories", () => {
     expect(supabase.usedIn[1]).toEqual({
       slug: "surfcamp-booking",
       href: "/en/surfcamp-booking",
-      label: "Surfcamp booking system",
+      label: "Online surf school booking system",
       detail: "live",
     });
   });
