@@ -137,6 +137,18 @@ test.describe("hash", () => {
     await expectOpen(page, booking);
   });
 
+  test("the open tab survives a language switch at the top of the page", async ({
+    page,
+  }) => {
+    await page.goto("/de");
+    await tab(page, "KI-Übersetzer").click();
+    await page.getByRole("link", { name: "Projekte" }).click();
+    await expect(page).toHaveURL(/#projekte$/);
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/en#ai-translator$/);
+  });
+
   test("the open tab survives a language switch", async ({ page }) => {
     await page.goto("/de#projekte");
     await tab(page, "KI-Übersetzer").click();

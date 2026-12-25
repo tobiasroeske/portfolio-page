@@ -15,8 +15,8 @@ export const opensElsewhere = (e: MouseEvent) =>
   e.metaKey || e.ctrlKey || e.shiftKey;
 
 /**
- * Anchor of the home page section being read, whatever the address says after
- * scrolling. At the very top and on all other pages the address counts.
+ * Anchor of the home page section being read, or of the project open on the
+ * stage, whatever the address says after scrolling. At the very top and on all other pages the address counts.
  */
 function currentHash() {
   const sections = [...document.querySelectorAll("main > section")];
@@ -27,10 +27,10 @@ function currentHash() {
   const read = atEnd
     ? sections.at(-1)
     : sections.find((s) => s.getBoundingClientRect().bottom > innerHeight / 4);
+  const hash = read?.id ? `#${read.id}` : location.hash;
   // On the stage the open project says more than the section around it.
-  const openTab = read?.querySelector("[role=tab][aria-selected=true]");
-  const id = openTab?.id || read?.id;
-  return id ? `#${id}` : location.hash;
+  const openTab = document.querySelector("[role=tab][aria-selected=true]");
+  return hash === "#projekte" && openTab ? `#${openTab.id}` : hash;
 }
 
 /** Link props to the same page in the other locale, at the same section. */

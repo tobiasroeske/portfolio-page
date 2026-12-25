@@ -87,8 +87,7 @@ export function BookingDemo({ texts }: { texts: BookingTexts }) {
           )}
           {step === "details" && (
             <StepForm
-              back={texts.back}
-              onBack={() => goTo("slot")}
+              back={{ label: texts.back, onClick: () => goTo("slot") }}
               next={texts.details.next}
               onNext={() => goTo("payment")}
             >
@@ -113,8 +112,7 @@ export function BookingDemo({ texts }: { texts: BookingTexts }) {
           )}
           {step === "payment" && (
             <StepForm
-              back={texts.back}
-              onBack={() => goTo("details")}
+              back={{ label: texts.back, onClick: () => goTo("details") }}
               next={texts.payment.next}
               onNext={() => goTo("done")}
             >
@@ -167,13 +165,11 @@ export function BookingDemo({ texts }: { texts: BookingTexts }) {
 function StepForm({
   children,
   back,
-  onBack,
   next,
   onNext,
 }: {
   children: ReactNode;
-  back?: string;
-  onBack?: () => void;
+  back?: { label: string; onClick: () => void };
   next: string;
   onNext: () => void;
 }) {
@@ -188,8 +184,12 @@ function StepForm({
       {children}
       <div className="mt-auto flex flex-wrap gap-2">
         {back && (
-          <button type="button" onClick={onBack} className={secondaryClass}>
-            {back}
+          <button
+            type="button"
+            onClick={back.onClick}
+            className={secondaryClass}
+          >
+            {back.label}
           </button>
         )}
         <button type="submit" className={primaryClass}>
@@ -222,14 +222,14 @@ function Choice({
             key={option}
             className="bg-field has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-accent relative inline-flex min-h-11 cursor-pointer items-center rounded-[10px] px-4 text-[15px] hover:underline has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
           >
-            {/* Invisible, but in place: the label shows state and focus. */}
+            {/* Invisible, as the label shows state and focus; with forced colors it cannot, so the native control returns. */}
             <input
               type="radio"
               name={name}
               value={option}
               checked={option === value}
               onChange={() => onChange(option)}
-              className="absolute inset-0 cursor-pointer appearance-none outline-none"
+              className="absolute inset-0 cursor-pointer appearance-none outline-none forced-colors:static forced-colors:mr-2 forced-colors:appearance-auto"
             />
             {option}
           </label>
