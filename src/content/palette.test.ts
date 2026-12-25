@@ -4,7 +4,7 @@ import { caseStudySlugs } from "./case-study-slugs";
 import { cvHref } from "./cv";
 import { entryHref, getEntries } from "./entries";
 import { getContent } from "./index";
-import { getPalette } from "./palette";
+import { getCommandPalette, getPalette } from "./palette";
 import { filterPalette } from "./palette-filter";
 
 const ids = (query: string, locale: (typeof locales)[number] = "de") =>
@@ -102,6 +102,67 @@ describe("filterPalette", () => {
       for (const word of ["mail", "email", "e-mail"])
         expect(ids(word, locale)).toContain("action-copy-email");
       expect(ids("download", locale)).toContain("action-cv");
+    }
+  });
+});
+
+describe("getCommandPalette", () => {
+  const all = (locale: (typeof locales)[number]) =>
+    getCommandPalette(locale).flatMap((g) => g.items);
+  const found = (query: string, locale: (typeof locales)[number] = "de") =>
+    filterPalette(getCommandPalette(locale), query).flatMap((g) =>
+      g.items.map((i) => i.id),
+    );
+
+  it("lists sections, projects, case studies and then the actions", () => {
+    for (const locale of locales) {
+      const groups = getCommandPalette(locale);
+      expect(groups.map((g) => g.id)).toEqual([
+        "sections",
+        "projects",
+        "case-studies",
+        "actions",
+      ]);
+      expect(
+        all(locale).flatMap((i) => (i.kind === "entry" ? [i.href] : [])),
+      ).toEqual([
+        ...["projekte", "arbeit", "weg", "kontakt"].map(
+          (anchor) => `/${locale}#${anchor}`,
+        ),
+        ...["surfcamp-booking", "llm-booking", "ai-translator"].map(
+          (slug) => `/${locale}#${slug}`,
+        ),
+        `/${locale}/surfcamp-booking/case-study`,
+        `/${locale}/ai-translator/case-study`,
+      ]);
+      expect(groups.at(-1)).toEqual(getPalette(locale).at(-1));
+    }
+  });
+
+  it("has unique ids and shows everything without a query", () => {
+    const list = all("de").map((i) => i.id);
+    expect(new Set(list).size).toBe(list.length);
+    expect(found("")).toEqual(list);
+  });
+
+  it("finds sections by name and without accents", () => {
+    expect(found("uber mich")).toEqual(["section-weg"]);
+    expect(found("weg")).toContain("section-weg");
+    expect(found("arbeitsweise")).toEqual(["section-arbeit"]);
+    expect(found("about", "en")).toContain("section-weg");
+  });
+
+  it("finds projects and case studies by name and technology", () => {
+    for (const locale of locales) {
+      expect(found("resurf", locale)).toEqual([
+        "surfcamp-booking",
+        "surfcamp-booking-case-study",
+      ]);
+      expect(found("mistral", locale)).toEqual([
+        "ai-translator",
+        "ai-translator-case-study",
+      ]);
+      expect(found("fastapi", locale)).toEqual(["llm-booking"]);
     }
   });
 });

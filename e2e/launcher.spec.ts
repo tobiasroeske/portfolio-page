@@ -29,7 +29,7 @@ for (const locale of locales) {
     await expect(
       header.getByRole("link", { name: /Kontakt|Contact/ }),
     ).toBeVisible();
-    await expect(header.getByRole("button")).toBeVisible();
+    await expect(header.getByRole("button", { name: /Theme/i })).toBeVisible();
     await expect(
       nav(page).getByRole("link", { name: /Impressum|Imprint/ }),
     ).toBeVisible();

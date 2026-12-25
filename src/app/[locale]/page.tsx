@@ -20,7 +20,7 @@ export async function generateMetadata({
 }
 
 const photo = "/images/profil.webp";
-const sectionClass = "px-gutter py-[clamp(56px,7vw,104px)]";
+const sectionClass = "outline-none! px-gutter py-[clamp(56px,7vw,104px)]";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
@@ -50,8 +50,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
         <section
           id="projekte"
+          tabIndex={-1}
           aria-label={home.nav.projects}
-          className="px-gutter pb-[clamp(56px,8vw,112px)]"
+          className="px-gutter pb-[clamp(56px,8vw,112px)] outline-none!"
         >
           <Stage
             label={home.nav.projects}
@@ -64,7 +65,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           />
         </section>
 
-        <section id="arbeit" className={`bg-work ${sectionClass}`}>
+        <section
+          id="arbeit"
+          // The palette moves the focus here.
+          tabIndex={-1}
+          className={`bg-work ${sectionClass}`}
+        >
           <div className="flex flex-wrap gap-x-20 gap-y-8">
             <SectionTitle className="min-w-0 flex-[1_1_380px]">
               {work.title}
@@ -78,7 +84,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
 
-        <section id="weg" className={`bg-journey ${sectionClass}`}>
+        <section
+          id="weg"
+          // The palette moves the focus here.
+          tabIndex={-1}
+          className={`bg-journey ${sectionClass}`}
+        >
           <div className="flex flex-wrap items-center gap-x-20 gap-y-8">
             <div className="min-w-0 flex-[1_1_300px]">
               {/* The same portrait as in the hero, so it needs no second description. */}
@@ -101,6 +112,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
         <section
           id="kontakt"
+          // The palette moves the focus here.
+          tabIndex={-1}
           className={`bg-contact flex flex-col gap-5 text-lg leading-[1.6] ${sectionClass}`}
         >
           <SectionTitle>{home.contact.title}</SectionTitle>

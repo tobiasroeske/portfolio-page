@@ -144,6 +144,27 @@ test.describe("events", () => {
       ["palette-use", { target: "action-theme" }],
     ]);
   });
+
+  test("palette overlay: results and actions, never the query", async ({
+    page,
+  }) => {
+    await page.goto("/de");
+    await expect.poll(() => sent(page)).toEqual([]);
+    const opener = page.getByRole("button", { name: "Suchen", exact: true });
+    const search = page.getByRole("dialog").getByRole("combobox");
+    for (const query of ["mistral", "dunkel"]) {
+      await expect(async () => {
+        await opener.click();
+        await expect(search).toBeVisible({ timeout: 250 });
+      }).toPass();
+      await search.fill(query);
+      await page.keyboard.press("Enter");
+    }
+    expect(await sent(page)).toEqual([
+      ["palette-use", { target: "ai-translator" }],
+      ["palette-use", { target: "action-theme" }],
+    ]);
+  });
 });
 
 for (const locale of locales) {

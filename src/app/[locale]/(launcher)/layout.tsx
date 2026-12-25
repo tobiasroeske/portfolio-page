@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import { EntryList } from "@/components/EntryList";
 import { LauncherShell } from "@/components/LauncherShell";
 import { LocaleSwitch } from "@/components/LocaleSwitch";
+import { PaletteButton } from "@/components/PaletteButton";
 import { SkillSelectionProvider } from "@/components/SkillSelection";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { getContent } from "@/content";
@@ -45,6 +46,7 @@ export default async function LauncherLayout({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <PaletteButton label={ui.palette.open} className={buttonClass} />
           <a href={cvHref(locale)} download className={buttonClass}>
             {ui.cv}
           </a>

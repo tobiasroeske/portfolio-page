@@ -30,6 +30,11 @@ export const en: Content = {
     present: "present",
     links: { live: "View live", github: "GitHub" },
     palette: {
+      open: "Search",
+      dialog: "Search and commands",
+      close: "Close",
+      workSection: "How I work",
+      journeyKeywords: "journey path",
       search: "Search or command …",
       results: "Results",
       noResults: "No results",
