@@ -200,6 +200,24 @@ test.describe("language switch", () => {
   });
 });
 
+test("the chosen theme survives a language switch", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/de");
+  const html = page.locator("html");
+  await expect(async () => {
+    await header(page).getByRole("button", { name: "Theme wechseln" }).click();
+    await expect(html).toHaveAttribute("data-theme", "dark", { timeout: 250 });
+  }).toPass();
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(html).toHaveAttribute("lang", "en");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  // Also when the choice was stored by an earlier visit.
+  await page.reload();
+  await page.getByRole("link", { name: "Deutsch" }).click();
+  await expect(html).toHaveAttribute("lang", "de");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+});
+
 test("theme follows the system, toggles and persists without flash", async ({
   page,
 }) => {

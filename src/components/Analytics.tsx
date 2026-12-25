@@ -16,7 +16,7 @@ export function Analytics() {
     const via = readVia(location.search);
     if (via) trackOnce("application-link", { via });
 
-    // One listener for every CV link: home page, launcher header, list and contact page.
+    // One listener for every CV link, on the page and in the palette.
     const onClick = (e: MouseEvent) => {
       const link = (e.target as Element).closest("a[download]");
       const file = link?.getAttribute("href");
@@ -31,7 +31,7 @@ export function Analytics() {
     <Script
       src="https://cloud.umami.is/script.js"
       data-website-id={websiteId}
-      // Anchors lead to a section or open the mobile list, not to another page.
+      // Anchors lead to a section or a project, not to another page.
       data-exclude-hash="true"
       onLoad={sendWaiting}
     />

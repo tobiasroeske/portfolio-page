@@ -163,7 +163,7 @@ export function CommandPalette({
     const used = () => track("palette-use", { target: item.id });
 
     switch (item.kind) {
-      case "entry": {
+      case "place": {
         const onClick = (e: MouseEvent) => {
           used();
           follow(e, item.href);

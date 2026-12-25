@@ -3,9 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { locales } from "../src/i18n/routing";
 
 const enabled = !!process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
-const nav = (page: Page) =>
-  page.getByRole("navigation", { name: /Inhalte|Contents/ });
-
 /** Stands in for the Umami script, so nothing leaves the test. */
 const stubUmami = (page: Page) =>
   page.route(/umami/, (route) =>
@@ -21,7 +18,7 @@ test("?via=test does not change the visible content", async ({ page }) => {
   for (const path of [
     "/de",
     "/en",
-    "/de/skills",
+    "/de/legal/imprint",
     "/de/ai-translator/case-study",
   ]) {
     await page.goto(path);
@@ -78,7 +75,8 @@ test.describe("events", () => {
     await page.goBack();
     await expect(html).toHaveAttribute("lang", "de");
     // Another case study does.
-    await nav(page).locator("a[href='/de/surfcamp-booking']").click();
+    await page.getByRole("link", { name: /Zurück zum Projekt/ }).click();
+    await page.getByRole("tab", { name: "ReSurf" }).click();
     await page.getByRole("link", { name: "Case Study lesen" }).click();
     await expect
       .poll(async () => (await sent(page))?.slice(2))
@@ -99,6 +97,14 @@ test.describe("events", () => {
     expect(await sent(page)).toEqual([via, cv]);
   });
 
+  test("an application link to an old address is counted", async ({ page }) => {
+    await page.goto("/de/skills?via=test");
+    await expect(page).toHaveURL("/de?via=test#arbeit");
+    await expect
+      .poll(() => sent(page))
+      .toEqual([["application-link", { via: "test" }]]);
+  });
+
   test("nothing for tabs and demo on the stage", async ({ page }) => {
     await page.goto("/de?via=test");
     const via = ["application-link", { via: "test" }];
@@ -113,43 +119,15 @@ test.describe("events", () => {
     expect(await sent(page)).toEqual([via]);
   });
 
-  test("CV download from launcher header and contact page", async ({
-    page,
-  }) => {
-    await page.goto("/de/contact");
-    await expect.poll(() => sent(page)).toEqual([]);
-    for (const place of [page.locator("header"), page.getByRole("main")]) {
-      const download = page.waitForEvent("download");
-      await place.getByRole("link", { name: /CV/ }).click();
-      await download;
-    }
-    expect(await sent(page)).toEqual([cv, cv]);
-  });
-
-  test("palette results and actions, but not plain navigation", async ({
-    page,
-  }) => {
-    await page.goto("/de/skills");
-    await expect.poll(() => sent(page)).toEqual([]);
-    await nav(page).getByRole("link", { name: "Ausbildung" }).click();
-    await expect(page).toHaveURL(/\/de\/education$/);
-    expect(await sent(page)).toEqual([]);
-
-    await nav(page).getByRole("searchbox").fill("grafana");
-    await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/de\/monitoring-dashboard$/);
-    await nav(page).getByRole("button", { name: "Theme wechseln" }).click();
-    expect(await sent(page)).toEqual([
-      ["palette-use", { target: "monitoring-dashboard" }],
-      ["palette-use", { target: "action-theme" }],
-    ]);
-  });
-
-  test("palette overlay: results and actions, never the query", async ({
+  test("palette results and actions, never the query or plain navigation", async ({
     page,
   }) => {
     await page.goto("/de");
     await expect.poll(() => sent(page)).toEqual([]);
+    await page
+      .getByRole("navigation", { name: "Abschnitte" })
+      .getByRole("link", { name: "Kontakt" })
+      .click();
     const opener = page.getByRole("button", { name: "Suchen", exact: true });
     const search = page.getByRole("dialog").getByRole("combobox");
     for (const query of ["mistral", "dunkel"]) {
@@ -168,27 +146,38 @@ test.describe("events", () => {
 });
 
 for (const locale of locales) {
-  test(`/${locale} has imprint and privacy policy`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`/${locale}/skills`);
-    const main = page.getByRole("main");
-    for (const [link, text] of [
-      [/Impressum|Imprint/, /Luzern, Schweiz|Lucerne, Switzerland/],
-      [/Datenschutz|Privacy/, /Umami/],
-    ] as const) {
-      await nav(page).getByRole("link", { name: link }).click();
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(link);
-      await expect(main).toContainText(text);
-      await expect(main.locator("a[href^='mailto:']")).toBeVisible();
-      const results = await new AxeBuilder({ page }).analyze();
-      expect(results.violations).toEqual([]);
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`/${locale} has imprint and privacy policy (${colorScheme})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      const main = page.getByRole("main");
+      for (const [path, title, text] of [
+        [
+          "imprint",
+          /Impressum|Imprint/,
+          /Luzern, Schweiz|Lucerne, Switzerland/,
+        ],
+        ["privacy", /Datenschutz|Privacy/, /Umami/],
+      ] as const) {
+        await page.goto(`/${locale}/legal/${path}`);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+        await expect(main).toContainText(text);
+        await expect(main.locator("a[href^='mailto:']")).toBeVisible();
+        const results = await new AxeBuilder({ page }).analyze();
+        expect(results.violations, path).toEqual([]);
+      }
+    });
+  }
+
+  test(`/${locale} legal pages fit a phone screen`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const path of ["imprint", "privacy"]) {
+      await page.goto(`/${locale}/legal/${path}`);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        path,
+      ).toBe(320);
     }
   });
 }
-
-test("on mobile the legal pages lead back to the list", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto("/de/legal/privacy");
-  await page.getByRole("link", { name: /Alle Inhalte/ }).click();
-  await expect(nav(page)).toBeVisible();
-});

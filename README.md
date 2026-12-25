@@ -32,17 +32,17 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husk
 
 Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`; Case Studies als MDX (siehe unten). Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`) sowie `getCaseStudy` und `getCaseStudyHead` (`src/content/case-studies.ts`); Inhalt und Case Studies werden dabei validiert. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
 
-Die Texte der **Startseite** stehen in `home`, in der Reihenfolge der Abschnitte. Ihre Anker (`#projekte`, `#arbeit`, `#weg`, `#kontakt`) sind in beiden Locales gleich. Die Case Studies haben dasselbe Design wie die Startseite. Die übrigen Seiten (Launcher, Route-Gruppe `(launcher)`) sind die frühere Struktur; sie bleiben bis #33 unter ihren Adressen erreichbar.
+Die Texte der **Startseite** stehen in `home`, in der Reihenfolge der Abschnitte. Ihre Anker (`#projekte`, `#arbeit`, `#weg`, `#kontakt`) sind in beiden Locales gleich. Die Case Studies und die Seiten zu Impressum und Datenschutz haben dasselbe Design wie die Startseite.
 
-Die **Bühne** (`home.stage`) zeigt drei Projekte als Reiter, in der Reihenfolge von `projects`. Der Slug ist zugleich der Hash, der den Reiter öffnet (`/de#llm-booking`). Texte und Beispieldaten der ReSurf-Demo stehen in `home.stage.booking`; Platzhalter wie `{when}` füllt die Demo, das Schema prüft, dass sie vorkommen. Die Demo von Layback Booking steht in `home.stage.inquiry`: eine Anfrage in drei Ansichten und darunter das Surf-Briefing; Zeitraum und Gesamtpreis in der Antwort (`{period}`, `{total}`) kommen aus den gelesenen und berechneten Werten. Die Übersetzer-Demo steht in `home.stage.translator`: drei Absätze mit je mindestens zwei Fassungen (`versions`), durch die „Neu“ der Reihe nach geht. Eine Demo kommt in `src/app/[locale]/page.tsx` über `demos` zu ihrem Projekt. Demos rechnen nur mit Beispieldaten: kein Netzwerkzugriff, keine Analytics-Events.
+Die Adressen der früheren Struktur (Stationen, Skills, Kontakt, Projekte) leiten dauerhaft auf die passende Stelle der Startseite weiter (`redirects` in `next.config.ts`); Query-Parameter wie `?via=` bleiben erhalten.
+
+Die **Bühne** (`home.stage`) zeigt drei Projekte als Reiter, in der Reihenfolge von `home.stage.projects`. Der Slug ist zugleich der Hash, der den Reiter öffnet (`/de#llm-booking`). Jedes Projekt nennt seine Technologien (`tech`, über die Palette suchbar und, falls es eine Case Study gibt, dort gezeigt) und seine Links. Texte und Beispieldaten der ReSurf-Demo stehen in `home.stage.booking`; Platzhalter wie `{when}` füllt die Demo, das Schema prüft, dass sie vorkommen. Die Demo von Layback Booking steht in `home.stage.inquiry`: eine Anfrage in drei Ansichten und darunter das Surf-Briefing; Zeitraum und Gesamtpreis in der Antwort (`{period}`, `{total}`) kommen aus den gelesenen und berechneten Werten. Die Übersetzer-Demo steht in `home.stage.translator`: drei Absätze mit je mindestens zwei Fassungen (`versions`), durch die „Neu“ der Reihe nach geht. Eine Demo kommt in `src/app/[locale]/page.tsx` über `demos` zu ihrem Projekt. Demos rechnen nur mit Beispieldaten: kein Netzwerkzugriff, keine Analytics-Events.
 
 Farben für hell und dunkel sind Tokens in `src/app/globals.css`, je Zeile als `light-dark(hell, dunkel)`.
 
-Skills stehen mit `id` und Name in `skills.categories`. Stationen und Projekte referenzieren sie über `skills: ["react", …]`; die Gegenrichtung (Skill → Stationen/Projekte) leitet `src/content/skills.ts` ab. Technologien, die nur auf der Projektkarte stehen sollen, kommen in `otherTech`.
+Die **Command Palette** ist ein Overlay auf allen Seiten (⌘K / Ctrl+K oder der Knopf in der Kopfzeile). `getCommandPalette` in `src/content/palette.ts` leitet ihre Einträge ab: Abschnitte der Startseite, Projekte der Bühne, deren Case Studies und die Aktionen. Beschriftungen und zusätzliche Suchwörter stehen in `ui.palette`.
 
-Die **Command Palette** ist ein Overlay auf allen Seiten (⌘K / Ctrl+K oder der Knopf in der Kopfzeile). `getCommandPalette` in `src/content/palette.ts` leitet ihre Einträge ab: Abschnitte der Startseite, Projekte der Bühne, deren Case Studies und die Aktionen. Die Technologien, über die man ein Projekt findet, kommen vorerst von der Projektkarte (`projects`). Die Liste des Launchers (`getPalette`) hat bis #33 zusätzlich ihr eigenes Suchfeld. Beschriftungen und zusätzliche Suchwörter stehen in `ui.palette`.
-
-**Case Studies** liegen als MDX pro Locale in `src/content/case-studies/<slug>.<locale>.mdx`; welche Projekte eine haben, steht in `src/content/case-study-slugs.ts`. Pflichtblöcke (als `##`, Reihenfolge fest, Titel wie in `ui.caseStudy.blocks`): Problem, Meine Rolle, Stack, Entscheidungen (2–3 Stück als `###`), Ergebnis. `<Stack />` und `<Links />` zeigen Stack und Links der Projektkarte. Fehlt ein Block, brechen Test und Build ab; bei einer Arbeitsprobe auch dann, wenn Code, Bilder oder Links vorkommen.
+**Case Studies** liegen als MDX pro Locale in `src/content/case-studies/<slug>.<locale>.mdx`; welche Projekte eine haben, steht in `src/content/case-study-slugs.ts`. Pflichtblöcke (als `##`, Reihenfolge fest, Titel wie in `ui.caseStudy.blocks`): Problem, Meine Rolle, Stack, Entscheidungen (2–3 Stück als `###`), Ergebnis. `<Stack />` und `<Links />` zeigen `tech` und `links` des Projekts. Fehlt ein Block, brechen Test und Build ab.
 
 ## Bewerbungslinks und Analytics
 
@@ -63,7 +63,7 @@ Umami (ohne Cookies) läuft nur, wenn beim Build `NEXT_PUBLIC_UMAMI_WEBSITE_ID` 
 | Event              | Wann                                                           | Daten    |
 | ------------------ | -------------------------------------------------------------- | -------- |
 | `application-link` | Seite über einen Bewerbungslink geöffnet, einmal pro Laden     | `via`    |
-| `cv-download`      | CV heruntergeladen (Startseite oder Launcher)                  | `file`   |
+| `cv-download`      | CV heruntergeladen (Startseite oder Palette)                   | `file`   |
 | `case-study-open`  | Case Study geöffnet, je Case Study einmal pro Laden            | `slug`   |
 | `palette-use`      | Eintrag der Palette oder Suchtreffer gewählt, ohne Suchbegriff | `target` |
 
@@ -78,11 +78,11 @@ pnpm build && pnpm e2e analytics
 
 ## SEO und Lighthouse-Budget
 
-`src/seo/pages.ts` kennt jede Seite mit Title und Description; daraus entstehen Metadaten, `hreflang`-Alternates und Sitemap. Neue Stationen, Projekte und Case Studies sind automatisch dabei. Die Texte für Startseite, Ausbildung, Skills und Kontakt stehen in `meta` (`de.ts` und `en.ts`), die übrigen leiten sich aus dem Inhalt ab. Impressum und Datenschutz sind `noindex` und fehlen in der Sitemap.
+`src/seo/pages.ts` kennt jede Seite mit Title und Description; daraus entstehen Metadaten, `hreflang`-Alternates und Sitemap. Neue Case Studies sind automatisch dabei. Die Texte der Startseite stehen in `meta` (`de.ts` und `en.ts`), die übrigen leiten sich aus dem Inhalt ab. Impressum und Datenschutz sind `noindex` und fehlen in der Sitemap.
 
 Das Vorschaubild pro Locale (`/de/og.png`, `/en/og.png`) entsteht beim Build in `src/app/[locale]/og.png/route.tsx`. Die Domain kommt von Vercel (`VERCEL_PROJECT_PRODUCTION_URL`); eine eigene Domain wird mit dem nächsten Deployment übernommen.
 
-Das Budget steht in `lighthouserc.json`: Performance, Accessibility, Best Practices und SEO je mindestens 95, gemessen als Median aus drei Läufen auf fünf Seiten (Mobile-Profil). Liegt eine Seite darunter, schlägt die CI fehl. Die Berichte landen lokal in `.lighthouseci/`.
+Das Budget steht in `lighthouserc.json`: Performance, Accessibility, Best Practices und SEO je mindestens 95, gemessen als Median aus drei Läufen auf der Startseite in beiden Sprachen und beiden Case Studies (Mobile-Profil). Liegt eine Seite darunter, schlägt die CI fehl. Die Berichte landen lokal in `.lighthouseci/`.
 
 ## Handgriffe
 

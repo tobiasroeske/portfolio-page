@@ -44,9 +44,12 @@ for (const locale of locales) {
           ? ["Problem", "Meine Rolle", "Stack", "Entscheidungen", "Ergebnis"]
           : ["Problem", "My role", "Stack", "Decisions", "Outcome"],
       );
-      await expect(
-        page.locator("article").getByRole("link", { name: study.link[locale] }),
-      ).toHaveAttribute("href", study.href);
+      const external = page
+        .locator("article")
+        .getByRole("link", { name: study.link[locale] });
+      await expect(external).toHaveAttribute("href", study.href);
+      await expect(external).toHaveAttribute("target", "_blank");
+      await expect(external).toHaveAttribute("rel", /noopener/);
 
       await page
         .getByRole("link", { name: /Zurück zum Projekt|Back to the project/ })
@@ -91,25 +94,9 @@ test("case studies fit a phone screen", async ({ page }) => {
   }
 });
 
-test("the work sample shows no code, images or external links", async ({
-  page,
-}) => {
-  for (const locale of locales) {
-    await page.goto(`/${locale}/theming-feature/case-study`);
-    await expect(h1(page)).toBeVisible();
-    await expect(
-      page.locator("article").locator("code, pre, img, a[href^=http]"),
-    ).toHaveCount(0);
-  }
-});
-
-test("projects without a case study have no link and no page", async ({
-  page,
-}) => {
+test("projects without a case study have no link", async ({ page }) => {
   await page.goto("/de#llm-booking");
   await expect(page.getByRole("tabpanel").getByRole("link")).toHaveCount(0);
-  const response = await page.goto("/de/llm-booking/case-study");
-  expect(response?.status()).toBe(404);
 });
 
 for (const locale of locales) {

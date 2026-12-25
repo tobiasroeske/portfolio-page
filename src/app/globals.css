@@ -21,8 +21,6 @@
   --mute-on-bg: light-dark(#3f5666, #a3b8c6);
   --accent: light-dark(#155f86, #93cfea);
   --on-accent: light-dark(#ffffff, #07202d);
-  /* Launcher only */
-  --ok: light-dark(#16a34a, #4ade80);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -46,11 +44,9 @@
   --color-mute-on-bg: var(--mute-on-bg);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
-  --color-ok: var(--ok);
   /* Full-width sections, content at most 1240px wide */
   --spacing-gutter: max(20px, calc((100% - 1240px) / 2));
   --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 body {
@@ -65,18 +61,9 @@ body {
   outline-offset: 2px;
 }
 
-/* Detail cross-fade on entry change (~150 ms), no scroll effects. Not on the first load: it would delay the largest contentful paint. */
 @keyframes view-in {
   from {
     opacity: 0;
-  }
-}
-[data-navigated="true"] .view {
-  animation: view-in 150ms ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-navigated="true"] .view {
-    animation: none;
   }
 }
 

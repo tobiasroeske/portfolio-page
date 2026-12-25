@@ -1,9 +1,5 @@
 /** Projects with a case study; the texts are `case-studies/<slug>.<locale>.mdx`. */
-export const caseStudySlugs = [
-  "surfcamp-booking",
-  "ai-translator",
-  "theming-feature",
-] as const;
+export const caseStudySlugs = ["surfcamp-booking", "ai-translator"] as const;
 
 export type CaseStudySlug = (typeof caseStudySlugs)[number];
 

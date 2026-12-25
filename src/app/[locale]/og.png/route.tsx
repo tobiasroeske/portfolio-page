@@ -12,14 +12,13 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-/** Colours of the former design, until #33 adapts the image; its renderer has no CSS variables. */
+/** The light theme of `globals.css`; the image renderer has no CSS variables. */
 const color = {
-  bg: "#0b0c0f",
-  fg: "#e8e9ed",
-  mute: "#8b8e99",
-  line: "#23252d",
-  hi: "#1c1f27",
-  accent: "#7c83ff",
+  bg: "#dbeaf4",
+  fg: "#10232f",
+  mute: "#3f5666",
+  line: "#c3dcea",
+  accent: "#155f86",
 };
 
 /** Link preview image of the locale, rendered at build time. */
@@ -27,9 +26,7 @@ export async function GET(
   _request: Request,
   { params }: RouteContext<"/[locale]/og.png">,
 ) {
-  const { name, role, location, about, ui } = getContent(
-    await resolveLocale(params),
-  );
+  const { name, role, home } = getContent(await resolveLocale(params));
   return new ImageResponse(
     <div
       style={{
@@ -41,25 +38,21 @@ export async function GET(
         padding: 72,
         color: color.fg,
         backgroundColor: color.bg,
-        backgroundImage: `linear-gradient(180deg, ${color.hi}, ${color.bg} 60%)`,
       }}
     >
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 34, color: color.accent }}>
-          {`${role} · ${location}`}
-        </div>
-        <div style={{ fontSize: 104, letterSpacing: -4, marginTop: 12 }}>
-          {name}
+          {`${name} · ${role} · ${home.region}`}
         </div>
         <div
           style={{
-            fontSize: 38,
-            lineHeight: 1.4,
-            color: color.mute,
-            marginTop: 20,
+            fontSize: 80,
+            lineHeight: 1.1,
+            letterSpacing: -3,
+            marginTop: 32,
           }}
         >
-          {about.subtitle}
+          {home.hero.title}
         </div>
       </div>
       <div
@@ -73,9 +66,7 @@ export async function GET(
         }}
       >
         <div>
-          {[ui.groups.timeline, ui.groups.projects, ui.groups.skills].join(
-            " · ",
-          )}
+          {[home.nav.projects, home.nav.about, home.nav.contact].join(" · ")}
         </div>
         <div>{new URL(siteUrl).host}</div>
       </div>

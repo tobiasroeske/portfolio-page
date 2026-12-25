@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { getContent } from "@/content";
 import { getCaseStudy, getCaseStudyHead } from "@/content/case-studies";
 import { caseStudySlugs } from "@/content/case-study-slugs";
-import { entryPath, getEntries, type Entry } from "@/content/entries";
-import type { Content } from "@/content/schema";
 import { defaultLocale, locales, type Locale } from "@/i18n/routing";
 
 export const legalPages = ["imprint", "privacy"] as const;
@@ -22,40 +20,11 @@ export const ogImageSize = { width: 1200, height: 630 };
 
 const ogLocales: Record<Locale, string> = { de: "de_CH", en: "en_US" };
 
-const toSentences = (parts: string[]) =>
-  parts.map((p) => (/[.!?]$/.test(p) ? p : `${p}.`)).join(" ");
-
-function entryDescription({ meta }: Content, entry: Entry): string {
-  switch (entry.slug) {
-    case "about":
-      return meta.description;
-    case "education":
-    case "skills":
-    case "contact":
-      return meta.entryDescriptions[entry.slug];
-    default:
-      return toSentences([
-        entry.subtitle,
-        ...entry.paragraphs,
-        ...entry.bullets,
-      ]);
-  }
-}
-
 /** Every page of the site with its texts for search engines and link previews. */
 export function getPages(locale: Locale): Page[] {
-  const content = getContent(locale);
-  const { ui, meta, name, legal } = content;
+  const { ui, meta, name, legal } = getContent(locale);
   return [
-    ...getEntries(locale).map((entry): Page => {
-      const path = entryPath(entry);
-      return {
-        path,
-        title: path === "" ? meta.title : `${entry.title} – ${name}`,
-        description: entryDescription(content, entry),
-        indexed: true,
-      };
-    }),
+    { path: "", ...meta, indexed: true },
     ...caseStudySlugs.map((slug): Page => {
       return {
         path: `/${slug}/case-study`,

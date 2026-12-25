@@ -1,4 +1,4 @@
-/** One row of the launcher list: an entry to open or an action to run. */
+/** One row of the palette: a place to go to or an action to run. */
 export type PaletteItem = {
   id: string;
   label: string;
@@ -6,16 +6,7 @@ export type PaletteItem = {
   /** Everything the search looks at, including words that are not displayed. */
   searchText: string;
 } & (
-  | {
-      kind: "entry";
-      href: string;
-      /** Slug of the station or project, for the skill highlight. */
-      slug: string;
-      caseStudyHref?: string;
-      /** Only listed as a search result, e.g. a case study next to its project. */
-      searchOnly?: boolean;
-    }
-  | { kind: "download" | "external"; href: string }
+  | { kind: "place" | "download" | "external"; href: string }
   | { kind: "copy"; text: string }
   | { kind: "locale" | "theme" }
 );
@@ -36,7 +27,6 @@ export function filterPalette(
 ): PaletteGroup[] {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   const matches = (item: PaletteItem) => {
-    if (words.length === 0) return !("searchOnly" in item && item.searchOnly);
     const text = normalize(item.searchText);
     return words.every((word) => text.includes(word));
   };

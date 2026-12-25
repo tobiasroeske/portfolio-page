@@ -61,7 +61,7 @@ test("robots.txt leads to a sitemap whose pages all exist", async ({
   expect(robots).toContain(`Sitemap: ${siteUrl}/sitemap.xml`);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const urls = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map((m) => m[1]!);
-  expect(urls.length).toBeGreaterThan(20);
+  expect(urls).toHaveLength(6);
   for (const url of urls) {
     const response = await request.get(url.replace(siteUrl, ""));
     expect(response.status(), url).toBe(200);

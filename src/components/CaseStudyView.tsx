@@ -30,9 +30,9 @@ export function CaseStudyView({
     ),
     Stack: () => (
       <ul className="flex flex-wrap gap-2 text-[15px]">
-        {head.tags.map((tag) => (
-          <li key={tag} className="bg-field rounded-lg px-3 py-1">
-            {tag}
+        {head.tech.map((name) => (
+          <li key={name} className="bg-field rounded-lg px-3 py-1">
+            {name}
           </li>
         ))}
       </ul>
