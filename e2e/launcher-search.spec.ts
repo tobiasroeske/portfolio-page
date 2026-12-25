@@ -44,14 +44,15 @@ test("arrow keys choose, typing refines, Escape clears", async ({ page }) => {
   await page.keyboard.press("ArrowDown");
   await expect(entries(page).nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
+  // The case study is a page of its own, without the launcher.
   await expect(page).toHaveURL(/\/de\/ai-translator\/case-study$/);
-  await expect(page.getByRole("main")).toBeFocused();
 
+  await page.goBack();
   await focusSearch(page);
   await page.keyboard.type("xyzxyz");
   await expect(nav(page).getByRole("status")).toHaveText("Keine Treffer");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/case-study$/);
+  await expect(page).toHaveURL(/\/de\/skills$/);
   await page.keyboard.press("Escape");
   await expect(search(page)).toHaveValue("");
   await expect(search(page)).toBeFocused();

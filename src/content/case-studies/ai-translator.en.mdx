@@ -1,10 +1,10 @@
 ## Problem
 
-Small and medium-sized companies regularly write texts in several languages. For a university project on generative AI in business I built a translator that is cheap to run and clearly labels AI texts.
+Small and medium-sized companies regularly write texts in several languages. For a university project on generative AI I built them a translator that is cheap to run and clearly labels AI texts.
 
 ## My role
 
-Solo project: from the prioritised list of requirements through the architecture to the finished application.
+A solo project: from the prioritised list of requirements through the architecture to the finished application.
 
 ## Stack
 
@@ -12,20 +12,20 @@ Solo project: from the prioritised list of requirements through the architecture
 
 ## Decisions
 
-### Replaceable language model
+### Revise the paragraph instead of translating it again
 
-Development uses a local model without API costs, production uses Mistral with data residency in the EU. Switching is a setting, not a rebuild.
-
-### Detect the language first
-
-A short, separate call checks only the beginning of the text. An unsupported language is caught before the translation starts.
+You write a comment on a paragraph. The model only gets the current translation and that comment, so that everything else stays. It deliberately doesn't get the source text: paragraphs can't be matched reliably, and with the wrong one the model would translate the wrong passage.
 
 ### The app adds the label, not the model
 
 The application knows for certain that a text comes from an AI. The notice therefore never depends on what the model answers.
 
+### Replaceable language model
+
+During development a local model runs without API costs, online Mistral takes over: cheap and based in the EU. Switching is one setting.
+
 ## Outcome
 
-Translations stream in live, single paragraphs can be translated again with a comment, and the history is protected per user. The demo starts locally with one command.
+Translations stream in live, single paragraphs can be revised, and everyone only sees their own history. The local demo starts with one command, without an account or an API key.
 
 <Links />

@@ -90,18 +90,3 @@ body {
     animation: view-in 120ms ease-out backwards;
   }
 }
-
-/* Card ↔ case study: the title block moves, the rest uses the cross-fade above. */
-::view-transition {
-  pointer-events: none;
-}
-::view-transition-group(.morph) {
-  animation-duration: 250ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}

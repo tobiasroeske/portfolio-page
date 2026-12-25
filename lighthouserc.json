@@ -7,7 +7,8 @@
         "http://localhost:3000/de",
         "http://localhost:3000/en",
         "http://localhost:3000/de/skills",
-        "http://localhost:3000/de/ai-translator/case-study"
+        "http://localhost:3000/de/ai-translator/case-study",
+        "http://localhost:3000/de/surfcamp-booking/case-study"
       ],
       "numberOfRuns": 3
     },

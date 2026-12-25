@@ -23,7 +23,6 @@ export function EntryView({
         eyebrow={entry.eyebrow}
         title={entry.title}
         subtitle={entry.subtitle}
-        transitionName={entry.caseStudyHref}
       >
         {entry.photo && (
           <Image
