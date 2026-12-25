@@ -30,11 +30,12 @@ Abschlüsse und Weiterbildungen (Studium, Developer Akademie, Kurse, Workshops).
 
 ## Seite
 
-**Launcher**
-Die Struktur der Seite: eine Liste aller Inhalte (Über mich, Stationen, Projekte, Skills, Kontakt) neben einem Detailbereich, der den markierten Eintrag zeigt. Der Launcher ist zugleich die Navigation; es gibt keine Scrollseite mit Hero. Jeder Eintrag hat eine eigene Adresse. Auf dem Handy wechselt man zwischen Liste und Detail.
+**Startseite**
+Die eine Seite zum Scrollen, die Tobias als Software-Entwickler vorstellt: wer er ist, was er kann, seine Projekte, sein Werdegang und wie man ihn erreicht. Zielgruppe sind Personen, die Entwickler einstellen. Surfcamp und Hobbys sind Randnotizen, kein eigenes Thema.
+_Avoid_: Launcher (frühere Struktur aus Liste und Detailbereich)
 
 **Command Palette**
-Das Suchfeld des Launchers samt Aktionen (Sprache, Theme, E-Mail kopieren, CV, externe Links). Ergänzt die Navigation, ersetzt sie nicht: Kein Inhalt ist nur über die Palette erreichbar.
+Ein Overlay über jeder Seite, geöffnet per Tastenkürzel oder Knopf: springt zu Abschnitten und Projekten, sucht und führt Aktionen aus (Sprache, Theme, E-Mail kopieren, CV, externe Links). Ergänzt die Navigation, ersetzt sie nicht: Kein Inhalt ist nur über die Palette erreichbar.
 
 ## Sprache
 
