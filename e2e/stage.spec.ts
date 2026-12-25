@@ -234,7 +234,7 @@ test.describe("ReSurf booking", () => {
       await expect(step).toBeFocused();
     };
     await tab(page, "ReSurf").focus();
-    await press("Tab", "Tab"); // panel, day
+    await press("Tab", "Tab", "Tab"); // panel, case study link, day
     await expect(radio(page, "Di 5.")).toBeFocused();
     await press("ArrowRight", "Tab", "ArrowLeft", "Tab");
     await expect(button(page, "Weiter mit Mi 6. Mai, 09:00 Uhr")).toBeFocused();
@@ -660,4 +660,15 @@ for (const locale of locales) {
       await expect(panel(page).getByRole("radio")).toHaveCount(8);
     });
   }
+}
+
+for (const slug of ["surfcamp-booking", "ai-translator"]) {
+  test(`the ${slug} panel leads to its case study`, async ({ page }) => {
+    await page.goto(`/de#${slug}`);
+    await page
+      .getByRole("tabpanel")
+      .getByRole("link", { name: "Case Study lesen" })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`/de/${slug}/case-study$`));
+  });
 }

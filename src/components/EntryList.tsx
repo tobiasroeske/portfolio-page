@@ -12,7 +12,7 @@ import {
 } from "@/content/palette-filter";
 import type { Locale } from "@/i18n/routing";
 import { opensElsewhere, useLocaleSwitch } from "./LocaleSwitch";
-import { useCopy } from "./palette-actions";
+import { useCopy } from "./use-copy";
 import { useSkillSelection } from "./SkillSelection";
 import { toggleTheme } from "./ThemeToggle";
 

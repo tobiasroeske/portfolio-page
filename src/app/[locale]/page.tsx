@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { BookingDemo } from "@/components/BookingDemo";
 import { InquiryDemo } from "@/components/InquiryDemo";
@@ -9,6 +10,7 @@ import { Stage } from "@/components/Stage";
 import { textLinkClass } from "@/components/text-link";
 import { TranslatorDemo } from "@/components/TranslatorDemo";
 import { getContent } from "@/content";
+import { hasCaseStudy } from "@/content/case-study-slugs";
 import { cvHref } from "@/content/cv";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { getPageMetadata } from "@/seo/pages";
@@ -57,6 +59,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <Stage
             label={home.nav.projects}
             projects={stage.projects}
+            links={Object.fromEntries(
+              stage.projects
+                .filter(({ slug }) => hasCaseStudy(slug))
+                .map(({ slug }) => [
+                  slug,
+                  <Link
+                    key={slug}
+                    href={`/${locale}/${slug}/case-study`}
+                    className={`self-start ${textLinkClass}`}
+                  >
+                    {ui.caseStudy.open}
+                  </Link>,
+                ]),
+            )}
             demos={{
               "surfcamp-booking": <BookingDemo texts={stage.booking} />,
               "llm-booking": <InquiryDemo texts={stage.inquiry} />,

@@ -60,12 +60,12 @@ https://portfolio-page-umber-six.vercel.app/en/ai-translator/case-study?via=appt
 
 Umami (ohne Cookies) läuft nur, wenn beim Build `NEXT_PUBLIC_UMAMI_WEBSITE_ID` gesetzt ist, also nur in Production, nicht lokal und nicht in der CI. Neben Seitenaufrufen gibt es diese Events (`src/analytics/track.ts`):
 
-| Event              | Wann                                                          | Daten    |
-| ------------------ | ------------------------------------------------------------- | -------- |
-| `application-link` | Seite über einen Bewerbungslink geöffnet, einmal pro Laden    | `via`    |
-| `cv-download`      | CV heruntergeladen (Startseite oder Launcher)                 | `file`   |
-| `case-study-open`  | Case Study geöffnet, je Case Study einmal pro Laden           | `slug`   |
-| `palette-use`      | Suchtreffer geöffnet oder Aktion ausgeführt, ohne Suchbegriff | `target` |
+| Event              | Wann                                                           | Daten    |
+| ------------------ | -------------------------------------------------------------- | -------- |
+| `application-link` | Seite über einen Bewerbungslink geöffnet, einmal pro Laden     | `via`    |
+| `cv-download`      | CV heruntergeladen (Startseite oder Launcher)                  | `file`   |
+| `case-study-open`  | Case Study geöffnet, je Case Study einmal pro Laden            | `slug`   |
+| `palette-use`      | Eintrag der Palette oder Suchtreffer gewählt, ohne Suchbegriff | `target` |
 
 Kommt ein Event oder ein Dienst dazu, muss die Datenschutzerklärung (`legal.privacy` in `de.ts` und `en.ts`) angepasst werden.
 
