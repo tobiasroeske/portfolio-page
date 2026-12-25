@@ -66,6 +66,15 @@ describe("stage", () => {
     }
   });
 
+  it("names as many free beds in the reply as the code counted", () => {
+    const inWords = { de: "drei Plätze", en: "three beds" };
+    for (const locale of locales) {
+      const { calculate, draft } = getContent(locale).home.stage.inquiry;
+      expect(calculate.beds.value).toMatch(/^3\b/);
+      expect(draft.reply).toContain(inWords[locale]);
+    }
+  });
+
   it("rejects a reply that no longer takes dates and price from the data", () => {
     for (const reply of ["Bis bald im {period}!", "Macht {total}."]) {
       const c = structuredClone(getContent("de"));
