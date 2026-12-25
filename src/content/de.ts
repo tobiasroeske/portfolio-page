@@ -149,6 +149,44 @@ export const de: Content = {
           restart: "Nochmal von vorn",
         },
       },
+      inquiry: {
+        title: "Neue Anfrage",
+        badge: "Konzept mit Beispieldaten",
+        message:
+          "Hi! Wir sind zu zweit und würden gern vom 9. bis 16. Mai kommen, Mehrbettzimmer passt. Ich surfe seit drei Jahren, Lea seit letztem Sommer. Jonas",
+        viewsLabel: "Wer macht was",
+        read: {
+          name: "Modell liest",
+          period: { label: "Zeitraum", value: "9. bis 16. Mai" },
+          guests: { label: "Gäste", value: "Jonas und Lea" },
+          room: { label: "Zimmer", value: "Mehrbettzimmer" },
+          level: { label: "Surf-Level", value: "Jonas passt, Lea unklar" },
+        },
+        calculate: {
+          name: "Code rechnet",
+          beds: { label: "Freie Plätze", value: "3, Anfrage passt" },
+          week: { label: "Camp-Woche", value: "2 × 680 €" },
+          total: { label: "Gesamt", value: "1360 €" },
+          modelDecides: { label: "Entscheidet das Modell mit?", value: "Nein" },
+        },
+        draft: {
+          name: "Modell formuliert",
+          reply:
+            "Hallo Jonas, schön, dass ihr kommen wollt! Vom {period} sind noch drei Plätze im Mehrbettzimmer frei. Die Woche kostet für euch beide {total}. Schreib uns noch kurz, wie sicher Lea beim Aufstehen ist, dann machen wir es fest.",
+          approval: "Geht erst raus, wenn das Team auf Senden drückt.",
+        },
+        briefing: {
+          title: "Surf-Briefing für heute",
+          badge: "Geplant, Beispieldaten",
+          conditions: [
+            { label: "Welle", value: "1,4 m" },
+            { label: "Periode", value: "11 s" },
+            { label: "Wind, schwach", value: "Südost" },
+          ],
+          suggestion:
+            "Vormittags nach Pantín, bevor der Wind dreht. Der Coach prüft den Vorschlag und gibt ihn für die Gäste frei.",
+        },
+      },
       translator: {
         title: "Deutsch → Englisch",
         replay: "Nochmal abspielen",

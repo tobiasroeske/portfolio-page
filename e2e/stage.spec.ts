@@ -262,7 +262,6 @@ test.describe("ReSurf booking", () => {
     await page.goto("/de");
     await button(page, /^Weiter mit/).click();
     await tab(page, "Layback Booking").click();
-    await expect(panel(page).getByRole("button")).toHaveCount(0);
     await tab(page, "ReSurf").click();
     await expect(panel(page)).toContainText("Schritt 2 von 3");
   });
@@ -277,6 +276,122 @@ test.describe("ReSurf booking", () => {
     expect(demo!.y).toBeGreaterThan(text!.y + text!.height);
   });
 });
+
+test.describe("Layback Booking", () => {
+  const request =
+    "Hi! Wir sind zu zweit und würden gern vom 9. bis 16. Mai kommen, Mehrbettzimmer passt. Ich surfe seit drei Jahren, Lea seit letztem Sommer. Jonas";
+  const views = ["Modell liest", "Code rechnet", "Modell formuliert"];
+  const shown = {
+    "Modell liest": [
+      "9. bis 16. Mai",
+      "Jonas und Lea",
+      "Mehrbettzimmer",
+      "Jonas passt, Lea unklar",
+    ],
+    "Code rechnet": ["3, Anfrage passt", "2 × 680 €", "1360 €", "Nein"],
+    "Modell formuliert": [
+      "Hallo Jonas, schön, dass ihr kommen wollt! Vom 9. bis 16. Mai sind noch drei Plätze im Mehrbettzimmer frei. Die Woche kostet für euch beide 1360 €. Schreib uns noch kurz, wie sicher Lea beim Aufstehen ist, dann machen wir es fest.",
+      "Geht erst raus, wenn das Team auf Senden drückt.",
+    ],
+  };
+  const view = (page: Page, name: string) =>
+    panel(page).getByRole("button", { name, exact: true });
+
+  async function expectView(page: Page, open: keyof typeof shown) {
+    await expect(panel(page).getByText(request)).toBeVisible();
+    for (const name of views) {
+      await expect(view(page, name)).toHaveAttribute(
+        "aria-pressed",
+        String(name === open),
+      );
+    }
+    for (const [name, texts] of Object.entries(shown)) {
+      for (const text of texts) {
+        await expect(panel(page).getByText(text, { exact: true })).toBeVisible({
+          visible: name === open,
+        });
+      }
+    }
+  }
+
+  test("shows the same request in three views, by click and keyboard, without network", async ({
+    page,
+  }) => {
+    await page.goto("/de#llm-booking", { waitUntil: "networkidle" });
+    const requests: string[] = [];
+    page.on("request", (r) => requests.push(r.url()));
+
+    await expect(panel(page)).toContainText("Konzept mit Beispieldaten");
+    await expectView(page, "Modell liest");
+    await view(page, "Code rechnet").click();
+    await expectView(page, "Code rechnet");
+    await view(page, "Modell formuliert").click();
+    await expectView(page, "Modell formuliert");
+
+    await view(page, "Modell liest").focus();
+    await page.keyboard.press("Enter");
+    await expectView(page, "Modell liest");
+    await page.keyboard.press("Tab");
+    await expect(view(page, "Code rechnet")).toBeFocused();
+    await page.keyboard.press("Space");
+    await expectView(page, "Code rechnet");
+    expect(requests).toEqual([]);
+  });
+
+  test("shows the planned surf briefing and links no case study", async ({
+    page,
+  }) => {
+    await page.goto("/de#llm-booking");
+    for (const text of [
+      "Surf-Briefing für heute",
+      "Geplant, Beispieldaten",
+      "1,4 m",
+      "Welle",
+      "11 s",
+      "Periode",
+      "Südost",
+      "Wind, schwach",
+      "Vormittags nach Pantín, bevor der Wind dreht. Der Coach prüft den Vorschlag und gibt ihn für die Gäste frei.",
+    ]) {
+      await expect(panel(page).getByText(text, { exact: true })).toBeVisible();
+    }
+    await expect(panel(page).getByRole("link")).toHaveCount(0);
+  });
+
+  test("keeps the height when the view changes", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/de#llm-booking");
+    const height = async () => (await panel(page).boundingBox())!.height;
+    const start = await height();
+    for (const name of views) {
+      await view(page, name).click();
+      expect(await height()).toBe(start);
+    }
+  });
+});
+
+for (const locale of locales) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`/${locale} every inquiry view is free of a11y violations on a phone (${colorScheme})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/${locale}#llm-booking`);
+      await expect(panel(page).getByRole("button")).toHaveCount(3);
+      for (const i of [0, 1, 2]) {
+        await panel(page).getByRole("button").nth(i).click();
+        const results = await new AxeBuilder({ page })
+          .include("#projekte")
+          .analyze();
+        expect(results.violations, `view ${i + 1}`).toEqual([]);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBe(320);
+      }
+    });
+  }
+}
 
 test.describe("AI translator", () => {
   const sources = [
