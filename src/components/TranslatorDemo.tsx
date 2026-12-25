@@ -50,7 +50,8 @@ export function TranslatorDemo({ texts }: { texts: TranslatorTexts }) {
             setPlays((count) => count + 1);
             setAlone([]);
           }}
-          className={secondaryClass}
+          // Without motion there is nothing to play.
+          className={`${secondaryClass} motion-reduce:hidden`}
         >
           {texts.replay}
         </button>
