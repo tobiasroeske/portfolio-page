@@ -445,7 +445,8 @@ test.describe("AI translator", () => {
     expect(await streaming(page, tab(page, "KI-Übersetzer"))).toBe("");
     expect(await streaming(page, redo(page, 1))).toBe("");
     await expectSeen(page, [second[0]!, first[1]!, first[2]!]);
-    expect(await streaming(page, replay(page))).toBe("");
+    // Nothing to play, so no button that does nothing.
+    await expect(replay(page)).toHaveCount(0);
   });
 });
 
@@ -516,7 +517,7 @@ for (const locale of locales) {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.setViewportSize({ width: 320, height: 800 });
       await page.goto(`/${locale}#ai-translator`);
-      await expect(panel(page).getByRole("button")).toHaveCount(4);
+      await expect(panel(page).getByRole("button")).toHaveCount(3);
       await panel(page).getByRole("button").last().click();
       const results = await new AxeBuilder({ page })
         .include("#projekte")

@@ -80,12 +80,12 @@ body {
   }
 }
 
-/* Stage: a newly opened tab or demo step fades in, but nothing does on the first load. */
+/* Stage: a newly opened tab or demo step fades in, but the stage itself does not on the first load. */
 @media (prefers-reduced-motion: no-preference) {
   .appear {
     animation: view-in 200ms ease-out;
   }
-  /* A word of the translator demo; the delay is set per word. */
+  /* A word of the translator demo, whenever its tab opens, also by address. The delay is set per word. */
   .stream {
     animation: view-in 120ms ease-out backwards;
   }
