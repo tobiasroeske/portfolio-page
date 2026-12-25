@@ -30,6 +30,11 @@ export const de: Content = {
     present: "heute",
     links: { live: "Live ansehen", github: "GitHub" },
     palette: {
+      open: "Suchen",
+      dialog: "Suchen und Befehle",
+      close: "Schliessen",
+      workSection: "Arbeitsweise",
+      journeyKeywords: "Weg Werdegang",
       search: "Suchen oder Befehl …",
       results: "Treffer",
       noResults: "Keine Treffer",

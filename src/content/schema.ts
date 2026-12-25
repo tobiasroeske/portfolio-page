@@ -181,6 +181,14 @@ export const contentSchema = z
       present: text,
       links: z.object({ live: text, github: text }),
       palette: z.object({
+        /** Button in the header that opens the palette. */
+        open: text,
+        /** Name of the overlay for screen readers. */
+        dialog: text,
+        close: text,
+        /** Name of the section on how I work; it has no short name elsewhere. */
+        workSection: text,
+        journeyKeywords: text,
         search: text,
         results: text,
         noResults: text,

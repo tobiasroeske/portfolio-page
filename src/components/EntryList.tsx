@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type KeyboardEvent,
-  type MouseEvent,
-} from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { track } from "@/analytics/track";
 import type { Content } from "@/content/schema";
 import {
@@ -19,11 +12,9 @@ import {
 } from "@/content/palette-filter";
 import type { Locale } from "@/i18n/routing";
 import { opensElsewhere, useLocaleSwitch } from "./LocaleSwitch";
+import { useCopy } from "./palette-actions";
 import { useSkillSelection } from "./SkillSelection";
 import { toggleTheme } from "./ThemeToggle";
-
-/** The shell focuses the search by this id when ⌘K / Ctrl+K is pressed. */
-export const SEARCH_ID = "palette-search";
 
 /** Switching the locale mounts a new list, which takes the focus over from the old one. */
 let pendingFocus: string | null = null;
@@ -36,9 +27,7 @@ export function restoreFocus() {
   pendingFocus = null;
 }
 
-const noSubscription = () => () => {};
-
-/** The launcher list with the Command Palette: search field, entries and actions. */
+/** The launcher list: search field, entries and actions. */
 export function EntryList({
   groups,
   locale,
@@ -52,21 +41,9 @@ export function EntryList({
   const { selected } = useSkillSelection();
   const localeSwitch = useLocaleSwitch(locale);
   const [query, setQuery] = useState("");
-  const [copyResult, setCopyResult] = useState("");
+  const { result: copyResult, copy } = useCopy(labels);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const shortcut = useSyncExternalStore(
-    noSubscription,
-    () => (/Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘K" : "Ctrl K"),
-    () => "Ctrl K",
-  );
-
-  useEffect(() => {
-    if (!copyResult) return;
-    const timer = setTimeout(() => setCopyResult(""), 2500);
-    return () => clearTimeout(timer);
-  }, [copyResult]);
-
   const searching = query.trim() !== "";
   const shown = filterPalette(groups, query);
   const count = shown.reduce((sum, group) => sum + group.items.length, 0);
@@ -127,17 +104,6 @@ export function EntryList({
       if (searching || !inputRef.current?.checkVisibility())
         document.querySelector("main")?.focus({ preventScroll: true });
     });
-  }
-
-  async function copy(text: string) {
-    // Emptied first, so copying twice is announced twice.
-    setCopyResult("");
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopyResult(labels.copied);
-    } catch {
-      setCopyResult(labels.copyFailed);
-    }
   }
 
   /** The list is also the plain navigation: only results and actions are palette use. */
@@ -239,14 +205,12 @@ export function EntryList({
         {/* The whole bar shows the focus. 16px on mobile: iOS zooms into fields with smaller text. */}
         <input
           ref={inputRef}
-          id={SEARCH_ID}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onSearchKeyDown}
           aria-label={labels.search}
           aria-controls="palette-list"
-          aria-keyshortcuts="Meta+K Control+K"
           placeholder={labels.search}
           autoComplete="off"
           autoCorrect="off"
@@ -255,12 +219,6 @@ export function EntryList({
           enterKeyHint="go"
           className="placeholder:text-mute min-w-0 flex-1 bg-transparent text-base outline-none! md:text-sm"
         />
-        <kbd
-          aria-hidden="true"
-          className="border-line bg-bg text-mute hidden rounded border px-1.5 font-mono text-[11px] md:block"
-        >
-          {shortcut}
-        </kbd>
       </search>
       <p role="status" className="sr-only">
         {copyResult

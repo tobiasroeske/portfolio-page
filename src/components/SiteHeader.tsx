@@ -1,16 +1,17 @@
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import { LocaleSwitch } from "./LocaleSwitch";
+import { PaletteButton } from "./PaletteButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 const buttonClass =
-  "bg-search inline-flex min-h-11 cursor-pointer items-center rounded-[10px] px-4 text-[15px] hover:underline";
+  "bg-search inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[10px] px-3 text-[15px] max-sm:min-w-11 sm:px-4 hover:underline";
 
 /** Header of the home page. On a phone the navigation takes a row of its own. */
 export function SiteHeader({ locale }: { locale: Locale }) {
   const { name, ui, home } = getContent(locale);
   return (
-    <header className="px-gutter flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
+    <header className="px-gutter flex flex-wrap items-center gap-x-2 gap-y-3 py-5 sm:gap-x-6">
       <p className="mr-auto text-lg font-bold">{name}</p>
       <nav aria-label={home.nav.label} className="max-sm:order-last">
         <ul className="flex flex-wrap gap-x-6">
@@ -32,6 +33,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </ul>
       </nav>
       <div className="flex gap-2">
+        <PaletteButton label={ui.palette.open} className={buttonClass} />
         <LocaleSwitch locale={locale} className={buttonClass} />
         <ThemeToggle label={ui.theme} className={buttonClass}>
           <svg
