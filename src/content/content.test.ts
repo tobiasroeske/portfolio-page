@@ -39,6 +39,25 @@ describe("getContent", () => {
   });
 });
 
+describe("stage", () => {
+  it("shows ReSurf, Layback Booking and the AI translator, in this order", () => {
+    for (const locale of locales) {
+      const { projects } = getContent(locale).home.stage;
+      expect(projects.map((p) => p.slug)).toEqual([
+        "surfcamp-booking",
+        "llm-booking",
+        "ai-translator",
+      ]);
+    }
+  });
+
+  it("rejects a booking text that lost its placeholder", () => {
+    const c = structuredClone(getContent("de"));
+    c.home.stage.booking.done.title = "Gebucht.";
+    expect(contentSchema.safeParse(c).success).toBe(false);
+  });
+});
+
 describe("timeline", () => {
   it("is sorted newest first in every locale", () => {
     for (const locale of locales) {

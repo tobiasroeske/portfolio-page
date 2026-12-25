@@ -67,13 +67,91 @@ export const en: Content = {
     },
   },
   home: {
-    nav: { label: "Sections", about: "About me", contact: "Contact" },
+    nav: {
+      label: "Sections",
+      projects: "Projects",
+      about: "About me",
+      contact: "Contact",
+    },
     hero: {
       title:
         "I build web apps that are still a pleasure to work on years later.",
       body: "I'm Tobias, a fullstack developer in Central Switzerland. I mostly work with React and TypeScript, and I care about code that stays easy to understand as the project grows.",
       photoAlt:
         "Tobias smiling at the camera in a denim shirt, blue background",
+    },
+    stage: {
+      projects: [
+        {
+          slug: "surfcamp-booking",
+          name: "ReSurf",
+          title: "Booked in three steps.",
+          body: [
+            "Surfers send in a video, and coach Michi shows them on a call what they can do better. In between sits everything that can get annoying: scheduling, payment, confirmations. The platform takes care of that.",
+            "Booking takes three steps. Coaches manage their times, prices and texts themselves and don't have to call anyone, not even me. The site is live, in German and English.",
+          ],
+        },
+        {
+          slug: "llm-booking",
+          name: "Layback Booking",
+          title: "The model reads. The code does the maths.",
+          body: [
+            "Guests write the way people write: all over the place, with half the details and a few special requests. A language model turns that into clean data and a draft reply. Prices and free beds are calculated by ordinary code, because nobody should be guessing there.",
+            "Next, it should read the surf report and suggest a spot to the coaches in the morning. The project is still taking shape. I also use it to build up my Python and get more experience with LLMs in a real application.",
+          ],
+        },
+        {
+          slug: "ai-translator",
+          name: "AI Translator",
+          title: "One paragraph is off? Redo just that one.",
+          body: [
+            "A translation is rarely wrong from start to finish. Usually it is one paragraph that bothers you. So here you can have exactly that one translated again while the rest stays as it is. The text streams in live, and it always says that it comes from an AI.",
+            "Built during my studies. In development the language model runs on my own machine, online a European provider takes over. Switching is a matter of one setting.",
+          ],
+        },
+      ],
+      booking: {
+        title: "Book a video analysis",
+        hint: "Demo with sample data. Nothing is booked and nothing is sent.",
+        progress: "Step {step} of 3",
+        finished: "Done",
+        back: "Back",
+        when: "{day} May, {time}",
+        slot: {
+          day: {
+            label: "Which day in May suits you?",
+            options: ["Mon 4", "Tue 5", "Wed 6", "Thu 7", "Fri 8"],
+          },
+          time: {
+            label: "Available times",
+            options: ["09:00", "11:00", "17:30"],
+          },
+          next: "Continue with {when}",
+        },
+        details: {
+          level: {
+            label: "How well do you surf?",
+            options: ["Beginner", "Intermediate", "Advanced"],
+          },
+          goal: "What do you want to work on?",
+          goalValue: "My cutback",
+          next: "Continue to payment",
+        },
+        payment: {
+          item: "Online video analysis, 1 hour",
+          price: "€60",
+          method: {
+            label: "How would you like to pay?",
+            options: ["PayPal", "Bank transfer"],
+          },
+          next: "Book now",
+        },
+        done: {
+          title: "Booked for {when}.",
+          body: "All that is missing now is your video. The upload link comes with the confirmation.",
+          restart: "Start over",
+        },
+      },
     },
     work: {
       title: "The next change should be easy too.",

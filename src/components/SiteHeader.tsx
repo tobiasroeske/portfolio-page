@@ -15,6 +15,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <nav aria-label={home.nav.label} className="max-sm:order-last">
         <ul className="flex flex-wrap gap-x-6">
           <li>
+            <a href="#projekte" className={linkClass}>
+              {home.nav.projects}
+            </a>
+          </li>
+          <li>
             <a href="#weg" className={linkClass}>
               {home.nav.about}
             </a>

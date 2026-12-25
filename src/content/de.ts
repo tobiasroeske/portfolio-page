@@ -67,13 +67,88 @@ export const de: Content = {
     },
   },
   home: {
-    nav: { label: "Abschnitte", about: "Über mich", contact: "Kontakt" },
+    nav: {
+      label: "Abschnitte",
+      projects: "Projekte",
+      about: "Über mich",
+      contact: "Kontakt",
+    },
     hero: {
       title:
         "Ich baue Web-Apps, die man auch in zwei Jahren noch gern anfasst.",
       body: "Ich bin Tobias, Fullstack-Entwickler in der Zentralschweiz. Ich arbeite vor allem mit React und TypeScript, und mir ist wichtig, dass Code verständlich bleibt, wenn das Projekt wächst.",
       photoAlt:
         "Tobias lächelt in die Kamera, Jeanshemd vor blauem Hintergrund",
+    },
+    stage: {
+      projects: [
+        {
+          slug: "surfcamp-booking",
+          name: "ReSurf",
+          title: "Buchen in drei Schritten.",
+          body: [
+            "Surfer schicken ein Video, Coach Michi zeigt ihnen im Call, was sie besser machen können. Dazwischen liegt alles, was nerven kann: Termine, Zahlung, Bestätigungen. Das erledigt die Plattform.",
+            "Wer bucht, braucht drei Schritte. Wer coacht, pflegt Zeiten, Preise und Texte selbst und muss dafür niemanden anrufen, auch mich nicht. Die Seite ist live, auf Deutsch und Englisch.",
+          ],
+        },
+        {
+          slug: "llm-booking",
+          name: "Layback Booking",
+          title: "Das Modell liest. Der Code rechnet.",
+          body: [
+            "Gäste schreiben Anfragen, wie man eben schreibt: durcheinander, mit halben Angaben und Extrawünschen. Ein Sprachmodell macht daraus saubere Daten und einen Antwortentwurf. Preise und freie Betten berechnet normaler Code, denn dort darf niemand raten.",
+            "Als Nächstes soll es den Wellenbericht lesen und den Coaches morgens einen Spot vorschlagen. Das Projekt entsteht gerade. Ich nutze es auch, um mein Python auszubauen und mehr Erfahrung mit LLMs in einer echten Anwendung zu sammeln.",
+          ],
+        },
+        {
+          slug: "ai-translator",
+          name: "KI-Übersetzer",
+          title: "Ein Absatz passt nicht? Nur den neu.",
+          body: [
+            "Eine Übersetzung ist selten komplett falsch. Meistens stört ein Absatz. Deshalb kann man hier genau diesen einen neu übersetzen lassen und der Rest bleibt stehen. Der Text läuft live ein, und dass er von einer KI kommt, steht immer dabei.",
+            "Entstanden im Studium. Beim Entwickeln läuft das Sprachmodell auf meinem Rechner, online übernimmt ein europäischer Anbieter. Der Wechsel ist eine Einstellung.",
+          ],
+        },
+      ],
+      booking: {
+        title: "Videoanalyse buchen",
+        hint: "Demo mit Beispieldaten. Es wird nichts gebucht und nichts verschickt.",
+        progress: "Schritt {step} von 3",
+        finished: "Fertig",
+        back: "Zurück",
+        when: "{day} Mai, {time} Uhr",
+        slot: {
+          day: {
+            label: "Wann passt es dir im Mai?",
+            options: ["Mo 4.", "Di 5.", "Mi 6.", "Do 7.", "Fr 8."],
+          },
+          time: { label: "Freie Zeiten", options: ["09:00", "11:00", "17:30"] },
+          next: "Weiter mit {when}",
+        },
+        details: {
+          level: {
+            label: "Wie gut surfst du?",
+            options: ["Einsteiger", "Intermediate", "Advanced"],
+          },
+          goal: "Woran willst du arbeiten?",
+          goalValue: "Mein Cutback",
+          next: "Weiter zur Zahlung",
+        },
+        payment: {
+          item: "Online-Videoanalyse, 1 Stunde",
+          price: "60 €",
+          method: {
+            label: "Wie möchtest du zahlen?",
+            options: ["PayPal", "Überweisung"],
+          },
+          next: "Jetzt buchen",
+        },
+        done: {
+          title: "Gebucht für {when}.",
+          body: "Jetzt fehlt nur noch dein Video. Der Link zum Hochladen kommt mit der Bestätigung.",
+          restart: "Nochmal von vorn",
+        },
+      },
     },
     work: {
       title: "Die nächste Änderung soll auch noch leicht sein.",
