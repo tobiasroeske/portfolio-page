@@ -3,31 +3,17 @@ import type { Content } from "./schema";
 export const en: Content = {
   name: "Tobias Roeske",
   role: "Fullstack Developer",
-  location: "Lucerne",
-  availability: "Open to new opportunities",
   meta: {
     title: "Tobias Roeske – Fullstack Developer in Lucerne",
     description:
-      "Portfolio of Tobias Roeske, fullstack developer in Lucerne, Switzerland: career, projects with case studies and a tech stack around React, Next.js and TypeScript.",
-    entryDescriptions: {
-      education:
-        "Tobias Roeske's studies in business informatics and further training in frontend, TypeScript and GenAI.",
-      skills:
-        "The tech stack of Tobias Roeske, from React and TypeScript to SCORM, with the stations and projects it was used in.",
-      contact:
-        "Contact Tobias Roeske, fullstack developer in Lucerne, Switzerland: email, LinkedIn, GitHub and CV as PDF.",
-    },
+      "Portfolio of Tobias Roeske, fullstack developer in Lucerne: projects to try out with case studies, how I work and the way from a surf camp to software.",
   },
   ui: {
-    navLabel: "Contents",
-    allContent: "All contents",
     cv: "CV as PDF",
-    contact: "Contact",
     theme: "Toggle theme",
     legalNav: "Legal",
     imprint: "Imprint",
     privacy: "Privacy",
-    present: "present",
     links: { live: "View live", github: "GitHub" },
     palette: {
       open: "Search",
@@ -63,13 +49,6 @@ export const en: Content = {
         outcome: "Outcome",
       },
     },
-    groups: {
-      start: "Start",
-      timeline: "Career",
-      projects: "Projects",
-      skills: "Skills",
-      contact: "Contact",
-    },
   },
   home: {
     nav: {
@@ -95,6 +74,16 @@ export const en: Content = {
             "Surfers send in a video, and coach Michi shows them on a call what they can do better. In between sits everything that can get annoying: scheduling, payment, confirmations. The platform takes care of that.",
             "Booking takes three steps. Coaches manage their times, prices and texts themselves and don't have to call anyone, not even me. The site is live, in German and English.",
           ],
+          tech: [
+            "React",
+            "Next.js",
+            "Payload CMS",
+            "PostgreSQL",
+            "Supabase",
+            "Docker",
+            "PayPal",
+          ],
+          links: [{ kind: "live", url: "https://laybackresurf.com" }],
         },
         {
           slug: "llm-booking",
@@ -104,6 +93,8 @@ export const en: Content = {
             "Guests write the way people write: all over the place, with half the details and a few special requests. A language model turns that into clean data and a draft reply. Prices and free beds are calculated by ordinary code, because nobody should be guessing there.",
             "Next, it should read the surf report and suggest a spot to the coaches in the morning. The project is still taking shape. I also use it to build up my Python and get more experience with LLMs in a real application.",
           ],
+          tech: ["React", "TypeScript", "PostgreSQL", "FastAPI", "LLM"],
+          links: [],
         },
         {
           slug: "ai-translator",
@@ -112,6 +103,20 @@ export const en: Content = {
           body: [
             "A translation is rarely wrong from start to finish. Usually it is one paragraph that bothers you. So here you can have exactly that one translated again while the rest stays as it is. The text streams in live, and it always says that it comes from an AI.",
             "Built during my studies. In development the language model runs on my own machine, online a European provider takes over. Switching is a matter of one setting.",
+          ],
+          tech: [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Supabase",
+            "Vercel AI SDK",
+            "Mistral",
+          ],
+          links: [
+            {
+              kind: "github",
+              url: "https://github.com/tobiasroeske/ai-translator-kmu",
+            },
           ],
         },
       ],
@@ -254,282 +259,7 @@ export const en: Content = {
     },
     region: "Central Switzerland",
   },
-  about: {
-    title: "About me",
-    subtitle:
-      "Fullstack developer with an entrepreneur background: first built a surf camp, now software that holds up in production.",
-    interests: "Endurance sports · Surfing & travel · Music",
-    photoAlt: "Portrait of Tobias Roeske",
-    body: [
-      "At easylearn I am responsible for a production-critical SCORM/CMI5 app used by over 150 business customers, from architecture to deployment. I think in system boundaries, contracts and testability, not just components.",
-    ],
-    facts: [
-      { label: "Focus", value: "React, Next.js, TypeScript" },
-      { label: "Quality", value: "Built Playwright E2E from scratch" },
-      { label: "Accessibility", value: "WCAG linting and reviews" },
-      { label: "Fullstack", value: "Supabase, PostgreSQL, Payload CMS" },
-    ],
-  },
-  education: {
-    title: "Education",
-    subtitle: "Degree and further training",
-    items: [
-      {
-        period: "since 2023",
-        title: "B.Sc. Business Informatics (expected 2027)",
-        org: "IU International University",
-      },
-      {
-        period: "2024",
-        title: "Certified Front-End Developer",
-        org: "Developer Akademie",
-      },
-      {
-        period: "2025/26",
-        title: "Advanced TypeScript training",
-        org: "Total TypeScript",
-      },
-      {
-        period: "2025",
-        title: "GenAI workshop on multi-agent architectures",
-        org: "easylearn, led by HSLU",
-      },
-    ],
-  },
-  timeline: [
-    {
-      slug: "professional-developer",
-      start: "2026-04",
-      role: "Professional Software Developer",
-      org: "easylearn Schweiz AG",
-      location: "Hünenberg",
-      end: "present",
-      bullets: [
-        "Architecture of the SCORM/CMI5 player app together with the backend team",
-        "Built E2E tests with Playwright from scratch",
-        "Course editor features from requirements to deployment",
-        "Introduced WCAG lint rules, now standard in code reviews",
-      ],
-      skills: [
-        "typescript",
-        "react",
-        "zustand",
-        "playwright",
-        "ci-cd",
-        "scorm",
-        "cmi5",
-        "lms-architecture",
-        "git",
-        "gitlab",
-        "wcag",
-      ],
-    },
-    {
-      slug: "junior-developer",
-      start: "2025-07",
-      role: "Junior Frontend Developer",
-      org: "easylearn Schweiz AG",
-      location: "Hünenberg",
-      end: "2026-03",
-      bullets: [
-        "Independent feature development in React and Next.js",
-        "Legacy refactoring and introduction of tests",
-      ],
-      skills: [
-        "typescript",
-        "react",
-        "nextjs",
-        "zustand",
-        "vitest",
-        "scorm",
-        "git",
-        "gitlab",
-      ],
-    },
-    {
-      slug: "frontend-internship",
-      start: "2025-01",
-      role: "Frontend Developer (Internship)",
-      org: "easylearn Schweiz AG",
-      location: "Hünenberg",
-      end: "2025-06",
-      bullets: [
-        "Feature development in React and Next.js",
-        "Made learning-critical areas accessible",
-      ],
-      skills: ["typescript", "react", "nextjs", "git", "gitlab", "wcag"],
-    },
-    {
-      slug: "joypix",
-      start: "2024-09",
-      role: "Frontend Developer",
-      org: "Joypix Inc.",
-      location: "Remote (USA)",
-      end: "2025-03",
-      bullets: [
-        "Gaming social media platform with Next.js and Tailwind CSS",
-        "Introduced code reviews, testing and code conventions",
-      ],
-      skills: ["react", "nextjs", "tailwind", "nodejs", "git"],
-    },
-    {
-      slug: "layback-surfcamp",
-      start: "2019-01",
-      role: "Founder & Managing Director",
-      org: "Layback Surfcamp S.L.",
-      location: "Galicia",
-      end: "2024-04",
-      bullets: [
-        "Built and ran from zero: 4 employees, up to 200 booking weeks per year",
-        "Developed my own booking system for the online surf school, live in production",
-      ],
-      skills: [
-        "react",
-        "nextjs",
-        "payload",
-        "postgresql",
-        "supabase",
-        "docker",
-      ],
-    },
-  ],
-  projects: [
-    {
-      slug: "surfcamp-booking",
-      title: "Online surf school booking system",
-      subtitle: "Built for my own online surf school, live in production",
-      status: "live",
-      body: [
-        "Bookings, payments and content in one system that I needed myself as a business owner.",
-      ],
-      skills: [
-        "react",
-        "nextjs",
-        "payload",
-        "postgresql",
-        "supabase",
-        "docker",
-      ],
-      otherTech: ["PayPal"],
-      links: [{ kind: "live", url: "https://laybackresurf.com" }],
-      workSample: false,
-    },
-    {
-      slug: "ai-translator",
-      title: "AI Translator SME",
-      subtitle: "Streaming translator for business texts",
-      status: "university",
-      body: [
-        "Paste a business text, the source language is detected and the translation streams in live. With AI labelling under the AI Act and a liability notice.",
-      ],
-      skills: ["react", "nextjs", "typescript", "supabase"],
-      otherTech: ["Vercel AI SDK", "Mistral"],
-      links: [
-        {
-          kind: "github",
-          url: "https://github.com/tobiasroeske/ai-translator-kmu",
-        },
-      ],
-      workSample: false,
-    },
-    {
-      slug: "theming-feature",
-      title: "Theming feature",
-      subtitle: "Course design made configurable in the LMS",
-      status: "work sample",
-      body: [
-        "Implemented independently from requirements through architecture to rollout, secured by a CI/CD pipeline. No code and no screenshots here, description only.",
-      ],
-      skills: ["react", "typescript", "ci-cd", "scorm"],
-      otherTech: [],
-      links: [],
-      workSample: true,
-    },
-    {
-      slug: "llm-booking",
-      title: "LLM booking system",
-      subtitle: "Bookings by conversation instead of forms",
-      status: "in progress",
-      body: [
-        "Answers inquiries for a surf school and plans surf lessons with the help of an LLM. In active development.",
-      ],
-      skills: ["react", "typescript", "postgresql"],
-      otherTech: ["FastAPI", "LLM"],
-      links: [],
-      workSample: false,
-    },
-    {
-      slug: "monitoring-dashboard",
-      title: "Monitoring dashboard",
-      subtitle: "Real-time monitoring of a simulated industrial turbine",
-      status: "university",
-      body: ["Simulated sensor data flows into the dashboard in real time."],
-      skills: ["docker"],
-      otherTech: ["Python", "Kafka", "InfluxDB", "Grafana"],
-      links: [
-        {
-          kind: "github",
-          url: "https://github.com/tobiasroeske/rotorwind-prototype",
-        },
-      ],
-      workSample: false,
-    },
-  ],
-  skills: {
-    title: "Tech stack",
-    subtitle: "By category",
-    hint: "Pick a skill to see the stations and projects where I used it.",
-    usedIn: "used in",
-    categories: [
-      {
-        name: "Frontend",
-        items: [
-          { id: "typescript", name: "TypeScript" },
-          { id: "react", name: "React" },
-          { id: "nextjs", name: "Next.js" },
-          { id: "tailwind", name: "Tailwind CSS" },
-          { id: "zustand", name: "Zustand" },
-        ],
-      },
-      {
-        name: "Testing",
-        items: [
-          { id: "playwright", name: "Playwright" },
-          { id: "vitest", name: "Vitest" },
-        ],
-      },
-      {
-        name: "Backend & Infra",
-        items: [
-          { id: "nodejs", name: "Node.js" },
-          { id: "postgresql", name: "PostgreSQL" },
-          { id: "supabase", name: "Supabase" },
-          { id: "payload", name: "Payload CMS" },
-          { id: "docker", name: "Docker" },
-          { id: "ci-cd", name: "CI/CD" },
-        ],
-      },
-      {
-        name: "eLearning",
-        items: [
-          { id: "scorm", name: "SCORM 1.2" },
-          { id: "cmi5", name: "CMI5" },
-          { id: "lms-architecture", name: "LMS architecture" },
-        ],
-      },
-      {
-        name: "Tools",
-        items: [
-          { id: "git", name: "Git" },
-          { id: "gitlab", name: "GitLab" },
-          { id: "wcag", name: "WCAG" },
-        ],
-      },
-    ],
-  },
   contact: {
-    title: "Get in touch",
-    subtitle: "Lucerne, Switzerland",
     email: "roeske.tobias@gmail.com",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/tobias-roeske/" },

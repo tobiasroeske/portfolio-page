@@ -8,7 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const buttonClass =
   "bg-search inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[10px] px-3 text-[15px] max-sm:min-w-11 sm:px-4 hover:underline";
 
-/** Header of the home page and the case studies. On a phone the navigation takes a row of its own. */
+/** Header of every page. On a phone the navigation takes a row of its own. */
 export function SiteHeader({
   locale,
   onHomePage = false,

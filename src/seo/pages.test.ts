@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { caseStudySlugs } from "@/content/case-study-slugs";
-import { getEntries } from "@/content/entries";
 import { locales } from "@/i18n/routing";
 import { getPageMetadata, getPages } from "./pages";
 import { resolveSiteUrl } from "./site";
@@ -10,11 +8,15 @@ import { resolveSiteUrl } from "./site";
 const site = "https://portfolio-page-umber-six.vercel.app";
 
 describe("getPages", () => {
-  it("covers every entry, case study and legal page", () => {
+  it("is the home page, the case studies and the legal pages", () => {
     for (const locale of locales) {
-      expect(getPages(locale)).toHaveLength(
-        getEntries(locale).length + caseStudySlugs.length + 2,
-      );
+      expect(getPages(locale).map((p) => p.path)).toEqual([
+        "",
+        "/surfcamp-booking/case-study",
+        "/ai-translator/case-study",
+        "/legal/imprint",
+        "/legal/privacy",
+      ]);
     }
   });
 
@@ -33,13 +35,6 @@ describe("getPages", () => {
         expect(description.length, `${locale}${path}`).toBeGreaterThan(40);
       }
     }
-  });
-
-  it("describes a station by employer and tasks", () => {
-    const joypix = getPages("en").find((p) => p.path === "/joypix")!;
-    expect(joypix.title).toBe("Frontend Developer – Tobias Roeske");
-    expect(joypix.description).toMatch(/^Joypix Inc\. · Remote \(USA\)\. /);
-    expect(joypix.description).toContain("Next.js and Tailwind CSS");
   });
 });
 
@@ -99,13 +94,15 @@ describe("sitemap and robots", () => {
     expect(urls).toHaveLength((getPages("de").length - 2) * locales.length);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls.some((url) => url.includes("/legal/"))).toBe(false);
-    expect(entries.find((e) => e.url === `${site}/en/skills`)).toEqual({
-      url: `${site}/en/skills`,
+    expect(
+      entries.find((e) => e.url === `${site}/en/ai-translator/case-study`),
+    ).toEqual({
+      url: `${site}/en/ai-translator/case-study`,
       alternates: {
         languages: {
-          de: `${site}/de/skills`,
-          en: `${site}/en/skills`,
-          "x-default": `${site}/de/skills`,
+          de: `${site}/de/ai-translator/case-study`,
+          en: `${site}/en/ai-translator/case-study`,
+          "x-default": `${site}/de/ai-translator/case-study`,
         },
       },
     });

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/routing";
 import { getCaseStudy, getCaseStudyHead, parseCaseStudy } from "./case-studies";
 import { caseStudySlugs } from "./case-study-slugs";
-import { findEntry, getEntries } from "./entries";
 import { getContent } from "./index";
 import { blockIds } from "./schema";
 
@@ -33,16 +32,11 @@ Text
 Text
 `;
 
-const parse = (source: string, workSample = false) =>
-  parseCaseStudy(source, { locale: "de", workSample });
+const parse = (source: string) => parseCaseStudy(source, "de");
 
 describe("getCaseStudy", () => {
-  it("covers booking system, translator and theming work sample", () => {
-    expect([...caseStudySlugs]).toEqual([
-      "surfcamp-booking",
-      "ai-translator",
-      "theming-feature",
-    ]);
+  it("covers ReSurf and the AI translator", () => {
+    expect([...caseStudySlugs]).toEqual(["surfcamp-booking", "ai-translator"]);
   });
 
   for (const locale of locales) {
@@ -65,7 +59,7 @@ describe("getCaseStudy", () => {
     }
   });
 
-  it("returns undefined for entries without a case study", () => {
+  it("returns undefined for projects without a case study", () => {
     expect(getCaseStudy("de", "llm-booking")).toBeUndefined();
     expect(getCaseStudy("de", "about")).toBeUndefined();
   });
@@ -95,12 +89,6 @@ describe("getCaseStudyHead", () => {
         href: "https://github.com/tobiasroeske/ai-translator-kmu",
       },
     ]);
-  });
-
-  it("leads back to the stage if the project has no tab there", () => {
-    expect(getCaseStudyHead("en", "theming-feature").backHref).toBe(
-      "/en#projekte",
-    );
   });
 });
 
@@ -134,33 +122,6 @@ describe("parseCaseStudy", () => {
       valid.replace(two, "### Zwei\n\n"),
     ]) {
       expect(() => parse(bad)).toThrow(/decision/);
-    }
-  });
-
-  it("rejects code, images and links in a work sample only", () => {
-    for (const extra of [
-      "```ts\nconst a = 1;\n```",
-      "Mit `code` im Text",
-      "![Screenshot](/x.png)",
-      "[Repo](https://example.com)",
-      "<Links />",
-      '<img src="/x.png" />',
-    ]) {
-      const source = `${valid}\n${extra}\n`;
-      expect(() => parse(source, true), extra).toThrow(/work sample/);
-      expect(() => parse(source), extra).not.toThrow();
-    }
-  });
-});
-
-describe("case study address", () => {
-  it("is set exactly on projects with a case study", () => {
-    for (const locale of locales) {
-      const linked = getEntries(locale).filter((e) => e.caseStudyHref);
-      expect(linked.map((e) => e.slug)).toEqual([...caseStudySlugs]);
-      expect(findEntry(locale, "ai-translator")?.caseStudyHref).toBe(
-        `/${locale}/ai-translator/case-study`,
-      );
     }
   });
 });

@@ -6,7 +6,6 @@ import type { Nodes, Root, RootContent } from "mdast";
 import type { MDXContent } from "mdx/types";
 import type { Locale } from "@/i18n/routing";
 import { hasCaseStudy, type CaseStudySlug } from "./case-study-slugs";
-import { findEntry, type Entry } from "./entries";
 import { getContent } from "./index";
 import { blockIds } from "./schema";
 
@@ -21,28 +20,7 @@ export type CaseStudy = {
   Body: MDXContent;
 };
 
-type Options = { locale: Locale; workSample: boolean };
-
-/** Everything else (code, images, links, other JSX) is refused in a work sample. */
-const workSampleNodes = new Set([
-  "root",
-  "heading",
-  "paragraph",
-  "text",
-  "emphasis",
-  "strong",
-  "list",
-  "listItem",
-]);
-
 const isStack = (node: Nodes) => "name" in node && node.name === "Stack";
-
-function assertWorkSample(node: Nodes) {
-  if (!workSampleNodes.has(node.type) && !isStack(node)) {
-    throw new Error(`"${node.type}" is not allowed in a work sample`);
-  }
-  if ("children" in node) node.children.forEach(assertWorkSample);
-}
 
 const plainText = (node: Nodes): string =>
   "children" in node
@@ -80,7 +58,7 @@ function readBlocks(root: Root, locale: Locale) {
   const empty = sections.find((s) => s.children.length === 0);
   if (empty) throw new Error(`Block "${empty.title}" is empty`);
 
-  // The stack comes from the project, so it cannot drift from the card.
+  // The stack comes from the project, so both locales show the same one.
   if (!sections[blockIds.indexOf("stack")]!.children.every(isStack)) {
     throw new Error("The stack block may only contain <Stack />");
   }
@@ -101,17 +79,13 @@ function readBlocks(root: Root, locale: Locale) {
 }
 
 /** Compiles one MDX text and throws if a required block is missing. */
-export function parseCaseStudy(
-  source: string,
-  { locale, workSample }: Options,
-): CaseStudy {
+export function parseCaseStudy(source: string, locale: Locale): CaseStudy {
   let found: Omit<CaseStudy, "Body"> = {
     summary: "",
     blocks: [],
     decisions: [],
   };
   const validate = () => (root: Root) => {
-    if (workSample) assertWorkSample(root);
     found = readBlocks(root, locale);
   };
   const { default: Body } = evaluateSync(source, {
@@ -129,9 +103,9 @@ function readSource(locale: Locale, slug: CaseStudySlug) {
 export type CaseStudyHead = {
   title: string;
   subtitle: string;
-  tags: string[];
-  links: Entry["links"];
-  /** The project on the stage, or the stage if the project has no tab there. */
+  tech: string[];
+  links: { label: string; href: string }[];
+  /** The project on the stage. */
   backHref: string;
 };
 
@@ -140,16 +114,17 @@ export function getCaseStudyHead(
   locale: Locale,
   slug: CaseStudySlug,
 ): CaseStudyHead {
-  const entry = findEntry(locale, slug)!;
-  const staged = getContent(locale).home.stage.projects.find(
-    (p) => p.slug === slug,
-  );
+  const { home, ui } = getContent(locale);
+  const project = home.stage.projects.find((p) => p.slug === slug)!;
   return {
-    title: staged?.name ?? entry.title,
-    subtitle: staged?.title ?? entry.subtitle,
-    tags: entry.tags,
-    links: entry.links,
-    backHref: `/${locale}#${staged ? slug : "projekte"}`,
+    title: project.name,
+    subtitle: project.title,
+    tech: project.tech,
+    links: project.links.map((l) => ({
+      label: ui.links[l.kind],
+      href: l.url,
+    })),
+    backHref: `/${locale}#${slug}`,
   };
 }
 
@@ -159,10 +134,5 @@ export function getCaseStudy(
   slug: string,
 ): CaseStudy | undefined {
   if (!hasCaseStudy(slug)) return undefined;
-  const project = getContent(locale).projects.find((p) => p.slug === slug);
-  if (!project) throw new Error(`Case study "${slug}" has no project`);
-  return parseCaseStudy(readSource(locale, slug), {
-    locale,
-    workSample: project.workSample,
-  });
+  return parseCaseStudy(readSource(locale, slug), locale);
 }

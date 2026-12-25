@@ -44,7 +44,6 @@ export function useLocaleSwitch(locale: Locale) {
     href,
     hrefLang: other,
     onClick(e: MouseEvent) {
-      // On launcher pages this keeps #inhalte, so the mobile list stays open.
       const hash = currentHash();
       if (!hash || opensElsewhere(e)) return;
       e.preventDefault();
