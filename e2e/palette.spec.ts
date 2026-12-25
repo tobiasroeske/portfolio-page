@@ -19,7 +19,7 @@ for (const shortcut of ["Meta+k", "Control+k"]) {
   test(`${shortcut} focuses the search and selects the old query`, async ({
     page,
   }) => {
-    await page.goto("/de");
+    await page.goto("/de/skills");
     await openPalette(page, shortcut);
     await page.keyboard.type("react");
     await page.getByRole("main").focus();
@@ -33,7 +33,7 @@ for (const shortcut of ["Meta+k", "Control+k"]) {
 test("search filters the list, announces results and Enter opens the first", async ({
   page,
 }) => {
-  await page.goto("/de");
+  await page.goto("/de/skills");
   await openPalette(page);
   await page.keyboard.type("grafana");
   await expect(entries(page)).toHaveText([/Monitoring Dashboard/]);
@@ -48,7 +48,7 @@ test("search filters the list, announces results and Enter opens the first", asy
 });
 
 test("arrow keys choose, typing refines, Escape clears", async ({ page }) => {
-  await page.goto("/de");
+  await page.goto("/de/skills");
   await openPalette(page);
   await page.keyboard.type("translato");
   await page.keyboard.press("ArrowDown");
@@ -92,7 +92,7 @@ test("switches the language on the same entry and keeps the focus", async ({
 
 test("switches the theme", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/de");
+  await page.goto("/de/skills");
   await openPalette(page);
   await page.keyboard.type("dunkel");
   await page.keyboard.press("Enter");
@@ -103,11 +103,11 @@ test("switches the theme", async ({ page }) => {
 
 test("the chosen theme survives a language switch", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/de");
+  await page.goto("/de/skills");
   await openPalette(page);
   await nav(page).getByRole("button", { name: "Theme wechseln" }).click();
   await nav(page).getByRole("link", { name: "Auf Englisch" }).click();
-  await expect(page).toHaveURL(/\/en$/);
+  await expect(page).toHaveURL(/\/en\/skills$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   // Also when the choice was stored by an earlier visit.
@@ -120,7 +120,7 @@ test("the chosen theme survives a language switch", async ({ page }) => {
 
 test("copies the email address and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/de");
+  await page.goto("/de/skills");
   await openPalette(page);
   await nav(page).getByRole("button", { name: "E-Mail kopieren" }).click();
   await expect(nav(page).getByRole("status")).toHaveText(
@@ -135,7 +135,7 @@ test("says so when the email address cannot be copied", async ({ page }) => {
   await page.addInitScript(() => {
     navigator.clipboard.writeText = () => Promise.reject(new Error("blocked"));
   });
-  await page.goto("/de");
+  await page.goto("/de/skills");
   await openPalette(page);
   await nav(page).getByRole("button", { name: "E-Mail kopieren" }).click();
   await expect(nav(page).getByRole("status")).toContainText("nicht möglich");
@@ -145,7 +145,7 @@ for (const locale of locales) {
   test(`/${locale} downloads the CV and links GitHub and LinkedIn`, async ({
     page,
   }) => {
-    await page.goto(`/${locale}`);
+    await page.goto(`/${locale}/skills`);
     const download = page.waitForEvent("download");
     await nav(page).getByRole("link", { name: /CV/ }).click();
     expect((await download).suggestedFilename()).toBe(
@@ -167,7 +167,7 @@ for (const locale of locales) {
       page,
     }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await page.goto(`/${locale}`);
+      await page.goto(`/${locale}/skills`);
       await openPalette(page);
       for (const query of ["react", "e", "xyzxyz"]) {
         await search(page).fill(query);
@@ -183,7 +183,7 @@ test.describe("mobile", () => {
 
   test("search and actions work by touch", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-    await page.goto("/de");
+    await page.goto("/de/skills");
     await page.getByRole("link", { name: /Alle Inhalte/ }).tap();
     await expect(search(page)).toBeInViewport();
     // The list replaces the detail here, and with it main and h1 (best practice, not WCAG).
@@ -199,7 +199,7 @@ test.describe("mobile", () => {
     await download;
     await expect(nav(page)).toBeVisible();
     await nav(page).getByRole("link", { name: "Auf Englisch" }).tap();
-    await expect(page).toHaveURL(/\/en#inhalte$/);
+    await expect(page).toHaveURL(/\/en\/skills#inhalte$/);
     await expect(nav(page)).toBeVisible();
 
     await search(page).tap();
@@ -214,7 +214,7 @@ test.describe("mobile", () => {
   test("the shortcut opens the list, browser back closes it", async ({
     page,
   }) => {
-    await page.goto("/de");
+    await page.goto("/de/skills");
     await expect(nav(page)).toBeHidden();
     await openPalette(page);
     await page.keyboard.type("joypix");
@@ -226,7 +226,7 @@ test.describe("mobile", () => {
   test("opening an entry by arrow keys moves the focus to the detail", async ({
     page,
   }) => {
-    await page.goto("/de");
+    await page.goto("/de/skills");
     await openPalette(page);
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
@@ -237,11 +237,11 @@ test.describe("mobile", () => {
   });
 
   test("the language switch keeps list and focus", async ({ page }) => {
-    await page.goto("/de");
+    await page.goto("/de/skills");
     await openPalette(page);
     await page.keyboard.type("sprache");
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/en#inhalte$/);
+    await expect(page).toHaveURL(/\/en\/skills#inhalte$/);
     await expect(
       nav(page).getByRole("link", { name: "Switch to German" }),
     ).toBeFocused();
@@ -250,13 +250,13 @@ test.describe("mobile", () => {
   test("browser back from an entry returns to the open list", async ({
     page,
   }) => {
-    await page.goto("/de");
+    await page.goto("/de/skills");
     await page.getByRole("link", { name: /Alle Inhalte/ }).tap();
     await nav(page).getByRole("link", { name: "Ausbildung" }).tap();
     await expect(page).toHaveURL(/\/de\/education$/);
     await expect(nav(page)).toBeHidden();
     await page.goBack();
-    await expect(page).toHaveURL(/\/de#inhalte$/);
+    await expect(page).toHaveURL(/\/de\/skills#inhalte$/);
     await expect(nav(page)).toBeVisible();
   });
 });

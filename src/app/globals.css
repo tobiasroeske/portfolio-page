@@ -1,63 +1,60 @@
 @import "tailwindcss";
 
-/* Design tokens: Entwurf B (Indigo auf Anthrazit). Dark is the base; light follows the system unless data-theme overrides. */
+/* Design tokens as light-dark(light, dark). The theme follows the system unless data-theme overrides it. */
 :root {
-  --bg: #0b0c0f;
-  --fg: #e8e9ed;
-  --mute: #8b8e99;
-  --line: #23252d;
-  --panel: #13151a;
-  --hi: #1c1f27;
-  --accent: #7c83ff;
-  --ok: #4ade80;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #fafafb;
-    --fg: #15161a;
-    --mute: #6a6d78;
-    --line: #e2e3e8;
-    --panel: #ffffff;
-    --hi: #eef0ff;
-    --accent: #4f56e6;
-    --ok: #16a34a;
-    color-scheme: light;
-  }
+  color-scheme: light dark;
+  /* Ground of hero, stage and footer */
+  --bg: light-dark(#dbeaf4, #0a141c);
+  --work: light-dark(#ffffff, #0f1e28);
+  --journey: light-dark(#f3f8fb, #0a141c);
+  --contact: light-dark(#c3dcea, #0f1e28);
+  --panel: light-dark(#ffffff, #13222d);
+  /* Frame around demos */
+  --frame: light-dark(#c3dcea, #1d3a4a);
+  /* Input fields and secondary buttons */
+  --field: light-dark(#eaf1f6, #20333f);
+  --search: light-dark(#ffffff, #1b2d39);
+  --line: light-dark(#d6e2ea, #2a3f4d);
+  --fg: light-dark(#10232f, #e9f2f7);
+  /* Muted text on a panel, and on the ground */
+  --mute: light-dark(#4a6070, #a3b8c6);
+  --mute-on-bg: light-dark(#3f5666, #a3b8c6);
+  --accent: light-dark(#155f86, #93cfea);
+  --on-accent: light-dark(#ffffff, #07202d);
+  /* Launcher only */
+  --ok: light-dark(#16a34a, #4ade80);
 }
 :root[data-theme="light"] {
-  --bg: #fafafb;
-  --fg: #15161a;
-  --mute: #6a6d78;
-  --line: #e2e3e8;
-  --panel: #ffffff;
-  --hi: #eef0ff;
-  --accent: #4f56e6;
-  --ok: #16a34a;
   color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-work: var(--work);
+  --color-journey: var(--journey);
+  --color-contact: var(--contact);
+  --color-panel: var(--panel);
+  --color-frame: var(--frame);
+  --color-field: var(--field);
+  --color-search: var(--search);
+  --color-line: var(--line);
   --color-fg: var(--fg);
   --color-mute: var(--mute);
-  --color-line: var(--line);
-  --color-panel: var(--panel);
-  --color-hi: var(--hi);
+  --color-mute-on-bg: var(--mute-on-bg);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-ok: var(--ok);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  /* Full-width sections, content at most 1240px wide */
+  --spacing-gutter: max(20px, calc((100% - 1240px) / 2));
+  --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 body {
   background-color: var(--bg);
-  background-image: radial-gradient(
-    60% 30% at 50% 0,
-    color-mix(in srgb, var(--accent) 14%, transparent),
-    transparent
-  );
-  background-repeat: no-repeat;
   color: var(--fg);
   font-family: var(--font-sans);
   line-height: 1.55;

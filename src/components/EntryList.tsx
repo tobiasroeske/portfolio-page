@@ -299,4 +299,4 @@ export function EntryList({
 }
 
 const rowClass =
-  "data-highlighted:bg-hi data-highlighted:ring-accent hover:bg-hi aria-[current]:bg-hi aria-[current]:before:bg-accent relative flex w-full cursor-pointer items-baseline justify-between gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm aria-[current]:before:absolute aria-[current]:before:inset-y-1.5 aria-[current]:before:left-0 aria-[current]:before:w-0.5 aria-[current]:before:rounded data-highlighted:ring-1 data-highlighted:ring-inset motion-safe:transition motion-safe:duration-150";
+  "data-highlighted:bg-field data-highlighted:ring-accent hover:bg-field aria-[current]:bg-field aria-[current]:before:bg-accent relative flex w-full cursor-pointer items-baseline justify-between gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm aria-[current]:before:absolute aria-[current]:before:inset-y-1.5 aria-[current]:before:left-0 aria-[current]:before:w-0.5 aria-[current]:before:rounded data-highlighted:ring-1 data-highlighted:ring-inset motion-safe:transition motion-safe:duration-150";

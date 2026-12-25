@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 import { locales, type Locale } from "@/i18n/routing";
-import { buttonClass } from "./ThemeToggle";
 
 const languageNames: Record<Locale, string> = {
   de: "Deutsch",
@@ -15,7 +14,25 @@ const languageNames: Record<Locale, string> = {
 export const opensElsewhere = (e: MouseEvent) =>
   e.metaKey || e.ctrlKey || e.shiftKey;
 
-/** Link props to the same page in the other locale, so the open entry stays. */
+/**
+ * Anchor of the section being read. The address may be out of date after
+ * scrolling, so it only counts while its section is in view or, as at the very
+ * top, no other one is.
+ */
+function currentHash() {
+  const line = innerHeight / 4;
+  const { hash } = location;
+  const sections = [...document.querySelectorAll("main > section")];
+  const linked = sections.find((s) => s.id && `#${s.id}` === hash);
+  if (linked) {
+    const { top, bottom } = linked.getBoundingClientRect();
+    if (top < innerHeight && bottom > line) return hash;
+  }
+  const read = sections.find((s) => s.getBoundingClientRect().bottom > line);
+  return read?.id ? `#${read.id}` : hash;
+}
+
+/** Link props to the same page in the other locale, at the same section. */
 export function useLocaleSwitch(locale: Locale) {
   const pathname = usePathname();
   const router = useRouter();
@@ -26,18 +43,25 @@ export function useLocaleSwitch(locale: Locale) {
     href,
     hrefLang: other,
     onClick(e: MouseEvent) {
-      // Keep #inhalte so the mobile list stays open across the switch.
-      if (!location.hash || opensElsewhere(e)) return;
+      // On launcher pages this keeps #inhalte, so the mobile list stays open.
+      const hash = currentHash();
+      if (!hash || opensElsewhere(e)) return;
       e.preventDefault();
-      router.push(href + location.hash);
+      router.push(href + hash);
     },
   };
 }
 
-export function LocaleSwitch({ locale }: { locale: Locale }) {
+export function LocaleSwitch({
+  locale,
+  className,
+}: {
+  locale: Locale;
+  className: string;
+}) {
   const link = useLocaleSwitch(locale);
   return (
-    <Link {...link} lang={link.hrefLang} className={buttonClass}>
+    <Link {...link} lang={link.hrefLang} className={className}>
       {languageNames[link.hrefLang]}
     </Link>
   );

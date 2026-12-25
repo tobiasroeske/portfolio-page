@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 
 /** The choice of this visit or, set by the theme script, of an earlier one. */
 let chosenTheme: string | undefined;
@@ -20,7 +20,16 @@ export function toggleTheme() {
   }
 }
 
-export function ThemeToggle({ label }: { label: string }) {
+export function ThemeToggle({
+  label,
+  className,
+  children,
+}: {
+  /** Name for screen readers, needed if `children` is only an icon. */
+  label?: string;
+  className: string;
+  children: ReactNode;
+}) {
   // Switching the locale renders a new <html> without the attribute, and the
   // theme script only runs on a full page load.
   useLayoutEffect(() => {
@@ -30,8 +39,13 @@ export function ThemeToggle({ label }: { label: string }) {
   }, []);
 
   return (
-    <button type="button" onClick={toggleTheme} className={buttonClass}>
-      {label}
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      className={className}
+    >
+      {children}
     </button>
   );
 }

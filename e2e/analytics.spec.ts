@@ -18,7 +18,12 @@ const stubUmami = (page: Page) =>
 test.beforeEach(({ page }) => stubUmami(page));
 
 test("?via=test does not change the visible content", async ({ page }) => {
-  for (const path of ["/de", "/en", "/de/ai-translator/case-study"]) {
+  for (const path of [
+    "/de",
+    "/en",
+    "/de/skills",
+    "/de/ai-translator/case-study",
+  ]) {
     await page.goto(path);
     const plain = await page.locator("body").innerText();
     await page.goto(`${path}?via=test`);
@@ -34,8 +39,8 @@ test("an application link to / keeps its identifier", async ({ page }) => {
 
 test("sets no cookies", async ({ page, context }) => {
   await page.goto("/de?via=test");
-  await nav(page).getByRole("link", { name: "Tech-Stack" }).click();
-  await expect(page).toHaveURL(/\/de\/skills$/);
+  await page.getByRole("link", { name: "Impressum" }).click();
+  await expect(page).toHaveURL(/\/legal\/imprint$/);
   expect(await context.cookies()).toEqual([]);
 });
 
@@ -80,10 +85,25 @@ test.describe("events", () => {
       .toEqual([["case-study-open", { slug: "surfcamp-booking" }]]);
   });
 
-  test("CV download from header and contact page", async ({ page }) => {
+  const cv = ["cv-download", { file: "/cv/tobias-roeske-cv-de.pdf" }];
+
+  test("application link and CV download on the home page", async ({
+    page,
+  }) => {
+    await page.goto("/de?via=test");
+    const via = ["application-link", { via: "test" }];
+    await expect.poll(() => sent(page)).toEqual([via]);
+    const download = page.waitForEvent("download");
+    await page.getByRole("link", { name: /CV/ }).click();
+    await download;
+    expect(await sent(page)).toEqual([via, cv]);
+  });
+
+  test("CV download from launcher header and contact page", async ({
+    page,
+  }) => {
     await page.goto("/de/contact");
     await expect.poll(() => sent(page)).toEqual([]);
-    const cv = ["cv-download", { file: "/cv/tobias-roeske-cv-de.pdf" }];
     for (const place of [page.locator("header"), page.getByRole("main")]) {
       const download = page.waitForEvent("download");
       await place.getByRole("link", { name: /CV/ }).click();
@@ -95,7 +115,7 @@ test.describe("events", () => {
   test("palette results and actions, but not plain navigation", async ({
     page,
   }) => {
-    await page.goto("/de");
+    await page.goto("/de/skills");
     await expect.poll(() => sent(page)).toEqual([]);
     await nav(page).getByRole("link", { name: "Ausbildung" }).click();
     await expect(page).toHaveURL(/\/de\/education$/);
@@ -115,7 +135,7 @@ test.describe("events", () => {
 for (const locale of locales) {
   test(`/${locale} has imprint and privacy policy`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`/${locale}`);
+    await page.goto(`/${locale}/skills`);
     const main = page.getByRole("main");
     for (const [link, text] of [
       [/Impressum|Imprint/, /Luzern, Schweiz|Lucerne, Switzerland/],

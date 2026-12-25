@@ -1,0 +1,45 @@
+import { getContent } from "@/content";
+import type { Locale } from "@/i18n/routing";
+import { LocaleSwitch } from "./LocaleSwitch";
+import { ThemeToggle } from "./ThemeToggle";
+
+const buttonClass =
+  "bg-search inline-flex min-h-11 cursor-pointer items-center rounded-[10px] px-4 text-[15px] hover:underline";
+
+/** Header of the home page. On a phone the navigation takes a row of its own. */
+export function SiteHeader({ locale }: { locale: Locale }) {
+  const { name, ui, home } = getContent(locale);
+  return (
+    <header className="px-gutter flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
+      <p className="mr-auto text-lg font-bold">{name}</p>
+      <nav aria-label={home.nav.label} className="max-sm:order-last">
+        <ul className="flex flex-wrap gap-x-6">
+          <li>
+            <a href="#weg" className={linkClass}>
+              {home.nav.about}
+            </a>
+          </li>
+          <li>
+            <a href="#kontakt" className={linkClass}>
+              {home.nav.contact}
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div className="flex gap-2">
+        <LocaleSwitch locale={locale} className={buttonClass} />
+        <ThemeToggle label={ui.theme} className={buttonClass}>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="size-4 fill-current"
+          >
+            <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm0 2v12A6 6 0 0 1 8 2Z" />
+          </svg>
+        </ThemeToggle>
+      </div>
+    </header>
+  );
+}
+
+const linkClass = "inline-flex min-h-11 items-center hover:underline";

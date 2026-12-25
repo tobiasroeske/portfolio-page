@@ -119,6 +119,15 @@ export const contentSchema = z
         contact: text,
       }),
     }),
+    /** Sections of the home page, in display order. */
+    home: z.object({
+      nav: z.object({ label: text, about: text, contact: text }),
+      hero: z.object({ title: text, body: text, photoAlt: text }),
+      work: z.object({ title: text, body: texts.min(1), stack: text }),
+      journey: z.object({ title: text, body: texts.min(1) }),
+      contact: z.object({ title: text, body: text }),
+      region: text,
+    }),
     about: z.object({
       title: text,
       subtitle: text,
