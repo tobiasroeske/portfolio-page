@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { PanelOpenContext } from "@/components/panel-open";
 import type { StageProject } from "@/content/schema";
 
 type Slug = StageProject["slug"];
@@ -104,7 +105,9 @@ export function Stage({
                 </p>
               ))}
             </div>
-            {demos[slug]}
+            <PanelOpenContext value={slug === open}>
+              {demos[slug]}
+            </PanelOpenContext>
           </div>
         </div>
       ))}

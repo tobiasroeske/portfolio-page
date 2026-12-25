@@ -149,6 +149,41 @@ export const de: Content = {
           restart: "Nochmal von vorn",
         },
       },
+      translator: {
+        title: "Deutsch → Englisch",
+        replay: "Nochmal abspielen",
+        sourceLang: "de",
+        targetLang: "en",
+        paragraphs: [
+          {
+            source:
+              "Hallo Frau Keller, vielen Dank für die schnelle Rückmeldung.",
+            versions: [
+              "Hello Ms Keller, thank you for getting back to me so quickly.",
+              "Hi Ms Keller, thanks for the quick reply.",
+            ],
+          },
+          {
+            source:
+              "Den Liefertermin können wir leider erst nächste Woche bestätigen.",
+            versions: [
+              "Unfortunately, we can only confirm the delivery date next week.",
+              "I'm afraid we won't be able to confirm the delivery date until next week.",
+            ],
+          },
+          {
+            source: "Wir melden uns, sobald wir mehr wissen.",
+            versions: [
+              "We will get in touch as soon as we know more.",
+              "We'll let you know as soon as we hear more.",
+            ],
+          },
+        ],
+        redo: "Neu",
+        redoLabel: "Absatz {number} neu übersetzen",
+        disclosure: "KI-generiert. Bitte vor dem Verschicken prüfen.",
+        hint: "Demo mit Beispieltexten. Es wird nichts an eine KI geschickt.",
+      },
     },
     work: {
       title: "Die nächste Änderung soll auch noch leicht sein.",

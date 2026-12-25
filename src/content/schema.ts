@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { locales } from "@/i18n/routing";
 
 const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -86,6 +87,31 @@ const bookingDemo = z.object({
   done: z.object({ title: template("when"), body: text, restart: text }),
 });
 
+const translation = z.object({
+  source: text,
+  /** "Redo" goes through these; the first one is shown at the start. */
+  versions: texts
+    .min(2)
+    .refine((versions) => new Set(versions).size === versions.length, {
+      message: "Versions must differ",
+    }),
+});
+
+/** Sample data and texts of the AI translator demo. */
+const translatorDemo = z.object({
+  title: text,
+  replay: text,
+  sourceLang: z.enum(locales),
+  targetLang: z.enum(locales),
+  paragraphs: z.tuple([translation, translation, translation]),
+  redo: text,
+  /** Accessible name of the redo button. */
+  redoLabel: template("number"),
+  /** Says that the text comes from an AI; always visible. */
+  disclosure: text,
+  hint: text,
+});
+
 const reservedSlugs = ["about", "education", "skills", "contact", "legal"];
 
 export const contentSchema = z
@@ -170,6 +196,7 @@ export const contentSchema = z
           stageProject("ai-translator"),
         ]),
         booking: bookingDemo,
+        translator: translatorDemo,
       }),
       work: z.object({ title: text, body: texts.min(1), stack: text }),
       journey: z.object({ title: text, body: texts.min(1) }),
@@ -266,3 +293,4 @@ export type Station = z.infer<typeof station>;
 export type Project = z.output<typeof project>;
 export type StageProject = Content["home"]["stage"]["projects"][number];
 export type BookingTexts = z.output<typeof bookingDemo>;
+export type TranslatorTexts = z.output<typeof translatorDemo>;
