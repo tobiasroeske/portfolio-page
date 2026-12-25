@@ -4,7 +4,7 @@ import { EntryList } from "@/components/EntryList";
 import { LauncherShell } from "@/components/LauncherShell";
 import { LocaleSwitch } from "@/components/LocaleSwitch";
 import { SkillSelectionProvider } from "@/components/SkillSelection";
-import { ThemeToggle, buttonClass } from "@/components/ThemeToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { getContent } from "@/content";
 import { cvHref } from "@/content/cv";
 import { getPalette } from "@/content/palette";
@@ -98,3 +98,6 @@ export default async function LauncherLayout({
     </div>
   );
 }
+
+const buttonClass =
+  "rounded-md border border-line bg-panel px-2.5 py-1 text-[13px] hover:border-accent";
