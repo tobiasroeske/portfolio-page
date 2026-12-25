@@ -57,6 +57,23 @@ describe("stage", () => {
     expect(contentSchema.safeParse(c).success).toBe(false);
   });
 
+  it("adds up the inquiry: every guest pays the price of the week", () => {
+    for (const locale of locales) {
+      const { read, calculate } = getContent(locale).home.stage.inquiry;
+      const [guests, price] = calculate.week.value.match(/\d+/g)!.map(Number);
+      expect(guests).toBe(read.guests.value.split(/ und | and /).length);
+      expect(calculate.total.value).toContain(String(guests! * price!));
+    }
+  });
+
+  it("rejects a reply that no longer takes dates and price from the data", () => {
+    for (const reply of ["Bis bald im {period}!", "Macht {total}."]) {
+      const c = structuredClone(getContent("de"));
+      c.home.stage.inquiry.draft.reply = reply;
+      expect(contentSchema.safeParse(c).success).toBe(false);
+    }
+  });
+
   it("rejects a translation whose other version is the same", () => {
     const c = structuredClone(getContent("de"));
     const [paragraph] = c.home.stage.translator.paragraphs;

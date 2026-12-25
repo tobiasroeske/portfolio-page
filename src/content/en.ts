@@ -152,6 +152,44 @@ export const en: Content = {
           restart: "Start over",
         },
       },
+      inquiry: {
+        title: "New inquiry",
+        badge: "Concept with sample data",
+        message:
+          "Hi! There are two of us and we'd love to come from 9 to 16 May, a dorm is fine. I've been surfing for three years, Lea since last summer. Jonas",
+        viewsLabel: "Who does what",
+        read: {
+          name: "Model reads",
+          period: { label: "Dates", value: "9 to 16 May" },
+          guests: { label: "Guests", value: "Jonas and Lea" },
+          room: { label: "Room", value: "Dorm" },
+          level: { label: "Surf level", value: "Jonas fits, Lea unclear" },
+        },
+        calculate: {
+          name: "Code calculates",
+          beds: { label: "Free beds", value: "3, request fits" },
+          week: { label: "Camp week", value: "2 × €680" },
+          total: { label: "Total", value: "€1360" },
+          modelDecides: { label: "Does the model have a say?", value: "No" },
+        },
+        draft: {
+          name: "Model writes",
+          reply:
+            "Hi Jonas, great that you want to come! From {period} there are still three beds free in the dorm. The week is {total} for the two of you. Just tell us how confident Lea is at popping up, and we'll lock it in.",
+          approval: "Only goes out once the team hits send.",
+        },
+        briefing: {
+          title: "Today's surf briefing",
+          badge: "Planned, sample data",
+          conditions: [
+            { label: "Wave", value: "1.4 m" },
+            { label: "Period", value: "11 s" },
+            { label: "Wind, light", value: "South-east" },
+          ],
+          suggestion:
+            "Pantín in the morning, before the wind turns. The coach checks the suggestion and releases it to the guests.",
+        },
+      },
       translator: {
         title: "German → English",
         replay: "Play again",

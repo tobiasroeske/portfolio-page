@@ -87,6 +87,45 @@ const bookingDemo = z.object({
   done: z.object({ title: template("when"), body: text, restart: text }),
 });
 
+const fact = z.object({ label: text, value: text });
+
+/** Sample data and texts of the Layback Booking demo: one request, three views. */
+const inquiryDemo = z.object({
+  title: text,
+  /** Says that this is a concept with sample data; always visible. */
+  badge: text,
+  message: text,
+  viewsLabel: text,
+  read: z.object({
+    name: text,
+    period: fact,
+    guests: fact,
+    room: fact,
+    level: fact,
+  }),
+  calculate: z.object({
+    name: text,
+    beds: fact,
+    week: fact,
+    total: fact,
+    modelDecides: fact,
+  }),
+  draft: z.object({
+    name: text,
+    /** Filled from `read.period` and `calculate.total`. */
+    reply: template("period", "total"),
+    approval: text,
+  }),
+  /** The next step of the project, not built yet. */
+  briefing: z.object({
+    title: text,
+    badge: text,
+    /** Wave, period and wind. */
+    conditions: z.tuple([fact, fact, fact]),
+    suggestion: text,
+  }),
+});
+
 const translation = z.object({
   source: text,
   /** "Redo" goes through these; the first one is shown at the start. */
@@ -196,6 +235,7 @@ export const contentSchema = z
           stageProject("ai-translator"),
         ]),
         booking: bookingDemo,
+        inquiry: inquiryDemo,
         translator: translatorDemo,
       }),
       work: z.object({ title: text, body: texts.min(1), stack: text }),
@@ -293,4 +333,5 @@ export type Station = z.infer<typeof station>;
 export type Project = z.output<typeof project>;
 export type StageProject = Content["home"]["stage"]["projects"][number];
 export type BookingTexts = z.output<typeof bookingDemo>;
+export type InquiryTexts = z.output<typeof inquiryDemo>;
 export type TranslatorTexts = z.output<typeof translatorDemo>;

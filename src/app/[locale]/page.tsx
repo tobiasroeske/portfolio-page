@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { BookingDemo } from "@/components/BookingDemo";
+import { InquiryDemo } from "@/components/InquiryDemo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Stage } from "@/components/Stage";
@@ -57,6 +58,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             projects={stage.projects}
             demos={{
               "surfcamp-booking": <BookingDemo texts={stage.booking} />,
+              "llm-booking": <InquiryDemo texts={stage.inquiry} />,
               "ai-translator": <TranslatorDemo texts={stage.translator} />,
             }}
           />
