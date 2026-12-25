@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { textLinkClass } from "@/components/text-link";
 import { getContent } from "@/content";
 import { cvHref } from "@/content/cv";
 import { resolveLocale } from "@/i18n/resolve-locale";
@@ -16,8 +17,6 @@ export async function generateMetadata({
 
 const photo = "/images/profil.webp";
 const sectionClass = "px-gutter py-[clamp(56px,7vw,104px)]";
-const contactLinkClass =
-  "inline-flex min-h-11 items-center underline underline-offset-4 hover:decoration-2";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
@@ -88,7 +87,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <Paragraph>{home.contact.body}</Paragraph>
           <ul className="flex flex-wrap gap-x-7 gap-y-2">
             <li>
-              <a href={`mailto:${contact.email}`} className={contactLinkClass}>
+              <a href={`mailto:${contact.email}`} className={textLinkClass}>
                 {contact.email}
               </a>
             </li>
@@ -98,14 +97,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={contactLinkClass}
+                  className={textLinkClass}
                 >
                   {link.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href={cvHref(locale)} download className={contactLinkClass}>
+              <a href={cvHref(locale)} download className={textLinkClass}>
                 {ui.cv}
               </a>
             </li>

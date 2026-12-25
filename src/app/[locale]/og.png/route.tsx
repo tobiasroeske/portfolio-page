@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-/** Dark design tokens from globals.css; the image renderer has no CSS variables. */
+/** Colours of the former design, until #33 adapts the image; its renderer has no CSS variables. */
 const color = {
   bg: "#0b0c0f",
   fg: "#e8e9ed",

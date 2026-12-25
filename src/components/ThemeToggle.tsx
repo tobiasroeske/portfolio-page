@@ -49,6 +49,3 @@ export function ThemeToggle({
     </button>
   );
 }
-
-export const buttonClass =
-  "rounded-md border border-line bg-panel px-2.5 py-1 text-[13px] hover:border-accent";

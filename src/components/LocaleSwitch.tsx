@@ -15,21 +15,19 @@ export const opensElsewhere = (e: MouseEvent) =>
   e.metaKey || e.ctrlKey || e.shiftKey;
 
 /**
- * Anchor of the section being read. The address may be out of date after
- * scrolling, so it only counts while its section is in view or, as at the very
- * top, no other one is.
+ * Anchor of the home page section being read, whatever the address says after
+ * scrolling. At the very top and on all other pages the address counts.
  */
 function currentHash() {
-  const line = innerHeight / 4;
-  const { hash } = location;
   const sections = [...document.querySelectorAll("main > section")];
-  const linked = sections.find((s) => s.id && `#${s.id}` === hash);
-  if (linked) {
-    const { top, bottom } = linked.getBoundingClientRect();
-    if (top < innerHeight && bottom > line) return hash;
-  }
-  const read = sections.find((s) => s.getBoundingClientRect().bottom > line);
-  return read?.id ? `#${read.id}` : hash;
+  // The last section may be too short to reach the upper part of the screen.
+  const atEnd =
+    scrollY > 0 &&
+    scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const read = atEnd
+    ? sections.at(-1)
+    : sections.find((s) => s.getBoundingClientRect().bottom > innerHeight / 4);
+  return read?.id ? `#${read.id}` : location.hash;
 }
 
 /** Link props to the same page in the other locale, at the same section. */

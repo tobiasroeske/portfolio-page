@@ -173,22 +173,23 @@ test.describe("language switch", () => {
     ).toBeInViewport();
   });
 
-  test("keeps the section that was scrolled to", async ({ page }) => {
-    // An older anchor in the address does not count: the visitor has moved on.
-    await page.goto("/de#arbeit");
-    await page.locator("#weg h2").scrollIntoViewIfNeeded();
-    await page.evaluate(() =>
-      document.querySelector("#weg")!.scrollIntoView({ block: "start" }),
-    );
-    // By script: a real click would scroll to the header first.
-    await page
-      .getByRole("link", { name: "English" })
-      .evaluate((link: HTMLElement) => link.click());
-    await expect(page).toHaveURL(/\/en#weg$/);
-    await expect(
-      page.locator("#weg").getByRole("heading", { level: 2 }),
-    ).toBeInViewport();
-  });
+  for (const id of ["weg", "kontakt"]) {
+    test(`keeps the section that was scrolled to (${id})`, async ({ page }) => {
+      // An older anchor in the address does not count: the visitor has moved on.
+      await page.goto("/de#arbeit");
+      await page
+        .locator(`#${id}`)
+        .evaluate((section) => section.scrollIntoView());
+      // By script: a real click would scroll to the header first.
+      await page
+        .getByRole("link", { name: "English" })
+        .evaluate((link: HTMLElement) => link.click());
+      await expect(page).toHaveURL(new RegExp(`/en#${id}$`));
+      await expect(
+        page.locator(`#${id}`).getByRole("heading", { level: 2 }),
+      ).toBeInViewport();
+    });
+  }
 
   test("stays at the top without a section", async ({ page }) => {
     await page.goto("/de");

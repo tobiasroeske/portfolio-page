@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/routing";
+import { textLinkClass } from "./text-link";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const { name, ui, home } = getContent(locale);
@@ -12,12 +13,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <nav aria-label={ui.legalNav}>
         <ul className="flex flex-wrap gap-x-6">
           <li>
-            <Link href={`/${locale}/legal/imprint`} className={linkClass}>
+            <Link href={`/${locale}/legal/imprint`} className={textLinkClass}>
               {ui.imprint}
             </Link>
           </li>
           <li>
-            <Link href={`/${locale}/legal/privacy`} className={linkClass}>
+            <Link href={`/${locale}/legal/privacy`} className={textLinkClass}>
               {ui.privacy}
             </Link>
           </li>
@@ -26,6 +27,3 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     </footer>
   );
 }
-
-const linkClass =
-  "inline-flex min-h-11 items-center underline underline-offset-4 hover:decoration-2";
