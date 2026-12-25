@@ -57,7 +57,7 @@ describe("case study pages", () => {
 describe("getPageMetadata", () => {
   it("links itself, every locale and the default locale", () => {
     expect(getPageMetadata("en", "/ai-translator/case-study")).toMatchObject({
-      title: "AI Translator SME (Case study) – Tobias Roeske",
+      title: "AI Translator (Case study) – Tobias Roeske",
       alternates: {
         canonical: "/en/ai-translator/case-study",
         languages: {

@@ -1,10 +1,10 @@
 ## Problem
 
-Kleine und mittlere Unternehmen schreiben regelmässig Texte in mehreren Sprachen. Für ein Uni-Projekt über generative KI im Unternehmen habe ich einen Übersetzer gebaut, der günstig läuft und KI-Texte klar kennzeichnet.
+Kleine und mittlere Unternehmen schreiben regelmässig Texte in mehreren Sprachen. Für ein Uni-Projekt über generative KI habe ich ihnen einen Übersetzer gebaut, der wenig kostet und KI-Texte klar kennzeichnet.
 
 ## Meine Rolle
 
-Einzelprojekt: von der priorisierten Anforderungsliste über die Architektur bis zur fertigen Anwendung.
+Ein Einzelprojekt: von der priorisierten Anforderungsliste über die Architektur bis zur fertigen Anwendung.
 
 ## Stack
 
@@ -12,20 +12,20 @@ Einzelprojekt: von der priorisierten Anforderungsliste über die Architektur bis
 
 ## Entscheidungen
 
-### Austauschbares Sprachmodell
+### Den Absatz überarbeiten statt neu übersetzen
 
-In der Entwicklung läuft ein lokales Modell ohne API-Kosten, in Produktion Mistral mit Datenhaltung in der EU. Der Wechsel ist eine Einstellung, kein Umbau.
-
-### Sprache zuerst erkennen
-
-Ein kurzer, separater Aufruf prüft nur den Anfang des Textes. Eine nicht unterstützte Sprache fällt so auf, bevor die Übersetzung startet.
+Zu einem Absatz schreibt man einen Kommentar. Das Modell bekommt nur die aktuelle Übersetzung und diesen Kommentar, damit alles Übrige so bleibt. Den Ausgangstext bekommt es bewusst nicht: Absätze lassen sich nicht zuverlässig zuordnen, und beim falschen würde das Modell den falschen Abschnitt übersetzen.
 
 ### Die App kennzeichnet, nicht das Modell
 
-Dass ein Text von einer KI stammt, weiss die Anwendung sicher. Der Hinweis hängt deshalb nie von der Antwort des Modells ab.
+Dass ein Text von einer KI stammt, weiss die Anwendung sicher. Der Hinweis hängt deshalb nie davon ab, was das Modell antwortet.
+
+### Austauschbares Sprachmodell
+
+Beim Entwickeln läuft ein lokales Modell ohne API-Kosten, online übernimmt Mistral: günstig und mit Sitz in der EU. Der Wechsel ist eine Einstellung.
 
 ## Ergebnis
 
-Übersetzungen laufen live ein, einzelne Absätze lassen sich mit einem Kommentar neu übersetzen, und der Verlauf ist pro Person geschützt. Die Demo startet lokal mit einem Befehl.
+Übersetzungen laufen live ein, einzelne Absätze lassen sich überarbeiten, und jede Person sieht nur ihren eigenen Verlauf. Die lokale Demo startet mit einem Befehl, ohne Konto und ohne API-Schlüssel.
 
 <Links />

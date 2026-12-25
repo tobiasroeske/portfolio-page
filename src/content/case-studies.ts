@@ -6,6 +6,7 @@ import type { Nodes, Root, RootContent } from "mdast";
 import type { MDXContent } from "mdx/types";
 import type { Locale } from "@/i18n/routing";
 import { hasCaseStudy, type CaseStudySlug } from "./case-study-slugs";
+import { findEntry, type Entry } from "./entries";
 import { getContent } from "./index";
 import { blockIds } from "./schema";
 
@@ -123,6 +124,33 @@ export function parseCaseStudy(
 function readSource(locale: Locale, slug: CaseStudySlug) {
   const dir = path.join(process.cwd(), "src/content/case-studies");
   return readFileSync(path.join(dir, `${slug}.${locale}.mdx`), "utf8");
+}
+
+export type CaseStudyHead = {
+  title: string;
+  subtitle: string;
+  tags: string[];
+  links: Entry["links"];
+  /** The project on the stage, or the stage if the project has no tab there. */
+  backHref: string;
+};
+
+/** What stands above and inside the text; named like the project on the stage. */
+export function getCaseStudyHead(
+  locale: Locale,
+  slug: CaseStudySlug,
+): CaseStudyHead {
+  const entry = findEntry(locale, slug)!;
+  const staged = getContent(locale).home.stage.projects.find(
+    (p) => p.slug === slug,
+  );
+  return {
+    title: staged?.name ?? entry.title,
+    subtitle: staged?.title ?? entry.subtitle,
+    tags: entry.tags,
+    links: entry.links,
+    backHref: `/${locale}#${staged ? slug : "projekte"}`,
+  };
 }
 
 /** The case study of a project, or undefined if the project has none. */

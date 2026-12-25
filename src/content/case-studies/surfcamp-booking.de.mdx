@@ -1,10 +1,10 @@
 ## Problem
 
-Die Online-Surfschule meines Unternehmens Layback Surfcamp brauchte ein eigenes Buchungssystem. Buchungen, Zahlungen und Inhalte sollten in einem System zusammenlaufen.
+Wer bei Coach Michi ein Surfcoaching bucht, braucht einen freien Termin, eine Zahlung und eine Bestätigung. Und Michi muss Zeiten, Preise und Texte ändern können, ohne dafür jemanden anzurufen.
 
 ## Meine Rolle
 
-Auftraggeber, Entwickler und Betreiber in einer Person. Ich habe das System für mein eigenes Unternehmen gebaut und selbst betrieben.
+Ich habe ReSurf gebaut: die Buchungsseite, das Buchungsportal dahinter und die Mails dazwischen. Den Alltag führt Michi selbst.
 
 ## Stack
 
@@ -12,16 +12,20 @@ Auftraggeber, Entwickler und Betreiber in einer Person. Ich habe das System für
 
 ## Entscheidungen
 
-### Ein System statt mehrerer Werkzeuge
+### Website und Verwaltung in einer App
 
-Buchungen, Zahlungen und Inhalte laufen in einer Anwendung zusammen.
+Das CMS Payload läuft in derselben Next.js-App wie die Website. Michi pflegt Buchungen, Zeiten, Preise und die Texte in beiden Sprachen an einem Ort, und es gibt nur eine Anwendung zu betreiben.
 
-### Fertige Bausteine für Standardaufgaben
+### Ob ein Termin frei ist, prüft der Server nochmals
 
-Payload CMS verwaltet die Inhalte, PayPal wickelt Zahlungen ab, Supabase stellt die PostgreSQL-Datenbank.
+Das Formular zeigt nur freie Zeiten. Beim Speichern prüft der Server trotzdem, ob die Zeit inzwischen gebucht oder gesperrt ist. Zwischen Auswählen und Absenden kann nämlich jemand anderes schneller sein.
+
+### Das Datenbankschema ändert sich nur über Migrationen
+
+Der automatische Abgleich von Payload ist abgeschaltet. Lokal und in Produktion läuft dieselbe Migration. So kann ich jede Änderung nachlesen, bevor sie echte Buchungen trifft.
 
 ## Ergebnis
 
-Das System ist live im Einsatz.
+ReSurf ist live, auf Deutsch und Englisch. Bezahlt wird mit PayPal oder per Überweisung. Formular, Buchungsschnittstelle und freie Zeiten sind mit Tests abgesichert.
 
 <Links />

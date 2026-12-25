@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import { getContent } from "@/content";
-import { getCaseStudy } from "@/content/case-studies";
+import { getCaseStudy, getCaseStudyHead } from "@/content/case-studies";
 import { caseStudySlugs } from "@/content/case-study-slugs";
-import {
-  entryPath,
-  findEntry,
-  getEntries,
-  type Entry,
-} from "@/content/entries";
+import { entryPath, getEntries, type Entry } from "@/content/entries";
 import type { Content } from "@/content/schema";
 import { defaultLocale, locales, type Locale } from "@/i18n/routing";
 
@@ -62,10 +57,9 @@ export function getPages(locale: Locale): Page[] {
       };
     }),
     ...caseStudySlugs.map((slug): Page => {
-      const entry = findEntry(locale, slug)!;
       return {
         path: `/${slug}/case-study`,
-        title: `${entry.title} (${ui.caseStudy.label}) – ${name}`,
+        title: `${getCaseStudyHead(locale, slug).title} (${ui.caseStudy.label}) – ${name}`,
         description: getCaseStudy(locale, slug)!.summary,
         indexed: true,
       };

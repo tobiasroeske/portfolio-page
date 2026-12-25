@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/routing";
-import { getCaseStudy, parseCaseStudy } from "./case-studies";
+import { getCaseStudy, getCaseStudyHead, parseCaseStudy } from "./case-studies";
 import { caseStudySlugs } from "./case-study-slugs";
 import { findEntry, getEntries } from "./entries";
 import { getContent } from "./index";
@@ -68,6 +68,39 @@ describe("getCaseStudy", () => {
   it("returns undefined for entries without a case study", () => {
     expect(getCaseStudy("de", "llm-booking")).toBeUndefined();
     expect(getCaseStudy("de", "about")).toBeUndefined();
+  });
+});
+
+describe("getCaseStudyHead", () => {
+  it("carries the name and line of the stage and leads back to its tab", () => {
+    for (const locale of locales) {
+      const [resurf, , translator] = getContent(locale).home.stage.projects;
+      for (const project of [resurf!, translator!]) {
+        expect(getCaseStudyHead(locale, project.slug)).toMatchObject({
+          title: project.name,
+          subtitle: project.title,
+          backHref: `/${locale}#${project.slug}`,
+        });
+      }
+    }
+  });
+
+  it("links the live site of ReSurf and the code of the translator", () => {
+    expect(getCaseStudyHead("de", "surfcamp-booking").links).toEqual([
+      { label: "Live ansehen", href: "https://laybackresurf.com" },
+    ]);
+    expect(getCaseStudyHead("de", "ai-translator").links).toEqual([
+      {
+        label: "GitHub",
+        href: "https://github.com/tobiasroeske/ai-translator-kmu",
+      },
+    ]);
+  });
+
+  it("leads back to the stage if the project has no tab there", () => {
+    expect(getCaseStudyHead("en", "theming-feature").backHref).toBe(
+      "/en#projekte",
+    );
   });
 });
 

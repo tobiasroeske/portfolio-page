@@ -54,7 +54,7 @@ export const de: Content = {
     caseStudy: {
       label: "Case Study",
       open: "Case Study lesen",
-      back: "Zur Projektkarte",
+      back: "Zurück zum Projekt",
       blocks: {
         problem: "Problem",
         role: "Meine Rolle",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import { LocaleSwitch } from "./LocaleSwitch";
@@ -7,28 +8,44 @@ import { ThemeToggle } from "./ThemeToggle";
 const buttonClass =
   "bg-search inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[10px] px-3 text-[15px] max-sm:min-w-11 sm:px-4 hover:underline";
 
-/** Header of the home page. On a phone the navigation takes a row of its own. */
-export function SiteHeader({ locale }: { locale: Locale }) {
+/** Header of the home page and the case studies. On a phone the navigation takes a row of its own. */
+export function SiteHeader({
+  locale,
+  onHomePage = false,
+}: {
+  locale: Locale;
+  /** The section links then only scroll. */
+  onHomePage?: boolean;
+}) {
   const { name, ui, home } = getContent(locale);
+  const page = onHomePage ? "" : `/${locale}`;
   return (
     <header className="px-gutter flex flex-wrap items-center gap-x-2 gap-y-3 py-5 sm:gap-x-6">
-      <p className="mr-auto text-lg font-bold">{name}</p>
+      <p className="mr-auto text-lg font-bold">
+        {onHomePage ? (
+          name
+        ) : (
+          <Link href={`/${locale}`} className={linkClass}>
+            {name}
+          </Link>
+        )}
+      </p>
       <nav aria-label={home.nav.label} className="max-sm:order-last">
         <ul className="flex flex-wrap gap-x-6">
           <li>
-            <a href="#projekte" className={linkClass}>
+            <Link href={`${page}#projekte`} className={linkClass}>
               {home.nav.projects}
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#weg" className={linkClass}>
+            <Link href={`${page}#weg`} className={linkClass}>
               {home.nav.about}
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#kontakt" className={linkClass}>
+            <Link href={`${page}#kontakt`} className={linkClass}>
               {home.nav.contact}
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>

@@ -1,10 +1,10 @@
 ## Problem
 
-The online surf school of my company Layback Surfcamp needed its own booking system. Bookings, payments and content were meant to come together in one system.
+Booking a surf coaching session with coach Michi takes a free slot, a payment and a confirmation. And Michi needs to change times, prices and texts without having to call anyone.
 
 ## My role
 
-Client, developer and operator in one person. I built the system for my own company and ran it myself.
+I built ReSurf: the booking page, the booking portal behind it and the emails in between. Michi runs the day-to-day.
 
 ## Stack
 
@@ -12,16 +12,20 @@ Client, developer and operator in one person. I built the system for my own comp
 
 ## Decisions
 
-### One system instead of several tools
+### Website and admin in one app
 
-Bookings, payments and content come together in one application.
+The Payload CMS runs inside the same Next.js app as the website. Michi manages bookings, times, prices and the texts in both languages in one place, and there is only one application to run.
 
-### Ready-made parts for standard tasks
+### The server checks again that a slot is free
 
-Payload CMS manages the content, PayPal handles payments, Supabase provides the PostgreSQL database.
+The form only offers free times. When saving, the server still checks whether the slot has been booked or blocked in the meantime, because someone else can be faster between choosing and sending.
+
+### The database schema only changes through migrations
+
+Payload's automatic schema sync is switched off. The same migration runs locally and in production, so I can read every change before it touches real bookings.
 
 ## Outcome
 
-The system is live in production.
+ReSurf is live, in German and English. Customers pay with PayPal or by bank transfer. The form, the booking endpoint and the free slots are covered by tests.
 
 <Links />

@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} onHomePage />
       <main className="text-[17px] leading-[1.6]">
         <section className="px-gutter flex flex-wrap items-end gap-x-16 gap-y-8 pt-[clamp(32px,5vw,72px)] pb-10">
           <h1 className="min-w-0 flex-[2_1_520px] text-[clamp(40px,5.6vw,80px)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance">
