@@ -99,6 +99,20 @@ test.describe("events", () => {
     expect(await sent(page)).toEqual([via, cv]);
   });
 
+  test("nothing for tabs and demo on the stage", async ({ page }) => {
+    await page.goto("/de?via=test");
+    const via = ["application-link", { via: "test" }];
+    await expect.poll(() => sent(page)).toEqual([via]);
+    const stage = page.locator("#projekte");
+    for (const name of [/^Weiter mit/, "Weiter zur Zahlung", "Jetzt buchen"]) {
+      await stage.getByRole("button", { name }).click();
+    }
+    await expect(stage).toContainText("Gebucht für");
+    await stage.getByRole("tab", { name: "KI-Übersetzer" }).click();
+    await expect(page).toHaveURL(/#ai-translator$/);
+    expect(await sent(page)).toEqual([via]);
+  });
+
   test("CV download from launcher header and contact page", async ({
     page,
   }) => {

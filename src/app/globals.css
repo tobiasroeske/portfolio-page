@@ -80,6 +80,13 @@ body {
   }
 }
 
+/* Stage: a newly opened tab or demo step fades in, but nothing does on the first load. */
+@media (prefers-reduced-motion: no-preference) {
+  .appear {
+    animation: view-in 200ms ease-out;
+  }
+}
+
 /* Card ↔ case study: the title block moves, the rest uses the cross-fade above. */
 ::view-transition {
   pointer-events: none;

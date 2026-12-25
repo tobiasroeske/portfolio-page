@@ -50,6 +50,7 @@ test("/de shows the agreed texts in order", async ({ page }) => {
     }
   }
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+    "Buchen in drei Schritten.",
     agreed.arbeit[0]!,
     agreed.weg[0]!,
     agreed.kontakt[0]!,
@@ -75,7 +76,7 @@ for (const locale of locales) {
     const hrefs = await links.evaluateAll((all) =>
       all.map((a) => a.getAttribute("href")),
     );
-    expect(hrefs).toEqual(["#weg", "#kontakt"]);
+    expect(hrefs).toEqual(["#projekte", "#weg", "#kontakt"]);
     for (const [i, href] of hrefs.entries()) {
       await links.nth(i).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}${href}$`));
@@ -86,7 +87,7 @@ for (const locale of locales) {
   });
 
   test(`/${locale} sections can be linked directly`, async ({ page }) => {
-    for (const id of ["arbeit", "weg", "kontakt"]) {
+    for (const id of ["projekte", "arbeit", "weg", "kontakt"]) {
       await page.goto("about:blank");
       await page.goto(`/${locale}#${id}`);
       await expect(

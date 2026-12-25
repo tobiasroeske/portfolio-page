@@ -32,7 +32,9 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husk
 
 Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`; Case Studies als MDX (siehe unten). Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`) und `getCaseStudy(locale, slug)` (`src/content/case-studies.ts`), die beide validieren. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
 
-Die Texte der **Startseite** stehen in `home`, in der Reihenfolge der Abschnitte. Ihre Anker (`#arbeit`, `#weg`, `#kontakt`) sind in beiden Locales gleich. Die übrigen Seiten (Launcher, Route-Gruppe `(launcher)`) sind die frühere Struktur; sie bleiben bis #33 unter ihren Adressen erreichbar.
+Die Texte der **Startseite** stehen in `home`, in der Reihenfolge der Abschnitte. Ihre Anker (`#projekte`, `#arbeit`, `#weg`, `#kontakt`) sind in beiden Locales gleich. Die übrigen Seiten (Launcher, Route-Gruppe `(launcher)`) sind die frühere Struktur; sie bleiben bis #33 unter ihren Adressen erreichbar.
+
+Die **Bühne** (`home.stage`) zeigt drei Projekte als Reiter, in der Reihenfolge von `projects`. Der Slug ist zugleich der Hash, der den Reiter öffnet (`/de#llm-booking`). Texte und Beispieldaten der ReSurf-Demo stehen in `home.stage.booking`; Platzhalter wie `{when}` füllt die Demo, das Schema prüft, dass sie vorkommen. Eine Demo kommt in `src/app/[locale]/page.tsx` über `demos` zu ihrem Projekt. Demos rechnen nur mit Beispieldaten: kein Netzwerkzugriff, keine Analytics-Events.
 
 Farben für hell und dunkel sind Tokens in `src/app/globals.css`, je Zeile als `light-dark(hell, dunkel)`.
 

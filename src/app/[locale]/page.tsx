@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { BookingDemo } from "@/components/BookingDemo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Stage } from "@/components/Stage";
 import { textLinkClass } from "@/components/text-link";
 import { getContent } from "@/content";
 import { cvHref } from "@/content/cv";
@@ -21,13 +23,13 @@ const sectionClass = "px-gutter py-[clamp(56px,7vw,104px)]";
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
   const { home, contact, ui } = getContent(locale);
-  const { hero, work, journey } = home;
+  const { hero, stage, work, journey } = home;
 
   return (
     <>
       <SiteHeader locale={locale} />
       <main className="text-[17px] leading-[1.6]">
-        <section className="px-gutter flex flex-wrap items-end gap-x-16 gap-y-8 pt-[clamp(32px,5vw,72px)] pb-[clamp(56px,8vw,112px)]">
+        <section className="px-gutter flex flex-wrap items-end gap-x-16 gap-y-8 pt-[clamp(32px,5vw,72px)] pb-10">
           <h1 className="min-w-0 flex-[2_1_520px] text-[clamp(40px,5.6vw,80px)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance">
             <KeepHyphenated text={hero.title} />
           </h1>
@@ -42,6 +44,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             />
             <Paragraph>{hero.body}</Paragraph>
           </div>
+        </section>
+
+        <section
+          id="projekte"
+          aria-label={home.nav.projects}
+          className="px-gutter pb-[clamp(56px,8vw,112px)]"
+        >
+          <Stage
+            label={home.nav.projects}
+            projects={stage.projects}
+            demos={{
+              "surfcamp-booking": <BookingDemo texts={stage.booking} />,
+            }}
+          />
         </section>
 
         <section id="arbeit" className={`bg-work ${sectionClass}`}>

@@ -27,7 +27,10 @@ function currentHash() {
   const read = atEnd
     ? sections.at(-1)
     : sections.find((s) => s.getBoundingClientRect().bottom > innerHeight / 4);
-  return read?.id ? `#${read.id}` : location.hash;
+  // On the stage the open project says more than the section around it.
+  const openTab = read?.querySelector("[role=tab][aria-selected=true]");
+  const id = openTab?.id || read?.id;
+  return id ? `#${id}` : location.hash;
 }
 
 /** Link props to the same page in the other locale, at the same section. */

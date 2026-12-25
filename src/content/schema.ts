@@ -51,6 +51,41 @@ const legalPage = z.object({
   sections: z.array(z.object({ title: text, body: texts.min(1) })).min(1),
 });
 
+/** A text with gaps such as "{when}" that the page fills in. */
+const template = (...gaps: string[]) =>
+  text.refine((t) => gaps.every((gap) => t.includes(`{${gap}}`)), {
+    message: `Must contain ${gaps.map((gap) => `{${gap}}`).join(", ")}`,
+  });
+
+const stageProject = <Slug extends string>(slug: Slug) =>
+  z.object({
+    slug: z.literal(slug),
+    name: text,
+    title: text,
+    body: texts.min(1),
+  });
+
+const choice = z.object({ label: text, options: texts.min(2) });
+
+/** Sample data and texts of the ReSurf demo, one block per step. */
+const bookingDemo = z.object({
+  title: text,
+  hint: text,
+  progress: template("step"),
+  finished: text,
+  back: text,
+  when: template("day", "time"),
+  slot: z.object({ day: choice, time: choice, next: template("when") }),
+  details: z.object({ level: choice, goal: text, goalValue: text, next: text }),
+  payment: z.object({
+    item: text,
+    price: text,
+    method: choice,
+    next: text,
+  }),
+  done: z.object({ title: template("when"), body: text, restart: text }),
+});
+
 const reservedSlugs = ["about", "education", "skills", "contact", "legal"];
 
 export const contentSchema = z
@@ -121,8 +156,21 @@ export const contentSchema = z
     }),
     /** Sections of the home page, in display order. */
     home: z.object({
-      nav: z.object({ label: text, about: text, contact: text }),
+      nav: z.object({
+        label: text,
+        projects: text,
+        about: text,
+        contact: text,
+      }),
       hero: z.object({ title: text, body: text, photoAlt: text }),
+      stage: z.object({
+        projects: z.tuple([
+          stageProject("surfcamp-booking"),
+          stageProject("llm-booking"),
+          stageProject("ai-translator"),
+        ]),
+        booking: bookingDemo,
+      }),
       work: z.object({ title: text, body: texts.min(1), stack: text }),
       journey: z.object({ title: text, body: texts.min(1) }),
       contact: z.object({ title: text, body: text }),
@@ -216,3 +264,5 @@ export const contentSchema = z
 export type Content = z.output<typeof contentSchema>;
 export type Station = z.infer<typeof station>;
 export type Project = z.output<typeof project>;
+export type StageProject = Content["home"]["stage"]["projects"][number];
+export type BookingTexts = z.output<typeof bookingDemo>;
