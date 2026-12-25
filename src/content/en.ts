@@ -152,6 +152,41 @@ export const en: Content = {
           restart: "Start over",
         },
       },
+      translator: {
+        title: "German → English",
+        replay: "Play again",
+        sourceLang: "de",
+        targetLang: "en",
+        paragraphs: [
+          {
+            source:
+              "Hallo Frau Keller, vielen Dank für die schnelle Rückmeldung.",
+            versions: [
+              "Hello Ms Keller, thank you for getting back to me so quickly.",
+              "Hi Ms Keller, thanks for the quick reply.",
+            ],
+          },
+          {
+            source:
+              "Den Liefertermin können wir leider erst nächste Woche bestätigen.",
+            versions: [
+              "Unfortunately, we can only confirm the delivery date next week.",
+              "I'm afraid we won't be able to confirm the delivery date until next week.",
+            ],
+          },
+          {
+            source: "Wir melden uns, sobald wir mehr wissen.",
+            versions: [
+              "We will get in touch as soon as we know more.",
+              "We'll let you know as soon as we hear more.",
+            ],
+          },
+        ],
+        redo: "Redo",
+        redoLabel: "Redo the translation of paragraph {number}",
+        disclosure: "AI-generated. Please check before sending.",
+        hint: "Demo with sample texts. Nothing is sent to an AI.",
+      },
     },
     work: {
       title: "The next change should be easy too.",

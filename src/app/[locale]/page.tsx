@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Stage } from "@/components/Stage";
 import { textLinkClass } from "@/components/text-link";
+import { TranslatorDemo } from "@/components/TranslatorDemo";
 import { getContent } from "@/content";
 import { cvHref } from "@/content/cv";
 import { resolveLocale } from "@/i18n/resolve-locale";
@@ -56,6 +57,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             projects={stage.projects}
             demos={{
               "surfcamp-booking": <BookingDemo texts={stage.booking} />,
+              "ai-translator": <TranslatorDemo texts={stage.translator} />,
             }}
           />
         </section>

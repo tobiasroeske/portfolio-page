@@ -56,6 +56,23 @@ describe("stage", () => {
     c.home.stage.booking.done.title = "Gebucht.";
     expect(contentSchema.safeParse(c).success).toBe(false);
   });
+
+  it("has three paragraphs to translate and another version for each", () => {
+    for (const locale of locales) {
+      const { paragraphs } = getContent(locale).home.stage.translator;
+      expect(paragraphs).toHaveLength(3);
+      for (const { versions } of paragraphs) {
+        expect(new Set(versions).size).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("rejects a translation whose other version is the same", () => {
+    const c = structuredClone(getContent("de"));
+    const [paragraph] = c.home.stage.translator.paragraphs;
+    paragraph.versions = [paragraph.versions[0]!, paragraph.versions[0]!];
+    expect(contentSchema.safeParse(c).success).toBe(false);
+  });
 });
 
 describe("timeline", () => {

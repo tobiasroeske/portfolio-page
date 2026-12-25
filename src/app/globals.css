@@ -85,6 +85,10 @@ body {
   .appear {
     animation: view-in 200ms ease-out;
   }
+  /* A word of the translator demo; the delay is set per word. */
+  .stream {
+    animation: view-in 120ms ease-out backwards;
+  }
 }
 
 /* Card ↔ case study: the title block moves, the rest uses the cross-fade above. */

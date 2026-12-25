@@ -1,23 +1,20 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  buttonClass,
+  DemoFrame,
+  fill,
+  labelClass,
+  secondaryClass,
+} from "@/components/DemoFrame";
 import type { BookingTexts } from "@/content/schema";
 
 type Step = "slot" | "details" | "payment" | "done";
 
 const stepNumber = { slot: 1, details: 2, payment: 3 };
 
-/** Fills the gaps of a text such as "Weiter mit {when}". */
-const fill = (template: string, values: Record<string, string | number>) =>
-  template.replace(/\{(\w+)\}/g, (gap, key: string) =>
-    String(values[key] ?? gap),
-  );
-
-const buttonClass =
-  "min-h-11 cursor-pointer rounded-[10px] px-4 text-[15px] hover:underline";
 const primaryClass = `${buttonClass} bg-accent text-on-accent font-semibold`;
-const secondaryClass = `${buttonClass} bg-field`;
-const labelClass = "text-mute text-sm";
 
 /** Booking a video analysis on ReSurf, with sample data and nothing sent. */
 export function BookingDemo({ texts }: { texts: BookingTexts }) {
@@ -53,112 +50,109 @@ export function BookingDemo({ texts }: { texts: BookingTexts }) {
       : fill(texts.progress, { step: stepNumber[step] });
 
   return (
-    <div className="bg-frame flex min-w-0 flex-[1.7_1_480px] flex-col justify-center rounded-2xl p-[clamp(10px,1.6vw,20px)]">
-      <div className="bg-panel flex min-h-[430px] flex-col gap-[18px] rounded-[20px] p-[clamp(18px,2.4vw,32px)]">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-lg font-bold">{texts.title}</h3>
-          <p className={labelClass}>{progress}</p>
-        </div>
-        <div
-          key={step}
-          ref={stepRef}
-          role="group"
-          aria-label={progress}
-          aria-describedby={step === "done" ? `${id}-done` : undefined}
-          tabIndex={-1}
-          className={`flex flex-1 flex-col ${moved ? "appear" : ""}`}
-        >
-          {step === "slot" && (
-            <StepForm
-              next={fill(texts.slot.next, { when })}
-              onNext={() => goTo("details")}
-            >
-              <Choice
-                {...texts.slot.day}
-                value={booking.day}
-                onChange={set("day")}
+    <DemoFrame
+      title={texts.title}
+      aside={<p className={labelClass}>{progress}</p>}
+    >
+      <div
+        key={step}
+        ref={stepRef}
+        role="group"
+        aria-label={progress}
+        aria-describedby={step === "done" ? `${id}-done` : undefined}
+        tabIndex={-1}
+        className={`flex flex-1 flex-col ${moved ? "appear" : ""}`}
+      >
+        {step === "slot" && (
+          <StepForm
+            next={fill(texts.slot.next, { when })}
+            onNext={() => goTo("details")}
+          >
+            <Choice
+              {...texts.slot.day}
+              value={booking.day}
+              onChange={set("day")}
+            />
+            <Choice
+              {...texts.slot.time}
+              value={booking.time}
+              onChange={set("time")}
+            />
+          </StepForm>
+        )}
+        {step === "details" && (
+          <StepForm
+            back={{ label: texts.back, onClick: () => goTo("slot") }}
+            next={texts.details.next}
+            onNext={() => goTo("payment")}
+          >
+            <Choice
+              {...texts.details.level}
+              value={booking.level}
+              onChange={set("level")}
+            />
+            <div className="flex flex-col gap-[18px]">
+              <label htmlFor={`${id}-goal`} className={labelClass}>
+                {texts.details.goal}
+              </label>
+              <input
+                id={`${id}-goal`}
+                value={booking.goal}
+                onChange={(e) => set("goal")(e.target.value)}
+                autoComplete="off"
+                className="border-line bg-panel min-h-11 w-full rounded-[10px] border px-3.5 text-base"
               />
-              <Choice
-                {...texts.slot.time}
-                value={booking.time}
-                onChange={set("time")}
-              />
-            </StepForm>
-          )}
-          {step === "details" && (
-            <StepForm
-              back={{ label: texts.back, onClick: () => goTo("slot") }}
-              next={texts.details.next}
-              onNext={() => goTo("payment")}
-            >
-              <Choice
-                {...texts.details.level}
-                value={booking.level}
-                onChange={set("level")}
-              />
-              <div className="flex flex-col gap-[18px]">
-                <label htmlFor={`${id}-goal`} className={labelClass}>
-                  {texts.details.goal}
-                </label>
-                <input
-                  id={`${id}-goal`}
-                  value={booking.goal}
-                  onChange={(e) => set("goal")(e.target.value)}
-                  autoComplete="off"
-                  className="border-line bg-panel min-h-11 w-full rounded-[10px] border px-3.5 text-base"
-                />
-              </div>
-            </StepForm>
-          )}
-          {step === "payment" && (
-            <StepForm
-              back={{ label: texts.back, onClick: () => goTo("details") }}
-              next={texts.payment.next}
-              onNext={() => goTo("done")}
-            >
-              <div className="border-line flex justify-between gap-4 border-b pb-4">
-                <p>
-                  {texts.payment.item}
-                  <span className="text-mute block">{when}</span>
-                </p>
-                <p className="text-2xl font-bold whitespace-nowrap">
-                  {texts.payment.price}
-                </p>
-              </div>
-              <Choice
-                {...texts.payment.method}
-                value={booking.method}
-                onChange={set("method")}
-              />
-            </StepForm>
-          )}
-          {step === "done" && (
-            <div className="flex flex-1 flex-col gap-[18px]">
-              <p
-                id={`${id}-done`}
-                className="text-[32px] leading-[1.1] font-bold"
-              >
-                {fill(texts.done.title, { when })}
-              </p>
-              <p>{texts.done.body}</p>
-              <div className="mt-auto">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setBooking(initial);
-                    goTo("slot");
-                  }}
-                  className={secondaryClass}
-                >
-                  {texts.done.restart}
-                </button>
-              </div>
             </div>
-          )}
-        </div>
-        <p className={labelClass}>{texts.hint}</p>
+          </StepForm>
+        )}
+        {step === "payment" && (
+          <StepForm
+            back={{ label: texts.back, onClick: () => goTo("details") }}
+            next={texts.payment.next}
+            onNext={() => goTo("done")}
+          >
+            <div className="border-line flex justify-between gap-4 border-b pb-4">
+              <p>
+                {texts.payment.item}
+                <span className="text-mute block">{when}</span>
+              </p>
+              <p className="text-2xl font-bold whitespace-nowrap">
+                {texts.payment.price}
+              </p>
+            </div>
+            <Choice
+              {...texts.payment.method}
+              value={booking.method}
+              onChange={set("method")}
+            />
+          </StepForm>
+        )}
+        {step === "done" && (
+          <div className="flex flex-1 flex-col gap-[18px]">
+            <p
+              id={`${id}-done`}
+              className="text-[32px] leading-[1.1] font-bold"
+            >
+              {fill(texts.done.title, { when })}
+            </p>
+            <p>{texts.done.body}</p>
+            <div className="mt-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  setBooking(initial);
+                  goTo("slot");
+                }}
+                className={secondaryClass}
+              >
+                {texts.done.restart}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
-    </div>
+      <p className={labelClass}>{texts.hint}</p>
+    </DemoFrame>
   );
 }
 

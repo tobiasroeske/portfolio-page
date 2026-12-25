@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { locales } from "../src/i18n/routing";
 
 const stage = (page: Page) => page.locator("section#projekte");
@@ -278,6 +278,177 @@ test.describe("ReSurf booking", () => {
   });
 });
 
+test.describe("AI translator", () => {
+  const sources = [
+    "Hallo Frau Keller, vielen Dank für die schnelle Rückmeldung.",
+    "Den Liefertermin können wir leider erst nächste Woche bestätigen.",
+    "Wir melden uns, sobald wir mehr wissen.",
+  ];
+  const first = [
+    "Hello Ms Keller, thank you for getting back to me so quickly.",
+    "Unfortunately, we can only confirm the delivery date next week.",
+    "We will get in touch as soon as we know more.",
+  ];
+  const second = [
+    "Hi Ms Keller, thanks for the quick reply.",
+    "I'm afraid we won't be able to confirm the delivery date until next week.",
+    "We'll let you know as soon as we hear more.",
+  ];
+  const paragraphs = (page: Page) => panel(page).getByRole("listitem");
+  const redo = (page: Page, n: number) =>
+    panel(page).getByRole("button", { name: `Absatz ${n} neu übersetzen` });
+  const replay = (page: Page) =>
+    panel(page).getByRole("button", { name: "Nochmal abspielen" });
+
+  /** What screen readers get: each translation once and complete. */
+  async function expectTranslations(page: Page, texts: string[]) {
+    await expect(paragraphs(page)).toHaveCount(3);
+    for (const [i, text] of texts.entries()) {
+      await expect(paragraphs(page).nth(i)).toMatchAriaSnapshot(`
+        - listitem:
+          - paragraph: ${JSON.stringify(sources[i])}
+          - paragraph: ${JSON.stringify(text)}
+          - button "Absatz ${i + 1} neu übersetzen"
+      `);
+    }
+  }
+
+  /**
+   * Words still streaming in, in the order in which they appear. With a button,
+   * right after a click on it, before the first word is through.
+   */
+  const streaming = async (page: Page, button?: Locator) =>
+    stage(page).evaluate(
+      async (section, el) => {
+        if (el) {
+          (el as HTMLElement).click();
+          await new Promise(requestAnimationFrame);
+        }
+        return section
+          .getAnimations({ subtree: true })
+          .map((a) => ({
+            target: (a.effect as KeyframeEffect).target as HTMLElement,
+            delay: a.effect!.getTiming().delay!,
+          }))
+          .filter(({ target }) => "word" in target.dataset)
+          .sort((a, b) => a.delay - b.delay)
+          .map(({ target }) => target.textContent)
+          .join(" ");
+      },
+      button ? await button.elementHandle() : null,
+    );
+
+  /** Waits for the end of the streaming, then checks what is to be seen. */
+  async function expectSeen(page: Page, texts: string[]) {
+    await expect.poll(() => streaming(page)).toBe("");
+    const seen = await paragraphs(page).evaluateAll((items) =>
+      items.map((item) =>
+        [...item.querySelectorAll<HTMLElement>("[data-word]")]
+          .filter((w) =>
+            w.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }),
+          )
+          .map((w) => w.textContent)
+          .join(" "),
+      ),
+    );
+    expect(seen).toEqual(texts);
+  }
+
+  test("streams in paragraph by paragraph, on every opening and on replay", async ({
+    page,
+  }) => {
+    await page.goto("/de");
+    expect(await streaming(page, tab(page, "KI-Übersetzer"))).toBe(
+      first.join(" "),
+    );
+    // The finished text is there from the start for screen readers.
+    await expectTranslations(page, first);
+    await expectSeen(page, first);
+
+    expect(await streaming(page, replay(page))).toBe(first.join(" "));
+    await expectSeen(page, first);
+
+    // One by one again, also after a paragraph has streamed in on its own.
+    await redo(page, 3).click();
+    await expectSeen(page, [first[0]!, first[1]!, second[2]!]);
+    await tab(page, "ReSurf").click();
+    expect(await streaming(page, tab(page, "KI-Übersetzer"))).toBe(
+      [first[0], first[1], second[2]].join(" "),
+    );
+  });
+
+  test("redoes only the chosen paragraph, without network", async ({
+    page,
+  }) => {
+    await page.goto("/de#ai-translator", { waitUntil: "networkidle" });
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(request.url()));
+    await expectSeen(page, first);
+
+    expect(await streaming(page, redo(page, 2))).toBe(second[1]);
+    await expectTranslations(page, [first[0]!, second[1]!, first[2]!]);
+    await expectSeen(page, [first[0]!, second[1]!, first[2]!]);
+
+    // By keyboard, too, and the focus stays on the button.
+    await redo(page, 1).focus();
+    await page.keyboard.press("Enter");
+    await expect(redo(page, 1)).toBeFocused();
+    await redo(page, 3).click();
+    await expectSeen(page, second);
+    await redo(page, 2).click();
+    await expectSeen(page, [second[0]!, first[1]!, second[2]!]);
+    expect(requests).toEqual([]);
+  });
+
+  for (const width of [320, 1280]) {
+    test(`nothing jumps and the AI note stays visible (${width}px)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/de");
+      await tab(page, "KI-Übersetzer").click();
+      const note = panel(page).getByText(
+        "KI-generiert. Bitte vor dem Verschicken prüfen.",
+      );
+      const layout = async () => {
+        await expect(note).toBeVisible();
+        return panel(page).evaluate((el) =>
+          [...el.querySelectorAll("li, button, p:not([aria-hidden])")].map(
+            (part) => {
+              const { x, y, width, height } = part.getBoundingClientRect();
+              const top = el.getBoundingClientRect().y;
+              return [x, y - top, width, height].map(Math.round);
+            },
+          ),
+        );
+      };
+      const start = await layout();
+      await expectSeen(page, first);
+      expect(await layout()).toEqual(start);
+      for (const n of [1, 2, 3]) {
+        await redo(page, n).click();
+        expect(await layout()).toEqual(start);
+      }
+      await expectSeen(page, second);
+      expect(await layout()).toEqual(start);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    });
+  }
+
+  test("with reduced motion the finished text is there at once", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/de");
+    expect(await streaming(page, tab(page, "KI-Übersetzer"))).toBe("");
+    expect(await streaming(page, redo(page, 1))).toBe("");
+    await expectSeen(page, [second[0]!, first[1]!, first[2]!]);
+    expect(await streaming(page, replay(page))).toBe("");
+  });
+});
+
 for (const reducedMotion of ["reduce", "no-preference"] as const) {
   test(`states appear ${reducedMotion === "reduce" ? "at once with reduced motion" : "with a fade"}`, async ({
     page,
@@ -337,6 +508,20 @@ for (const locale of locales) {
           .analyze();
         expect(results.violations).toEqual([]);
       }
+    });
+
+    test(`/${locale} the translator is free of a11y violations on a phone (${colorScheme})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/${locale}#ai-translator`);
+      await expect(panel(page).getByRole("button")).toHaveCount(4);
+      await panel(page).getByRole("button").last().click();
+      const results = await new AxeBuilder({ page })
+        .include("#projekte")
+        .analyze();
+      expect(results.violations).toEqual([]);
     });
 
     test(`/${locale} every booking step is free of a11y violations (${colorScheme})`, async ({
