@@ -19,10 +19,13 @@ export function Stage({
   label,
   projects,
   demos,
+  links,
 }: {
   label: string;
   projects: readonly [StageProject, ...StageProject[]];
   demos: Partial<Record<Slug, ReactNode>>;
+  /** Below the text of a project, e.g. the way to its case study. */
+  links: Partial<Record<Slug, ReactNode>>;
 }) {
   const [open, setOpen] = useState<Slug>(projects[0].slug);
   const [switched, setSwitched] = useState(false);
@@ -104,6 +107,7 @@ export function Stage({
                   {text}
                 </p>
               ))}
+              {links[slug]}
             </div>
             <PanelOpenContext value={slug === open}>
               {demos[slug]}

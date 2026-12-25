@@ -18,7 +18,7 @@ import {
 import type { Content } from "@/content/schema";
 import type { Locale } from "@/i18n/routing";
 import { opensElsewhere, useLocaleSwitch } from "./LocaleSwitch";
-import { useCopy } from "./palette-actions";
+import { useCopy } from "./use-copy";
 import { PALETTE_ID, openPalette } from "./palette-dialog";
 import { toggleTheme } from "./ThemeToggle";
 
@@ -34,6 +34,13 @@ let pendingFocus: string | null = null;
 const focusAfterNavigation = (selector: string) => {
   pendingFocus = selector;
 };
+
+/** How to find an element again that can take the focus, if at all. */
+function selectorOf(element: Element | null): string | undefined {
+  if (element?.id) return `[id="${element.id}"]`;
+  const opener = `[aria-controls=${PALETTE_ID}]`;
+  return element?.matches(opener) ? opener : undefined;
+}
 
 const focus = (selector: string) =>
   document.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
@@ -182,7 +189,9 @@ export function CommandPalette({
               used();
               if (!opensElsewhere(e)) {
                 close();
-                focusAfterNavigation(`[aria-controls=${PALETTE_ID}]`);
+                // The page is built anew; go back to the same place on it.
+                const back = selectorOf(document.activeElement);
+                if (back) focusAfterNavigation(back);
               }
               localeSwitch.onClick(e);
             }}
@@ -231,6 +240,11 @@ export function CommandPalette({
       id={PALETTE_ID}
       aria-label={labels.dialog}
       onKeyDown={onKeyDown}
+      // The arrow keys belong to the search field, so a click must not take
+      // the focus from it.
+      onMouseDown={(e) => {
+        if (!(e.target instanceof HTMLInputElement)) e.preventDefault();
+      }}
       // A click on the backdrop hits the dialog itself.
       onClick={(e) => e.target === e.currentTarget && close()}
       onClose={() => {
@@ -272,13 +286,15 @@ export function CommandPalette({
           {labels.close}
         </button>
       </div>
+      {/* Two regions: with one, the hits would be announced again after copying. */}
       <p role="status" className="sr-only">
-        {copyResult
-          ? `${labels.copyEmail}: ${copyResult}`
-          : query.trim() &&
-            (items.length
-              ? `${labels.results}: ${items.length}`
-              : labels.noResults)}
+        {query.trim() &&
+          (items.length
+            ? `${labels.results}: ${items.length}`
+            : labels.noResults)}
+      </p>
+      <p role="status" className="sr-only">
+        {copyResult && `${labels.copyEmail}: ${copyResult}`}
       </p>
       <div
         role="listbox"

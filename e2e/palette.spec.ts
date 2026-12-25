@@ -9,7 +9,8 @@ const option = (page: Page, name: string | RegExp) =>
   dialog(page).getByRole("option", { name });
 const selected = (page: Page) =>
   dialog(page).getByRole("option", { selected: true });
-const status = (page: Page) => dialog(page).getByRole("status");
+const status = (page: Page) => dialog(page).getByRole("status").first();
+const copyStatus = (page: Page) => dialog(page).getByRole("status").last();
 const opener = (page: Page) =>
   page.getByRole("banner").getByRole("button", { name: /^(Suchen|Search)$/ });
 const tab = (page: Page, name: string) => page.getByRole("tab", { name });
@@ -199,12 +200,38 @@ test("switches the language on the same page, at the same project", async ({
   page,
 }) => {
   await page.goto("/de#llm-booking");
-  await openByKeys(page);
+  await openByButton(page);
   await choose(page, "sprache");
   await expect(page).toHaveURL(/\/en#llm-booking$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(dialog(page)).toBeHidden();
   await expect(opener(page)).toBeFocused();
+});
+
+test("after a language switch the focus is where it was", async ({ page }) => {
+  await page.goto("/de");
+  await expect(async () => {
+    await tab(page, "Layback Booking").click();
+    await expect(tab(page, "Layback Booking")).toBeFocused({ timeout: 250 });
+  }).toPass();
+  await openByKeys(page);
+  await choose(page, "sprache");
+  await expect(page).toHaveURL(/\/en#llm-booking$/);
+  await expect(tab(page, "Layback Booking")).toBeFocused();
+});
+
+test("the arrow keys still work after a click into the palette", async ({
+  page,
+}) => {
+  await page.goto("/de");
+  await openByKeys(page);
+  await option(page, /^Theme wechseln/).click();
+  await dialog(page)
+    .getByRole("listbox")
+    .click({ position: { x: 2, y: 2 } });
+  await expect(search(page)).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(selected(page)).toHaveText(/^E-Mail kopieren/);
 });
 
 test("switches the theme and stays open", async ({ page }) => {
@@ -223,7 +250,7 @@ test("copies the email address and says so", async ({ page, context }) => {
   await page.goto("/de");
   await openByKeys(page);
   await choose(page, "kopieren");
-  await expect(status(page)).toHaveText("E-Mail kopieren: kopiert");
+  await expect(copyStatus(page)).toHaveText("E-Mail kopieren: kopiert");
   await expect(option(page, /E-Mail kopieren/)).toContainText("kopiert");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     getContent("de").contact.email,
@@ -237,7 +264,7 @@ test("says so when the email address cannot be copied", async ({ page }) => {
   await page.goto("/de");
   await openByKeys(page);
   await choose(page, "kopieren");
-  await expect(status(page)).toContainText("nicht möglich");
+  await expect(copyStatus(page)).toContainText("nicht möglich");
 });
 
 for (const locale of locales) {
