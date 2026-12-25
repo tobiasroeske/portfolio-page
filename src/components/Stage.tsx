@@ -77,7 +77,7 @@ export function Stage({
             aria-controls={`${slug}-panel`}
             tabIndex={slug === open ? 0 : -1}
             onClick={() => select(slug)}
-            className="aria-selected:bg-panel min-h-13 cursor-pointer rounded-t-xl px-[clamp(5px,7vw-17.5px,22px)] text-[clamp(13px,3.6vw,17px)] font-semibold whitespace-nowrap not-aria-selected:hover:underline"
+            className="aria-selected:bg-panel min-h-13 cursor-pointer rounded-t-xl px-[clamp(5px,7vw-17.5px,22px)] text-[clamp(13px,3.6vw,17px)] font-semibold whitespace-nowrap not-aria-selected:hover:underline forced-colors:aria-selected:border-2"
           >
             {name}
           </button>

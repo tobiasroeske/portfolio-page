@@ -57,9 +57,9 @@ const template = (...gaps: string[]) =>
     message: `Must contain ${gaps.map((gap) => `{${gap}}`).join(", ")}`,
   });
 
-const stageProject = <Slug extends string>(slug: Slug) =>
+const stageProject = <Slug extends string>(id: Slug) =>
   z.object({
-    slug: z.literal(slug),
+    slug: z.literal(id),
     name: text,
     title: text,
     body: texts.min(1),
