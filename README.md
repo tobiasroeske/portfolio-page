@@ -32,6 +32,10 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husk
 
 Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`; Case Studies als MDX (siehe unten). Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`) und `getCaseStudy(locale, slug)` (`src/content/case-studies.ts`), die beide validieren. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
 
+Die Texte der **Startseite** stehen in `home`, in der Reihenfolge der Abschnitte. Ihre Anker (`#arbeit`, `#weg`, `#kontakt`) sind in beiden Locales gleich. Die übrigen Seiten (Launcher, Route-Gruppe `(launcher)`) sind die frühere Struktur; sie bleiben bis #33 unter ihren Adressen erreichbar.
+
+Farben für hell und dunkel sind Tokens in `src/app/globals.css`, je Zeile als `light-dark(hell, dunkel)`.
+
 Skills stehen mit `id` und Name in `skills.categories`. Stationen und Projekte referenzieren sie über `skills: ["react", …]`; die Gegenrichtung (Skill → Stationen/Projekte) leitet `src/content/skills.ts` ab. Technologien, die nur auf der Projektkarte stehen sollen, kommen in `otherTech`.
 
 Die **Command Palette** (Suchfeld und Aktionen in der Launcher-Liste) leitet `src/content/palette.ts` aus denselben Inhalten ab: Neue Stationen, Projekte und Case Studies sind automatisch auffindbar. Beschriftungen und zusätzliche Suchwörter stehen in `ui.palette`.
@@ -57,7 +61,7 @@ Umami (ohne Cookies) läuft nur, wenn beim Build `NEXT_PUBLIC_UMAMI_WEBSITE_ID` 
 | Event              | Wann                                                          | Daten    |
 | ------------------ | ------------------------------------------------------------- | -------- |
 | `application-link` | Seite über einen Bewerbungslink geöffnet, einmal pro Laden    | `via`    |
-| `cv-download`      | CV heruntergeladen (Kopfleiste, Liste oder Kontakt)           | `file`   |
+| `cv-download`      | CV heruntergeladen (Startseite oder Launcher)                 | `file`   |
 | `case-study-open`  | Case Study geöffnet, je Case Study einmal pro Laden           | `slug`   |
 | `palette-use`      | Suchtreffer geöffnet oder Aktion ausgeführt, ohne Suchbegriff | `target` |
 

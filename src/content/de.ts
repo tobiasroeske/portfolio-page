@@ -66,6 +66,38 @@ export const de: Content = {
       contact: "Kontakt",
     },
   },
+  home: {
+    nav: { label: "Abschnitte", about: "Über mich", contact: "Kontakt" },
+    hero: {
+      title:
+        "Ich baue Web-Apps, die man auch in zwei Jahren noch gern anfasst.",
+      body: "Ich bin Tobias, Fullstack-Entwickler in der Zentralschweiz. Ich arbeite vor allem mit React und TypeScript, und mir ist wichtig, dass Code verständlich bleibt, wenn das Projekt wächst.",
+      photoAlt:
+        "Tobias lächelt in die Kamera, Jeanshemd vor blauem Hintergrund",
+    },
+    work: {
+      title: "Die nächste Änderung soll auch noch leicht sein.",
+      body: [
+        "Schnell sein ist gut. Noch besser ist es, wenn die nächste Änderung auch schnell geht. Darum schreibe ich Tests und baue Module, die viel erledigen und nach aussen wenig verlangen. Die Komplexität bleibt drinnen, die Schnittstelle bleibt einfach.",
+        "Am meisten gelernt habe ich bei Umbauten: ein altes Modul so umbauen, dass man es wieder ändern kann, ohne alles drumherum zu verstehen. Oder zwei Systeme verbinden, die möglichst wenig voneinander wissen.",
+        "Und ich lerne weiter, gerade vor allem, wie KI beim Entwickeln wirklich hilft und wo man ihr besser auf die Finger schaut.",
+      ],
+      stack:
+        "Stack: React, Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Playwright, Vitest, Docker",
+    },
+    journey: {
+      title: "Vom Surfcamp zur Software",
+      body: [
+        "Bevor ich Software gebaut habe, habe ich ein Surfcamp in Galicien geleitet. Da lernt man, Probleme schnell zu lösen, weil die Gäste schon vor der Tür stehen. Mit der Zeit habe ich mich immer mehr um die Technik gekümmert, und irgendwann war klar: Das ist der Teil, den ich jeden Tag machen will.",
+        "Also habe ich ihn zum Beruf gemacht. Angefangen habe ich bei einer Social-Plattform für Gamer, heute entwickle ich bei easylearn Lernsoftware für Unternehmen. Nebenher studiere ich Wirtschaftsinformatik.",
+      ],
+    },
+    contact: {
+      title: "Lass uns reden.",
+      body: "Über ein Projekt, eine technische Frage oder eine Idee, an der du gerade sitzt. Ich freue mich über jede Nachricht.",
+    },
+    region: "Zentralschweiz",
+  },
   about: {
     title: "Über mich",
     subtitle:

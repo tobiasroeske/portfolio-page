@@ -35,7 +35,7 @@ export function SkillExplorer({
                     type="button"
                     aria-pressed={pressed}
                     onClick={() => select(pressed ? null : skill)}
-                    className="border-line bg-bg hover:border-accent aria-pressed:border-accent aria-pressed:bg-hi aria-pressed:ring-accent cursor-pointer rounded-md border px-2.5 py-1 font-mono text-xs aria-pressed:ring-1 motion-safe:transition-colors motion-safe:duration-150"
+                    className="border-line bg-bg hover:border-accent aria-pressed:border-accent aria-pressed:bg-field aria-pressed:ring-accent cursor-pointer rounded-md border px-2.5 py-1 font-mono text-xs aria-pressed:ring-1 motion-safe:transition-colors motion-safe:duration-150"
                   >
                     {skill.name}
                   </button>

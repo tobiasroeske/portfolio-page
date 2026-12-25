@@ -66,6 +66,38 @@ export const en: Content = {
       contact: "Contact",
     },
   },
+  home: {
+    nav: { label: "Sections", about: "About me", contact: "Contact" },
+    hero: {
+      title:
+        "I build web apps that are still a pleasure to work on years later.",
+      body: "I'm Tobias, a fullstack developer in Central Switzerland. I mostly work with React and TypeScript, and I care about code that stays easy to understand as the project grows.",
+      photoAlt:
+        "Tobias smiling at the camera in a denim shirt, blue background",
+    },
+    work: {
+      title: "The next change should be easy too.",
+      body: [
+        "Being fast is good. It is even better when the next change is fast as well. That is why I write tests and build modules that do a lot and ask for little. The complexity stays inside, the interface stays simple.",
+        "I have learned the most from reworking things: taking an old module and getting it to a point where you can change it again without understanding everything around it. Or connecting two systems that know as little as possible about each other.",
+        "And I keep learning. Right now that is mostly how AI really helps with development, and where it needs a closer eye.",
+      ],
+      stack:
+        "Stack: React, Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Playwright, Vitest, Docker",
+    },
+    journey: {
+      title: "From surf camp to software",
+      body: [
+        "Before I built software, I ran a surf camp in Galicia. You learn to solve problems quickly there, because the guests are already at the door. Over time I took care of the technical side more and more, until it was clear: this is the part I want to do every day.",
+        "So I made it my job. I started at a social platform for gamers, and today I develop learning software for companies at easylearn. Alongside work I am studying business informatics.",
+      ],
+    },
+    contact: {
+      title: "Let's talk.",
+      body: "About a project, a technical question or an idea you are working on. I'm always glad to hear from you.",
+    },
+    region: "Central Switzerland",
+  },
   about: {
     title: "About me",
     subtitle:
