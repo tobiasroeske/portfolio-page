@@ -18,7 +18,7 @@ export function SiteHeader({
   onHomePage?: boolean;
 }) {
   const { name, ui, home } = getContent(locale);
-  const page = onHomePage ? "" : `/${locale}`;
+  const sectionBase = onHomePage ? "" : `/${locale}`;
   return (
     <header className="px-gutter flex flex-wrap items-center gap-x-2 gap-y-3 py-5 sm:gap-x-6">
       <p className="mr-auto text-lg font-bold">
@@ -33,17 +33,17 @@ export function SiteHeader({
       <nav aria-label={home.nav.label} className="max-sm:order-last">
         <ul className="flex flex-wrap gap-x-6">
           <li>
-            <Link href={`${page}#projekte`} className={linkClass}>
+            <Link href={`${sectionBase}#projekte`} className={linkClass}>
               {home.nav.projects}
             </Link>
           </li>
           <li>
-            <Link href={`${page}#weg`} className={linkClass}>
+            <Link href={`${sectionBase}#weg`} className={linkClass}>
               {home.nav.about}
             </Link>
           </li>
           <li>
-            <Link href={`${page}#kontakt`} className={linkClass}>
+            <Link href={`${sectionBase}#kontakt`} className={linkClass}>
               {home.nav.contact}
             </Link>
           </li>

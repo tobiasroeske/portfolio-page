@@ -30,9 +30,9 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org) (Husk
 
 ## Inhalte pflegen
 
-Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`; Case Studies als MDX (siehe unten). Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`) und `getCaseStudy(locale, slug)` (`src/content/case-studies.ts`), die beide validieren. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
+Alle Texte liegen in `src/content/`: `de.ts` und `en.ts` (je eine Locale), das Schema in `schema.ts`; Case Studies als MDX (siehe unten). Seiten lesen Inhalte ausschliesslich über `getContent(locale)` (`src/content/index.ts`) sowie `getCaseStudy` und `getCaseStudyHead` (`src/content/case-studies.ts`); Inhalt und Case Studies werden dabei validiert. Jeder Text muss in beiden Locales existieren – `pnpm test` prüft das.
 
-Die Texte der **Startseite** stehen in `home`, in der Reihenfolge der Abschnitte. Ihre Anker (`#projekte`, `#arbeit`, `#weg`, `#kontakt`) sind in beiden Locales gleich. Die übrigen Seiten (Launcher, Route-Gruppe `(launcher)`) sind die frühere Struktur; sie bleiben bis #33 unter ihren Adressen erreichbar.
+Die Texte der **Startseite** stehen in `home`, in der Reihenfolge der Abschnitte. Ihre Anker (`#projekte`, `#arbeit`, `#weg`, `#kontakt`) sind in beiden Locales gleich. Die Case Studies haben dasselbe Design wie die Startseite. Die übrigen Seiten (Launcher, Route-Gruppe `(launcher)`) sind die frühere Struktur; sie bleiben bis #33 unter ihren Adressen erreichbar.
 
 Die **Bühne** (`home.stage`) zeigt drei Projekte als Reiter, in der Reihenfolge von `projects`. Der Slug ist zugleich der Hash, der den Reiter öffnet (`/de#llm-booking`). Texte und Beispieldaten der ReSurf-Demo stehen in `home.stage.booking`; Platzhalter wie `{when}` füllt die Demo, das Schema prüft, dass sie vorkommen. Die Demo von Layback Booking steht in `home.stage.inquiry`: eine Anfrage in drei Ansichten und darunter das Surf-Briefing; Zeitraum und Gesamtpreis in der Antwort (`{period}`, `{total}`) kommen aus den gelesenen und berechneten Werten. Die Übersetzer-Demo steht in `home.stage.translator`: drei Absätze mit je mindestens zwei Fassungen (`versions`), durch die „Neu“ der Reihe nach geht. Eine Demo kommt in `src/app/[locale]/page.tsx` über `demos` zu ihrem Projekt. Demos rechnen nur mit Beispieldaten: kein Netzwerkzugriff, keine Analytics-Events.
 
@@ -82,7 +82,7 @@ pnpm build && pnpm e2e analytics
 
 Das Vorschaubild pro Locale (`/de/og.png`, `/en/og.png`) entsteht beim Build in `src/app/[locale]/og.png/route.tsx`. Die Domain kommt von Vercel (`VERCEL_PROJECT_PRODUCTION_URL`); eine eigene Domain wird mit dem nächsten Deployment übernommen.
 
-Das Budget steht in `lighthouserc.json`: Performance, Accessibility, Best Practices und SEO je mindestens 95, gemessen als Median aus drei Läufen auf vier Seiten (Mobile-Profil). Liegt eine Seite darunter, schlägt die CI fehl. Die Berichte landen lokal in `.lighthouseci/`.
+Das Budget steht in `lighthouserc.json`: Performance, Accessibility, Best Practices und SEO je mindestens 95, gemessen als Median aus drei Läufen auf fünf Seiten (Mobile-Profil). Liegt eine Seite darunter, schlägt die CI fehl. Die Berichte landen lokal in `.lighthouseci/`.
 
 ## Handgriffe
 
