@@ -5,7 +5,7 @@ import { locales } from "@/i18n/routing";
 import { getPageMetadata, getPages } from "./pages";
 import { resolveSiteUrl } from "./site";
 
-const site = "https://portfolio-page-umber-six.vercel.app";
+const site = "https://tobias-roeske.dev";
 
 describe("getPages", () => {
   it("is the home page, the case studies and the legal pages", () => {
@@ -118,7 +118,7 @@ describe("sitemap and robots", () => {
 
 describe("resolveSiteUrl", () => {
   it("follows the production domain on Vercel", () => {
-    expect(resolveSiteUrl("roeske.dev")).toBe("https://roeske.dev");
+    expect(resolveSiteUrl("example.com")).toBe("https://example.com");
     expect(resolveSiteUrl(undefined)).toBe(site);
     expect(resolveSiteUrl("")).toBe(site);
   });

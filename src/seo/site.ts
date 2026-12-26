@@ -3,7 +3,7 @@
  * the production domain. A custom domain is therefore picked up without a change here.
  */
 export function resolveSiteUrl(productionHost: string | undefined): string {
-  return `https://${productionHost || "portfolio-page-umber-six.vercel.app"}`;
+  return `https://${productionHost || "tobias-roeske.dev"}`;
 }
 
 export const siteUrl = resolveSiteUrl(

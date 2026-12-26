@@ -22,7 +22,7 @@ Die Website ist angelegt. Jetzt die **Website-ID** in Vercel hinterlegen:
 3. Einmal **Redeploy** auslösen (Env-Variablen wirken nur auf neue Deployments).
 
 Mehr braucht es nicht: Das Tracking-Script (Umami Cloud) ist eingebunden und wird mit dieser Variable aktiv. Bewerbungslinks und Events: siehe [README](../README.md#bewerbungslinks-und-analytics).
-In Umami muss die Domain der Website (`portfolio-page-umber-six.vercel.app`) eingetragen sein; später zusätzlich die eigene Domain.
+In Umami muss die Domain der Website (`tobias-roeske.dev`) eingetragen sein.
 
 ## 3. Foto
 
@@ -51,6 +51,10 @@ Hinweis: Was in `public/` committet wird, ist öffentlich (auch in der Git-Histo
 
 Hochladen geht ohne lokales Setup direkt auf GitHub: Repo → Branch wechseln → _Add file → Upload files_ → Zielordner `public/cv/`, dann als PR gegen `main` (direkter Push auf `main` ist gesperrt).
 
-## 5. Später: eigene Domain
+## 5. Domain `tobias-roeske.dev`
 
-Domain kaufen → Vercel → _Settings → Domains_ → hinzufügen und die angezeigten DNS-Einträge beim Registrar setzen. Danach die Domain in Umami ergänzen.
+1. Vercel → _Domains_ → `tobias-roeske.dev` kaufen.
+2. Projekt → _Settings → Domains_ → `tobias-roeske.dev` hinzufügen, dazu `www.tobias-roeske.dev` als Weiterleitung darauf.
+3. Unter _Deployments_ das letzte Production-Deployment neu deployen (**Redeploy**).
+4. Umami → _Settings → Websites → Edit_ → Domain ändern.
+5. Prüfen: `https://tobias-roeske.dev/de/skills?via=test` führt auf `/de?via=test#arbeit`.
