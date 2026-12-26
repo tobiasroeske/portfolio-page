@@ -665,6 +665,12 @@ for (const locale of locales) {
 for (const slug of ["surfcamp-booking", "ai-translator"]) {
   test(`the ${slug} panel leads to its case study`, async ({ page }) => {
     await page.goto(`/de#${slug}`);
+    // The address opens the tab only once the page is interactive; a click
+    // before that would get hold of the first panel's link, which then hides.
+    await expect(page.getByRole("tab", { selected: true })).toHaveAttribute(
+      "id",
+      slug,
+    );
     await page
       .getByRole("tabpanel")
       .getByRole("link", { name: "Case Study lesen" })
