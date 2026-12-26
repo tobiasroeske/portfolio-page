@@ -49,8 +49,8 @@ Die **Command Palette** ist ein Overlay auf allen Seiten (⌘K / Ctrl+K oder der
 Ein **Bewerbungslink** zeigt in der Statistik, ob eine Firma die Seite geöffnet hat. Dafür an eine beliebige Adresse der Seite `?via=<firma>` hängen:
 
 ```
-https://portfolio-page-umber-six.vercel.app/de?via=apptiva
-https://portfolio-page-umber-six.vercel.app/en/ai-translator/case-study?via=apptiva
+https://tobias-roeske.dev/de?via=apptiva
+https://tobias-roeske.dev/en/ai-translator/case-study?via=apptiva
 ```
 
 - Kennung: kurz, klein geschrieben, ohne Leerzeichen und Umlaute (`muster-ag`). Pro Firma eine eigene, keine Namen von Personen: Die Kennung ist für alle sichtbar, die den Link sehen.
